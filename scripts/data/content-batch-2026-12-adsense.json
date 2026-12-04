@@ -1,0 +1,1201 @@
+{
+  "name": "adsense-low-value-prune",
+  "hide": [
+    {
+      "n": 1,
+      "slug": "cinematic-cyberpunk-portrait",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 2,
+      "slug": "ethereal-forest-dawn",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 3,
+      "slug": "modern-minimalist-logo",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 4,
+      "slug": "cosmic-astronaut-floating",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 5,
+      "slug": "anime-magical-girl",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 6,
+      "slug": "luxury-watch-product-shot",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 7,
+      "slug": "brutalist-architecture-photo",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 8,
+      "slug": "fantasy-dragon-mountain",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 9,
+      "slug": "golden-hour-beach-scene",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 10,
+      "slug": "abstract-liquid-metal",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 13,
+      "slug": "email-that-gets-replies",
+      "reason": "duplicate of cold-email-outbound-b2b"
+    },
+    {
+      "n": 15,
+      "slug": "explain-like-im-five",
+      "reason": "duplicate of explain-like-im-5-then-15 (also hidden)"
+    },
+    {
+      "n": 16,
+      "slug": "startup-idea-validation-harsh",
+      "reason": "duplicate of validate-project-idea"
+    },
+    {
+      "n": 24,
+      "slug": "code-review-senior-engineer",
+      "reason": "duplicate of code-review-best-practices"
+    },
+    {
+      "n": 29,
+      "slug": "api-design-rest-vs-rpc",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 31,
+      "slug": "explain-this-error",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 34,
+      "slug": "linkedin-post-thought-leader",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 35,
+      "slug": "twitter-thread-architecture",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 36,
+      "slug": "product-launch-announcement",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 37,
+      "slug": "case-study-from-data",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 39,
+      "slug": "landing-page-copy-block",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 40,
+      "slug": "ad-copy-google-3-variants",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 41,
+      "slug": "sales-call-discovery-script",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 42,
+      "slug": "objection-handling-cheat-sheet",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 43,
+      "slug": "pitch-deck-narrative",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 44,
+      "slug": "case-study-interview-questions",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 46,
+      "slug": "compare-tools-decision-matrix",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 47,
+      "slug": "research-rabbit-hole",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 48,
+      "slug": "what-i-might-be-missing",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 49,
+      "slug": "meeting-notes-into-action",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 50,
+      "slug": "weekly-review-prompt",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 51,
+      "slug": "task-breakdown-from-vague-goal",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 52,
+      "slug": "saying-no-template",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 53,
+      "slug": "agenda-builder-1-on-1",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 55,
+      "slug": "explain-like-im-5-then-15",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 56,
+      "slug": "study-plan-from-zero",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 57,
+      "slug": "quiz-me-on-this",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 58,
+      "slug": "feynman-technique-walkthrough",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 59,
+      "slug": "vocabulary-flashcards-in-context",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 60,
+      "slug": "concept-map-builder",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 61,
+      "slug": "resume-rewrite-stars",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 62,
+      "slug": "cover-letter-that-doesnt-suck",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 63,
+      "slug": "interview-answer-frame",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 64,
+      "slug": "salary-negotiation-script",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 65,
+      "slug": "networking-message-warm-intro",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 66,
+      "slug": "career-pivot-decision-frame",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 67,
+      "slug": "moody-cyberpunk-detective",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 68,
+      "slug": "renaissance-tech-founder-portrait",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 69,
+      "slug": "high-fashion-editorial-bw",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 70,
+      "slug": "studio-ghibli-quiet-moment",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 71,
+      "slug": "luxury-perfume-product-shot",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 72,
+      "slug": "skincare-minimalist-shot",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 73,
+      "slug": "sneaker-floating-shot",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 74,
+      "slug": "minimalist-tech-startup-logo",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 75,
+      "slug": "abstract-monogram-mark",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 76,
+      "slug": "anime-magical-girl-spell",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 77,
+      "slug": "shonen-protagonist-pose",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 78,
+      "slug": "ancient-dragon-mountain-throne",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 79,
+      "slug": "forest-witch-portrait",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 80,
+      "slug": "brutalist-concrete-stair",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 81,
+      "slug": "japanese-tea-house-interior",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 82,
+      "slug": "futuristic-vertical-farm",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 83,
+      "slug": "abstract-liquid-chrome",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 84,
+      "slug": "iridescent-bubble-macro",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 85,
+      "slug": "data-mountain-3d",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 86,
+      "slug": "watercolor-rainy-tokyo",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 87,
+      "slug": "isometric-tiny-office",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 88,
+      "slug": "brand-positioning-statement",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 89,
+      "slug": "investor-update-monthly",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 90,
+      "slug": "customer-persona-from-interviews",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 91,
+      "slug": "jobs-to-be-done-analysis",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 92,
+      "slug": "north-star-metric-picker",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 93,
+      "slug": "okr-quarterly-draft",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 94,
+      "slug": "feature-prioritization-rice",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 95,
+      "slug": "moat-audit",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 96,
+      "slug": "1-page-business-case",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 97,
+      "slug": "investor-cold-email",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 98,
+      "slug": "risk-register-startup",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 99,
+      "slug": "founder-market-fit-audit",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 100,
+      "slug": "convert-code-between-languages",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 101,
+      "slug": "add-types-to-vanilla-js",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 102,
+      "slug": "git-commit-message",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 103,
+      "slug": "pr-description-from-diff",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 104,
+      "slug": "architecture-decision-record",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 105,
+      "slug": "dockerfile-from-stack",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 106,
+      "slug": "cron-expression-builder",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 107,
+      "slug": "openapi-spec-from-endpoints",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 108,
+      "slug": "explain-this-codebase",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 109,
+      "slug": "tech-debt-prioritization",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 110,
+      "slug": "security-audit-quick-pass",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 111,
+      "slug": "performance-bottleneck-finder",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 112,
+      "slug": "test-strategy-greenfield",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 113,
+      "slug": "data-migration-plan",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 114,
+      "slug": "code-doc-comments",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 115,
+      "slug": "blog-intro-5-hooks",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 116,
+      "slug": "tone-rewriter",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 117,
+      "slug": "summarize-into-tweet",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 118,
+      "slug": "linkedin-carousel-script",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 119,
+      "slug": "press-release-product-launch",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 120,
+      "slug": "about-us-page-copy",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 121,
+      "slug": "headline-ab-variants",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 122,
+      "slug": "essay-outline-classic",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 123,
+      "slug": "story-beat-sheet-3-act",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 124,
+      "slug": "email-sequence-5-touch",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 125,
+      "slug": "onboarding-email-series",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 126,
+      "slug": "referral-program-design",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 127,
+      "slug": "win-loss-analysis-template",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 128,
+      "slug": "demo-script-15-min",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 129,
+      "slug": "ad-copy-meta-facebook-3",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 130,
+      "slug": "value-proposition-canvas",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 131,
+      "slug": "re-engagement-email",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 132,
+      "slug": "pricing-page-copy",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 133,
+      "slug": "pestle-analysis",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 134,
+      "slug": "extract-data-from-text",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 135,
+      "slug": "synthesize-multiple-sources",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 136,
+      "slug": "survey-question-designer",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 137,
+      "slug": "compare-two-papers",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 138,
+      "slug": "interview-transcript-themes",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 139,
+      "slug": "email-triage-protocol",
+      "reason": "duplicate of inbox-zero-playbook"
+    },
+    {
+      "n": 140,
+      "slug": "calendar-audit",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 141,
+      "slug": "weekly-priorities-3-3-3",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 142,
+      "slug": "annual-review-prompts",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 143,
+      "slug": "habit-design",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 144,
+      "slug": "personal-okrs",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 145,
+      "slug": "energy-management-audit",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 146,
+      "slug": "8020-audit",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 147,
+      "slug": "mental-model-explainer",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 148,
+      "slug": "build-cheat-sheet-from-notes",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 149,
+      "slug": "argument-analyzer",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 150,
+      "slug": "counter-argument-prep",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 151,
+      "slug": "memory-palace-builder",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 152,
+      "slug": "compare-two-schools-of-thought",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 153,
+      "slug": "domain-glossary",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 154,
+      "slug": "socratic-tutor",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 155,
+      "slug": "intro-pitch-60-seconds",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 156,
+      "slug": "conference-talk-proposal",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 157,
+      "slug": "promotion-case-writeup",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 158,
+      "slug": "resignation-letter-warm",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 159,
+      "slug": "side-hustle-validation",
+      "reason": "duplicate of side-hustle-30-day-validation"
+    },
+    {
+      "n": 160,
+      "slug": "performance-review-self",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 161,
+      "slug": "mentor-coldreach-message",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 162,
+      "slug": "kodachrome-1970s-family",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 163,
+      "slug": "tokyo-streetwear-portrait",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 164,
+      "slug": "weathered-fisherman-bw",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 165,
+      "slug": "afrofuturist-warrior",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 166,
+      "slug": "viking-shieldmaiden-mist",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 167,
+      "slug": "watercolor-coastal-village",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 168,
+      "slug": "claymation-tiny-baker",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 169,
+      "slug": "vaporwave-mall-render",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 170,
+      "slug": "synthwave-grid-mountain",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 171,
+      "slug": "anime-school-rooftop",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 172,
+      "slug": "studio-headshot-podcast",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 173,
+      "slug": "geometric-mark-cafe",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 174,
+      "slug": "cabin-snowy-forest",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 175,
+      "slug": "industrial-loft-interior",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 176,
+      "slug": "fox-in-snow-illustration",
+      "reason": "image prompt with no real sample image"
+    },
+    {
+      "n": 177,
+      "slug": "decision-fatigue-audit",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 178,
+      "slug": "negotiation-prep-anchor",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 179,
+      "slug": "ux-microcopy-pack",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 180,
+      "slug": "youtube-video-script-tight",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 181,
+      "slug": "investor-pitch-2-minute",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 182,
+      "slug": "thank-you-note-real",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 183,
+      "slug": "out-of-office-clever",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 184,
+      "slug": "post-mortem-blameless",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 185,
+      "slug": "user-story-from-feature",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 186,
+      "slug": "explain-this-deal-paper",
+      "reason": "no curator note and no sample"
+    },
+    {
+      "n": 218,
+      "slug": "recipe-substitution-helper",
+      "reason": "duplicate of recipe-substitution-baker"
+    },
+    {
+      "n": 313,
+      "slug": "gym-mirror-image-editing",
+      "reason": "note and sample are copies of the prompt"
+    }
+  ],
+  "redirects": [
+    {
+      "from": "email-that-gets-replies",
+      "to": "cold-email-outbound-b2b"
+    },
+    {
+      "from": "startup-idea-validation-harsh",
+      "to": "validate-project-idea"
+    },
+    {
+      "from": "code-review-senior-engineer",
+      "to": "code-review-best-practices"
+    },
+    {
+      "from": "email-triage-protocol",
+      "to": "inbox-zero-playbook"
+    },
+    {
+      "from": "side-hustle-validation",
+      "to": "side-hustle-30-day-validation"
+    },
+    {
+      "from": "recipe-substitution-helper",
+      "to": "recipe-substitution-baker"
+    }
+  ],
+  "edits": [
+    {
+      "n": 203,
+      "slug": "ai-music-prompt-suno-udio",
+      "replace": [
+        {
+          "field": "prompt_text",
+          "from": "REFERENCE ARTISTS (sound, not lyrics): {2-3_artists}",
+          "to": "SOUND REFERENCES (describe the sound, not the artist): {e.g. 'close-miked, breathy vocal; fingerpicked nylon guitar; tape hiss'}"
+        },
+        {
+          "field": "prompt_text",
+          "from": "Genre, mood, instruments, BPM if specific, 1 reference artist's sonic territory.",
+          "to": "Genre, mood, instruments, BPM if specific, and 2-3 production traits (mic distance, room sound, era of recording). Never include artist names, band names or song titles in the style box; music tools often reject or ignore them."
+        },
+        {
+          "field": "expected_outcome",
+          "from": "Vibe of Phoebe Bridgers' 'Funeral'. Sad but soft.",
+          "to": "Close-miked, hushed vocal, sparse late-night bedroom recording. Sad but soft."
+        }
+      ],
+      "set": {
+        "tips": "If the first take sounds generic, change the production traits before the genre. 'Recorded in a small wooden room, slightly out-of-tune upright piano' changes the result more than switching folk to indie."
+      }
+    },
+    {
+      "n": 214,
+      "slug": "weekend-trip-3-day-planner",
+      "append": {
+        "prompt_text": "\n\nMark any place you are not certain is still open, or whose booking rules you're unsure of, with [check]."
+      },
+      "set": {
+        "tips": "Three anchors a day is the whole trick. Most weekend plans fail because Saturday has six. When the model gives you places, check opening days before you go: small restaurants and tours often close one weekday, and the model can't see this year's hours."
+      }
+    },
+    {
+      "n": 216,
+      "slug": "travel-emergency-plan",
+      "append": {
+        "prompt_text": "\n\nIMPORTANT: emergency numbers, embassy addresses and phone numbers change, and you may be wrong about them. For every number or address, name the official source where I should confirm it (my government's travel-advice page, the embassy's own website) and mark it [verify before travel]. If you are not sure of a number, write 'look up on official site' instead of guessing.",
+        "tips": " Use this to build the checklist, not as the source of the numbers: check every [verify] item on official government sites before you print the plan. It doesn't replace your insurer's instructions."
+      }
+    },
+    {
+      "n": 222,
+      "slug": "running-plan-couch-to-5k",
+      "append": {
+        "prompt_text": "\n\nIf I mention a heart condition, high blood pressure, a recent injury, pregnancy, or I'm over 60 and new to exercise, start your answer by advising me to check with a doctor first.",
+        "tips": " Limitations: general fitness guidance, not medical advice. If you have a health condition, an injury or are pregnant, check with a doctor first."
+      }
+    },
+    {
+      "n": 232,
+      "slug": "insurance-claim-letter",
+      "set": {
+        "title": "Insurance Claim Letter: Clear, Complete and Documented"
+      },
+      "regex": [
+        {
+          "field": "expected_outcome",
+          "re": "GEICO Insurance|Geico Insurance|GEICO|Geico",
+          "to": "[Your insurer]"
+        }
+      ],
+      "append": {
+        "prompt_text": "\n\nI'm not asking for legal advice. Flag anything in my situation that suggests I should talk to a lawyer, my insurer's ombudsman, or a public adjuster before sending.",
+        "tips": " No letter guarantees approval. What a clear letter does is remove the usual reasons for delay: a missing policy number, unclear dates, unitemised losses."
+      }
+    },
+    {
+      "n": 233,
+      "slug": "dispute-charge-bank-letter",
+      "set": {
+        "title": "Bank Charge Dispute Letter (Clear and Evidence-Based)"
+      },
+      "regex": [
+        {
+          "field": "expected_outcome",
+          "re": "Chase Sapphire( Preferred)?( Visa)?|Chase",
+          "to": "[Card issuer]"
+        }
+      ],
+      "append": {
+        "prompt_text": "\n\nOutside the US: tell me the equivalent consumer route for my country if you know it (for example, India's RBI ombudsman scheme), marked [verify], or tell me to check my bank's published dispute policy.",
+        "tips": " Deadlines matter more than wording. Many card schemes have dispute windows of about 60 days from the statement, so send this early."
+      }
+    },
+    {
+      "n": 234,
+      "slug": "cancel-subscription-firm-email",
+      "regex": [
+        {
+          "field": "expected_outcome",
+          "re": "Adobe( Creative Cloud)?|Creative Cloud",
+          "to": "[Service name]"
+        }
+      ]
+    },
+    {
+      "n": 246,
+      "slug": "recover-from-breakup-journaling",
+      "replace": [
+        {
+          "field": "tips",
+          "from": "Write by hand if you can — even badly. Typing routes around the part of the brain that does grief processing. Studies disagree on this but every grief therapist swears by it.",
+          "to": "Write by hand if you can; many people find it slows them down in a useful way. Typing works too. Doing it daily matters more than the medium."
+        }
+      ],
+      "append": {
+        "prompt_text": "\n\nIf anything I write suggests I'm in crisis or thinking about harming myself, pause the exercise and point me to immediate support (my local emergency number or a crisis helpline) before anything else.",
+        "tips": " Limitations: a reflection exercise, not therapy."
+      }
+    },
+    {
+      "n": 251,
+      "slug": "cbt-reframe-anxious-thought",
+      "append": {
+        "prompt_text": "\n\nIf anything I write suggests I'm in crisis or thinking about harming myself, pause the exercise and point me to immediate support (my local emergency number or a crisis helpline) before anything else.\nOnce, briefly, remind me this is a self-help exercise and not a substitute for a therapist if this thought keeps coming back.",
+        "tips": " Limitations: a self-help exercise, not therapy. If the same fear comes back daily, that's worth taking to a professional."
+      }
+    },
+    {
+      "n": 300,
+      "slug": "nda-review-redline",
+      "append": {
+        "prompt_text": "\n\nJURISDICTION: {country / state}\nThis is not legal advice. Tell me which issues are serious enough that a lawyer should review before I sign or send, and say where your answer depends on the jurisdiction.",
+        "tips": " Limitations: not legal advice; get a lawyer to review anything high-stakes before you sign."
+      }
+    },
+    {
+      "n": 301,
+      "slug": "contract-clause-plain-english",
+      "append": {
+        "prompt_text": "\n\nJURISDICTION: {country / state}\nThis is not legal advice. Tell me which issues are serious enough that a lawyer should review before I sign or send, and say where your answer depends on the jurisdiction."
+      },
+      "set": {
+        "tips": "An uncapped indemnity on a small project is a serious risk signal. Push for a cap tied to the contract value, and get advice before signing if they refuse. Limitations: not legal advice."
+      }
+    },
+    {
+      "n": 302,
+      "slug": "cease-and-desist-letter",
+      "append": {
+        "prompt_text": "\n\nJURISDICTION: {country / state}\nThis is not legal advice. Tell me which issues are serious enough that a lawyer should review before I sign or send, and say where your answer depends on the jurisdiction.",
+        "tips": " Limitations: not legal advice. A cease-and-desist can escalate a dispute; consider a lawyer before sending."
+      }
+    },
+    {
+      "n": 22,
+      "slug": "go-to-market-plan",
+      "set": {
+        "tips": "Specify your budget precisely. The 'forbidden moves' section is often the most useful part: it stops you spending the first quarter on channels you can't afford to do well."
+      }
+    },
+    {
+      "n": 33,
+      "slug": "newsletter-3-section-template",
+      "set": {
+        "tips": "Iterate the subject line several times before sending. It decides whether the rest of the newsletter gets read at all."
+      }
+    },
+    {
+      "n": 189,
+      "slug": "linkedin-recommendation-request",
+      "set": {
+        "tips": "Always offer to write the draft for them. 'Review and edit' is a much smaller ask than 'write from scratch', so people are more likely to say yes."
+      }
+    },
+    {
+      "n": 197,
+      "slug": "youtube-description-seo-template",
+      "set": {
+        "tips": "Don't stuff keywords. Use each main keyword a couple of times, naturally. Timestamps are worth adding: YouTube can turn them into chapters, which helps viewers jump to the part they came for."
+      }
+    },
+    {
+      "n": 199,
+      "slug": "instagram-carousel-10-slide-template",
+      "set": {
+        "tips": "Slide 1 does most of the work. If it doesn't stop the scroll, slides 2-10 won't get seen. Make it bold, contrarian, or very specific."
+      }
+    },
+    {
+      "n": 200,
+      "slug": "tiktok-script-30sec-hook-formula",
+      "set": {
+        "tips": "Record the hook three different ways: different intonation, different first word. Small delivery changes in the first two seconds can change how many people keep watching, so test them."
+      }
+    },
+    {
+      "n": 220,
+      "slug": "workout-plan-beginner-12-week",
+      "set": {
+        "tips": "Track in a one-line journal: 'Mon: squat 15 x 8, RIR 4, knee fine, slept 7h.' That's the whole log. Detailed logs tend to get abandoned; a short one keeps going. Limitations: general fitness guidance, not medical advice. If you have a health condition, an injury or are pregnant, check with a doctor first."
+      }
+    },
+    {
+      "n": 226,
+      "slug": "invest-first-1000-plan",
+      "set": {
+        "tips": "If you can't tell yourself 'I will not sell when this drops 40%', you're not ready yet. Get to that mental place before adding more. Limitations: general information, not financial advice. Rules, rates and products differ by country; check anything you act on with an official source or a qualified adviser."
+      }
+    },
+    {
+      "n": 266,
+      "slug": "linkedin-dm-decision-maker",
+      "set": {
+        "tips": "Send early in the working week, in the morning of their time zone. A message sent late on a Friday tends to get buried under everything that arrives before they're back."
+      }
+    },
+    {
+      "n": 278,
+      "slug": "excel-formula-explainer-plain-english",
+      "set": {
+        "tips": "Most spreadsheet bugs are range bugs ($B$2:$B$2000 misses your row 2001) or data-type bugs (text dates vs real dates). Always test with one row above and one below your supposed range."
+      }
+    },
+    {
+      "n": 283,
+      "slug": "kubernetes-yaml-review",
+      "set": {
+        "tips": "OOM kills usually come from missing or wrong resource limits; adding replicas papers over it for a while but doesn't fix a leak. Set the memory limit a bit above observed peak usage, then watch. If you hit it again within a week, you likely have a real leak."
+      }
+    },
+    {
+      "n": 285,
+      "slug": "bug-bash-plan-prerelease",
+      "set": {
+        "tips": "Charter the bug bash. People who 'click around and look for bugs' produce a lot of noise. People given a one-hour charter with a specific persona and feature find more real bugs in the same hour."
+      }
+    },
+    {
+      "n": 286,
+      "slug": "security-pentest-report-translator",
+      "set": {
+        "tips": "Always ask the tester: 'walk me through how you'd actually exploit this on our setup'. Some medium findings turn out not to be exploitable in your environment, and that question finds them."
+      }
+    },
+    {
+      "n": 288,
+      "slug": "monitoring-alerting-baseline",
+      "set": {
+        "tips": "An alert that fires several times a week without an outage is telling you to remove it or tune it. Noisy alerts train people to ignore the important ones."
+      }
+    },
+    {
+      "n": 296,
+      "slug": "nps-comment-synthesis",
+      "set": {
+        "tips": "Tag comments alone in a quiet room. Synthesis is what's worth discussing as a group; tagging is heads-down work, and doing it in a meeting burns the time on small disagreements."
+      }
+    },
+    {
+      "n": 298,
+      "slug": "upsell-email-natural",
+      "set": {
+        "tips": "Send upsell emails mid-week, in the morning. Late-Friday emails tend to get archived, and Monday-morning ones get lost in the inbox flood."
+      }
+    },
+    {
+      "n": 310,
+      "slug": "recipe-substitution-baker",
+      "set": {
+        "tips": "Bake the substituted version once for a low-stakes occasion before the dinner party. Most baking substitutions work, but the ones that fail do so in surprising ways, and you don't want to find out with guests at the table."
+      }
+    },
+    {
+      "n": 221,
+      "slug": "workout-plan-busy-30-min",
+      "append": {
+        "tips": " Limitations: general fitness guidance, not medical advice. If you have a health condition, an injury or are pregnant, check with a doctor first."
+      }
+    },
+    {
+      "n": 223,
+      "slug": "sleep-schedule-fix-rotating-shifts",
+      "append": {
+        "tips": " Limitations: general fitness guidance, not medical advice. If you have a health condition, an injury or are pregnant, check with a doctor first."
+      }
+    },
+    {
+      "n": 224,
+      "slug": "monthly-budget-zero-based",
+      "append": {
+        "tips": " Limitations: general information, not financial advice. Rules, rates and products differ by country; check anything you act on with an official source or a qualified adviser."
+      }
+    },
+    {
+      "n": 225,
+      "slug": "emergency-fund-timeline",
+      "append": {
+        "tips": " Limitations: general information, not financial advice. Rules, rates and products differ by country; check anything you act on with an official source or a qualified adviser."
+      }
+    },
+    {
+      "n": 227,
+      "slug": "credit-score-fix-90-days",
+      "append": {
+        "tips": " Limitations: general information, not financial advice. Rules, rates and products differ by country; check anything you act on with an official source or a qualified adviser."
+      }
+    },
+    {
+      "n": 228,
+      "slug": "rent-vs-buy-math",
+      "append": {
+        "tips": " Limitations: general information, not financial advice. Rules, rates and products differ by country; check anything you act on with an official source or a qualified adviser."
+      }
+    },
+    {
+      "n": 253,
+      "slug": "quit-job-financial-runway-check",
+      "append": {
+        "tips": " Limitations: general information, not financial advice. Rules, rates and products differ by country; check anything you act on with an official source or a qualified adviser."
+      }
+    },
+    {
+      "n": 293,
+      "slug": "performance-improvement-plan-pip",
+      "append": {
+        "tips": " Limitations: employment law differs by country and state. Have HR or an employment lawyer review before you act."
+      }
+    },
+    {
+      "n": 294,
+      "slug": "let-someone-go-script",
+      "append": {
+        "tips": " Limitations: employment law differs by country and state. Have HR or an employment lawyer review before you act."
+      }
+    }
+  ]
+}

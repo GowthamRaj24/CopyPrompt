@@ -321,22 +321,8 @@ export function promptCreativeWorkJsonLd(input: PromptJsonLdInput) {
       audienceType: `Users of ${input.targetModel}`,
     };
   }
-  if (
-    input.rating &&
-    input.rating.upvotes + input.rating.downvotes >= 1
-  ) {
-    const total = input.rating.upvotes + input.rating.downvotes;
-    // Map +/- votes onto a 1..5 scale. 100% upvotes → 5.0.
-    const ratio = input.rating.upvotes / total;
-    const value = (1 + ratio * 4).toFixed(2);
-    node.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: value,
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: total,
-    };
-  }
+  // No AggregateRating: upvotes/saves are not star ratings, and emitting
+  // them as one would misrepresent the page in search results.
   if (input.copyCount && input.copyCount > 0) {
     node.interactionStatistic = {
       "@type": "InteractionCounter",

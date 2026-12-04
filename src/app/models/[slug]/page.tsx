@@ -11,7 +11,10 @@ import { notFound } from "next/navigation";
 import { LoadMorePromptGrid } from "@/components/prompt/LoadMorePromptGrid";
 import { EditorialIntro } from "@/components/seo/EditorialIntro";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getModelEditorial } from "@/lib/seo/editorial";
+import {
+  getModelEditorial,
+  MIN_LISTING_PROMPTS_FOR_INDEX,
+} from "@/lib/seo/editorial";
 import {
   breadcrumbListJsonLd,
   collectionPageJsonLd,
@@ -38,12 +41,17 @@ export async function generateMetadata({
   const model = await getModelBySlug(slug);
   if (!model) return { title: "Model not found" };
 
+  // Thin model pages stay reachable but out of the index until they fill up.
+  const promptCount = await countPublishedPromptsForModel(model.id);
+  const indexable = promptCount >= MIN_LISTING_PROMPTS_FOR_INDEX;
+
   const title = `Free ${model.name} prompts — copy & paste`;
   const description = `Curated, copy-paste-ready prompts for ${model.name}. Browse ${model.type === "image" ? "image" : "text"} prompts — free forever on My Copyprompt.`;
 
   return {
     title: `${model.name} prompts`,
     description,
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     keywords: [
       `${model.name} prompts`,
       `free ${model.name} prompts`,

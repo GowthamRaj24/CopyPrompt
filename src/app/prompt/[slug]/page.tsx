@@ -557,7 +557,7 @@ function SampleOutputCard({
         <div className="mt-4 flex items-center gap-1.5 border-t border-border/40 pt-2.5">
           <span className="size-1.5 rounded-full bg-primary" aria-hidden />
           <span className="text-[11px] font-medium text-muted-foreground">
-            What {modelName} returns
+            Illustrative example. Your output will differ.
           </span>
         </div>
       </div>
