@@ -49,6 +49,14 @@ const nextConfig: NextConfig = {
         destination: `https://${PRODUCTION_HOST}/:path*`,
         permanent: true,
       },
+      // Duplicate prompts merged into a stronger page (AdSense content
+      // clean-up, Dec 2026). The old rows are status='hidden', not deleted.
+      { source: "/prompt/email-that-gets-replies", destination: "/prompt/cold-email-outbound-b2b", permanent: true },
+      { source: "/prompt/startup-idea-validation-harsh", destination: "/prompt/validate-project-idea", permanent: true },
+      { source: "/prompt/code-review-senior-engineer", destination: "/prompt/code-review-best-practices", permanent: true },
+      { source: "/prompt/email-triage-protocol", destination: "/prompt/inbox-zero-playbook", permanent: true },
+      { source: "/prompt/side-hustle-validation", destination: "/prompt/side-hustle-30-day-validation", permanent: true },
+      { source: "/prompt/recipe-substitution-helper", destination: "/prompt/recipe-substitution-baker", permanent: true },
     ];
   },
   async headers() {

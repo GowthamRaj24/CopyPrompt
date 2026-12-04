@@ -4,6 +4,7 @@ import { alias } from "drizzle-orm/pg-core";
 import { cache } from "react";
 import { pageOffset, slicePage } from "@/lib/pagination";
 import { publicPublishedWhere } from "@/lib/prompt-visibility";
+import { MIN_LISTING_PROMPTS_FOR_INDEX } from "@/lib/seo/editorial";
 import { PAGINATION } from "@/server/config/constants";
 import { db } from "@/server/lib/db";
 import { categories } from "@/server/models/category.model";
@@ -237,7 +238,7 @@ export async function getAllCategories(): Promise<
     .orderBy(asc(categories.name));
 }
 
-/** Categories with at least one published prompt — sitemap + crawl budget. */
+/** Categories with enough published prompts to be worth indexing — sitemap + crawl budget. */
 export async function getIndexableCategorySlugs(): Promise<Array<{ slug: string }>> {
   const rows = await db
     .select({ slug: categories.slug })
@@ -245,7 +246,7 @@ export async function getIndexableCategorySlugs(): Promise<Array<{ slug: string 
     .innerJoin(prompts, eq(prompts.categoryId, categories.id))
     .where(publicPublishedWhere())
     .groupBy(categories.id, categories.slug)
-    .having(sql`count(${prompts.id}) > 0`);
+    .having(sql`count(${prompts.id}) >= ${MIN_LISTING_PROMPTS_FOR_INDEX}`);
 
   return rows;
 }

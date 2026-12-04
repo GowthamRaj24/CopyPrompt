@@ -101,7 +101,7 @@ When using \`--cref\` or style references, keep language consistent with the ref
 
 ## Workflow on My Copyprompt
 
-1. Open a [Midjourney prompt](/models/midjourney) with reference output
+1. Start from a prompt you already like
 2. Copy the prompt block
 3. Paste into Discord \`/imagine\`
 4. Adjust \`--ar\` only if the curator note suggests a different crop
@@ -116,7 +116,7 @@ Before publishing your own Midjourney prompt to the community:
 
 ## Explore further
 
-See [cinematic portrait prompts](/category/cinematic-portraits) or read our [Flux prompting guide](/guides/flux-image-prompting) for cross-model comparison.`,
+Read our [Flux prompting guide](/guides/flux-image-prompting) for cross-model comparison.`,
   },
   {
     slug: "flux-image-prompting",
@@ -156,7 +156,7 @@ Flux often needs **short negatives** ("no watermark, no text overlay") rather th
 
 ## Library starting points
 
-Browse [Flux Dev](/models/flux-dev), [Flux Schnell](/models/flux-schnell), and [Flux Pro](/models/flux-pro) collections on My Copyprompt — each listing includes the recommended parameters.
+Start with short prompts on Flux Schnell to explore compositions, then move to Flux Dev or Pro for the final render.
 
 ## Submitting Flux prompts
 
@@ -205,7 +205,7 @@ Claude responds well to **tone matrices** ("confident but not salesy"). Avoid as
 
 ## Templates on My Copyprompt
 
-Explore [Claude Sonnet](/models/claude-sonnet) and [Claude Opus](/models/claude-opus) prompts — each includes sample output so you can compare depth before running.
+Explore [Claude Sonnet](/models/claude-sonnet) and [Claude Opus](/models/claude-opus) prompts. Most include an illustrative sample output so you can compare depth before running.
 
 ## Contribute back
 

@@ -1,4 +1,4 @@
-import { asc, count, isNull } from "drizzle-orm";
+import { and, asc, count, gte, inArray, isNull } from "drizzle-orm";
 import type { Metadata } from "next";
 import {
   ArrowRightIcon,
@@ -36,6 +36,7 @@ import { listCuratedCollections } from "@/server/services/collection.service";
 import { PromptCarousel } from "@/components/prompt/PromptCarousel";
 import { HeroSearchForm } from "@/components/search/HeroSearchForm";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { MIN_LISTING_PROMPTS_FOR_INDEX } from "@/lib/seo/editorial";
 import { faqJsonLd, itemListJsonLd } from "@/lib/seo/jsonld";
 import { db } from "@/server/lib/db";
 import { categories } from "@/server/models/category.model";
@@ -97,7 +98,21 @@ const getCategoriesCached = unstable_cache(
     db
       .select()
       .from(categories)
-      .where(isNull(categories.parentId))
+      .where(
+        and(
+          isNull(categories.parentId),
+          // Only categories with enough published prompts to be worth a visit.
+          inArray(
+            categories.id,
+            db
+              .select({ id: prompts.categoryId })
+              .from(prompts)
+              .where(publicPublishedWhere())
+              .groupBy(prompts.categoryId)
+              .having(gte(count(prompts.id), MIN_LISTING_PROMPTS_FOR_INDEX)),
+          ),
+        ),
+      )
       .orderBy(asc(categories.name))
       .limit(12),
   ["home:top-categories"],
@@ -170,7 +185,7 @@ const HOMEPAGE_FAQS = [
   {
     question: "What is mycopyprompt?",
     answer:
-      "mycopyprompt is a free, curated library of copy-paste-ready prompts for ChatGPT, Claude, Midjourney, Flux, Gemini and every other major AI tool. Every prompt is reviewed and categorized before it goes live, and each one is labeled with the model it was written for.",
+      "mycopyprompt is a free, curated library of copy-paste-ready prompts for ChatGPT, Claude, Midjourney, Flux, Gemini and every other major AI tool. Every prompt is categorized and labeled with the model it was written for, and most include a curator note and an illustrative sample output.",
   },
   {
     question: "Is mycopyprompt free?",

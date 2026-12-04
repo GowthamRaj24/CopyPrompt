@@ -8,6 +8,7 @@ import { db } from "@/server/lib/db";
 import { images } from "@/server/models/image.model";
 import { models } from "@/server/models/model.model";
 import { prompts } from "@/server/models/prompt.model";
+import { MIN_LISTING_PROMPTS_FOR_INDEX } from "@/lib/seo/editorial";
 import type { PromptListItem } from "@/server/services/prompt.service";
 
 export interface ModelDetail {
@@ -159,7 +160,7 @@ export async function countPublishedPromptsForModel(
   return row?.c ?? 0;
 }
 
-/** Models with at least one published prompt. */
+/** Models with enough published prompts to be listed and indexed. */
 export async function getIndexableModels(): Promise<
   Array<{
     slug: string;
@@ -181,7 +182,7 @@ export async function getIndexableModels(): Promise<
       and(eq(prompts.modelId, models.id), publicPublishedWhere()),
     )
     .groupBy(models.id, models.slug, models.name, models.type)
-    .having(sql`count(${prompts.id}) > 0`)
+    .having(sql`count(${prompts.id}) >= ${MIN_LISTING_PROMPTS_FOR_INDEX}`)
     .orderBy(desc(sql`count(${prompts.id})`));
 
   return rows.map((r) => ({

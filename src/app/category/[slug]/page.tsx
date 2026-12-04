@@ -10,7 +10,10 @@ import { notFound } from "next/navigation";
 import { LoadMorePromptGrid } from "@/components/prompt/LoadMorePromptGrid";
 import { EditorialIntro } from "@/components/seo/EditorialIntro";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { getCategoryEditorial } from "@/lib/seo/editorial";
+import {
+  getCategoryEditorial,
+  MIN_LISTING_PROMPTS_FOR_INDEX,
+} from "@/lib/seo/editorial";
 import {
   breadcrumbListJsonLd,
   collectionPageJsonLd,
@@ -45,6 +48,11 @@ export async function generateMetadata({
   const cat = await getCategoryBySlug(slug);
   if (!cat) return { title: "Category not found" };
 
+  // Thin category pages (too few published prompts) stay reachable for
+  // visitors but are kept out of the index until they fill up.
+  const promptCount = await countPublishedPromptsForCategory(cat.id);
+  const indexable = promptCount >= MIN_LISTING_PROMPTS_FOR_INDEX;
+
   const title = `${cat.name} prompts — free for ChatGPT, Claude, Midjourney & more`;
   const description =
     cat.description ??
@@ -53,6 +61,7 @@ export async function generateMetadata({
   return {
     title: `${cat.name} prompts`,
     description,
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     keywords: [
       `${cat.name} prompts`,
       `${cat.name} AI prompts`,
