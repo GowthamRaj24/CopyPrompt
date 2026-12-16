@@ -140,8 +140,8 @@ export default function Image() {
               maxWidth: 820,
             }}
           >
-            Search, copy & paste curated prompts for ChatGPT, Claude,
-            Midjourney, Flux, Gemini — no paywall.
+            Ready-to-copy prompts for ChatGPT, Claude and other chat
+            models — no paywall.
           </div>
         </div>
 
@@ -153,7 +153,7 @@ export default function Image() {
             position: "relative",
           }}
         >
-          {["ChatGPT", "Claude", "Midjourney", "Flux", "Gemini"].map(
+          {["ChatGPT", "Claude", "Gemini"].map(
             (tool) => (
               <div
                 key={tool}

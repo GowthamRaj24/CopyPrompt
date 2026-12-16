@@ -13,9 +13,9 @@ export const SITE_BRAND = {
   tagline: "The fastest way to find AI prompts",
   defaultTitle: "My Copyprompt",
   titleTemplate: "%s · My Copyprompt",
-  ogImageAlt: "My Copyprompt — free AI prompts for every tool",
+  ogImageAlt: "My Copyprompt — free AI prompts",
   description:
-    "Search, copy and paste curated AI prompts for ChatGPT, Claude, Midjourney, Flux, Gemini and every major AI tool. Free forever.",
+    "Free, ready-to-copy prompts for ChatGPT and Claude, with notes on how to use each one and examples of the result.",
 } as const;
 
 export function getSiteHostname(): string {

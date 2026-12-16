@@ -14,7 +14,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: SITE_BRAND.defaultTitle,
     short_name: SITE_BRAND.name,
     description:
-      "Search, copy, paste. Free curated prompts for ChatGPT, Claude, Midjourney, Flux, Gemini and every AI tool.",
+      "Search, copy, paste. Free prompts for ChatGPT, Claude and other chat models.",
     start_url: "/",
     scope: "/",
     display: "standalone",

@@ -43,11 +43,11 @@ const CATEGORY_EDITORIAL: Record<string, string[]> = {
   ],
   "coding-development": [
     "Coding prompts cover code review, debugging, refactoring, architecture decisions, and documentation. The strongest templates specify language, constraints (no new dependencies), and output format (diff vs full file) so the model stays actionable.",
-    "Copy a prompt before opening a PR or when stuck on a bug, and paste the relevant code or error below it. Pair with our ChatGPT prompt engineering guide for best results.",
+    "Copy a prompt before opening a PR or when stuck on a bug, and paste the relevant code or error below it. Read the code it writes before you run it, and test it the way you would a colleague's.",
   ],
   "writing-content": [
     "Writing prompts help you draft blogs, newsletters, social threads, and long-form content with consistent voice. Good templates define audience, tone, structure (hook → body → CTA), and banned phrases so output needs less editing.",
-    "Browse by popularity to see formats the community reuses weekly. Replace bracketed placeholders with your topic, brand voice, and length target before sending.",
+    "Replace the {placeholders} with your topic, brand voice, and length target before sending.",
   ],
   "marketing-sales": [
     "Marketing prompts generate ad copy, landing page sections, cold emails, and pitch narratives grounded in benefits and objections. They work best when you feed real customer quotes or metrics into the placeholders.",
@@ -182,7 +182,7 @@ function categoryFallback(name: string, description: string | null): string[] {
   const blurb = description ?? `${name} prompts for major AI tools`;
   return [
     `This ${name.toLowerCase()} collection on My Copyprompt gathers free, copy-paste-ready templates. ${blurb.charAt(0).toUpperCase()}${blurb.slice(1)}.`,
-    "Each listing includes the full prompt, curator guidance, and proof of output where available. Sort by Popular to see community favorites or Latest for new additions. No account is required to copy — sign in only if you want to save favorites or submit your own.",
+    "Each listing includes the full prompt and, on most pages, a note on using it and an illustrative example. No account is required to copy — sign in only if you want to save favorites or submit your own.",
   ];
 }
 
@@ -218,11 +218,8 @@ export function getModelEditorial(
 }
 
 export function getTagEditorial(tagName: string, promptCount: number): string[] {
-  const topic = tagName.toLowerCase();
   return [
-    `This page collects ${promptCount} free AI prompts tagged #${tagName} — curated templates for ${topic}-related workflows across ChatGPT, Claude, Gemini, Midjourney, Flux, and other tools. Every entry ships with the full prompt text plus usage notes so you can evaluate fit before copying.`,
-    `Tags group prompts by subject, technique, or aesthetic (#${tagName}) so you do not wade through unrelated results. Switch between Popular and Latest to balance community proof against fresh submissions. When a prompt works well, copy it once and adapt placeholders for your project — no signup required.`,
-    `If you have a reliable ${topic} workflow, submit it with the #${tagName} tag so others can discover your template.`,
+    `${promptCount} ${promptCount === 1 ? "prompt" : "prompts"} tagged #${tagName}. Open one to see the full text, notes on using it and, on most pages, an example of the result.`,
   ];
 }
 

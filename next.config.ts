@@ -56,6 +56,10 @@ const nextConfig: NextConfig = {
       { source: "/prompt/code-review-senior-engineer", destination: "/prompt/code-review-best-practices", permanent: true },
       { source: "/prompt/email-triage-protocol", destination: "/prompt/inbox-zero-playbook", permanent: true },
       { source: "/prompt/side-hustle-validation", destination: "/prompt/side-hustle-30-day-validation", permanent: true },
+      // Image guides retired with the image prompts they described (Dec 2026).
+      { source: "/guides/image-vs-text-prompts", destination: "/guides", permanent: true },
+      { source: "/guides/midjourney-prompt-structure", destination: "/guides", permanent: true },
+      { source: "/guides/flux-image-prompting", destination: "/guides", permanent: true },
       { source: "/prompt/recipe-substitution-helper", destination: "/prompt/recipe-substitution-baker", permanent: true },
     ];
   },

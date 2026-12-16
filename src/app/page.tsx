@@ -85,7 +85,7 @@ export const revalidate = 1800;
 export const metadata: Metadata = {
   title: {
     absolute:
-      "Free AI Prompts for ChatGPT, Claude, Gemini & Midjourney | My Copyprompt",
+      "Free AI Prompts for ChatGPT and Claude, With Examples | My Copyprompt",
   },
   alternates: { canonical: "/" },
 };
@@ -154,11 +154,11 @@ const getCuratedCollectionsCached = unstable_cache(
 );
 
 const TRY_SUGGESTIONS = [
-  "cinematic portrait",
+  "resignation",
   "validate startup idea",
   "code review",
-  "moody landscape",
-  "essay outline",
+  "monthly budget",
+  "interview stories",
 ];
 
 /**
@@ -185,7 +185,7 @@ const HOMEPAGE_FAQS = [
   {
     question: "What is mycopyprompt?",
     answer:
-      "mycopyprompt is a free, curated library of copy-paste-ready prompts for ChatGPT, Claude, Midjourney, Flux, Gemini and every other major AI tool. Every prompt is categorized and labeled with the model it was written for, and most include a curator note and an illustrative sample output.",
+      "mycopyprompt is a free, curated library of text prompts you copy into ChatGPT, Claude or another chat model. Every prompt is categorized and labeled with the model it was written for, and most include a curator note and an illustrative sample output.",
   },
   {
     question: "Is mycopyprompt free?",
@@ -195,17 +195,17 @@ const HOMEPAGE_FAQS = [
   {
     question: "Which AI tools are supported?",
     answer:
-      "mycopyprompt covers every major AI tool — ChatGPT, Claude, Gemini, GPT-4, Midjourney, DALL-E, Flux, Stable Diffusion, and more. Each prompt is labeled with the model it was designed for.",
+      "The prompts are written for ChatGPT and Claude, and each page names the one it was written for. They are plain text, so most also work in Gemini and other chat models. The library does not currently include image prompts.",
   },
   {
     question: "How do I find the right prompt?",
     answer:
-      "Use the search bar to filter by keyword, or browse by category. You can also filter by type (image vs text) and sort by popularity or recency.",
+      "Use the search bar to filter by keyword, or browse by category. You can sort the full list by popularity or newest.",
   },
   {
     question: "Can I submit my own prompt?",
     answer:
-      "Yes. Sign in with email, click Submit at the top, and fill out the four-field form. Submissions are reviewed within 24 hours and you'll get an email when yours goes live.",
+      "Yes. Sign in with email, click Submit at the top, and fill out the four-field form. A person reviews each submission before it is published, and you'll get an email when yours goes live.",
   },
 ];
 
@@ -272,9 +272,9 @@ export default async function HomePage() {
         url: `/prompt/${t.slug}`,
       })),
       {
-        name: "Trending AI prompts",
+        name: "Popular AI prompts",
         description:
-          "The most-copied prompts on mycopyprompt this week, curated across image and text AI tools.",
+          "Frequently used prompts on mycopyprompt.",
       },
     ),
     faqJsonLd(HOMEPAGE_FAQS),
@@ -313,8 +313,8 @@ export default async function HomePage() {
           </h1>
 
           <p className="reveal delay-2 mt-4 max-w-lg text-balance text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
-            Search, copy, paste. Free curated prompts for ChatGPT, Claude,
-            Midjourney, Flux, Gemini and every AI tool.
+            Ready-made prompts for work, career, money and everyday life. Copy
+            one, fill in the blanks, paste it into ChatGPT or Claude.
           </p>
 
           {/* HERO SEARCH */}
@@ -395,9 +395,9 @@ export default async function HomePage() {
          ════════════════════════════════════════════════════ */}
       {trending.length > 0 && (
         <PromptRail
-          eyebrow="This week"
-          title="Trending prompts"
-          subtitle="The most-copied prompts across the archive."
+          eyebrow="Start here"
+          title="Popular prompts"
+          subtitle="The prompts people copy most."
           icon={<FlameIcon className="size-3" />}
           viewAllHref="/search?sort=popular"
           prompts={trending}
@@ -412,8 +412,8 @@ export default async function HomePage() {
       {recent.length > 0 && (
         <PromptRail
           eyebrow="Just added"
-          title="Fresh from the queue"
-          subtitle="The newest entries, hot off review."
+          title="Newest prompts"
+          subtitle="The latest additions to the library."
           icon={<SparklesIcon className="size-3" />}
           viewAllHref="/search?sort=latest"
           prompts={recent}
@@ -454,6 +454,8 @@ export default async function HomePage() {
           </section>
         )}
 
+      <HomeGuidesSection />
+
       <SubmitPromptCta />
 
       {/* ════════════════════════════════════════════════════
@@ -478,7 +480,7 @@ export default async function HomePage() {
             <SectionHeader
               eyebrow="Browse"
               eyebrowIcon={<LayersIcon className="size-3" />}
-              title="Every category, every model"
+              title="Browse by category"
               subtitle="Jump straight to what you’re building."
             />
 
@@ -515,7 +517,6 @@ export default async function HomePage() {
       )}
 
       <HomepageFaqSection faqs={HOMEPAGE_FAQS} />
-      <HomeGuidesSection />
     </>
   );
 }

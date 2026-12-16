@@ -53,10 +53,10 @@ export async function generateMetadata({
   const promptCount = await countPublishedPromptsForCategory(cat.id);
   const indexable = promptCount >= MIN_LISTING_PROMPTS_FOR_INDEX;
 
-  const title = `${cat.name} prompts — free for ChatGPT, Claude, Midjourney & more`;
+  const title = `${cat.name} prompts — free for ChatGPT and Claude`;
   const description =
     cat.description ??
-    `Curated, copy-paste-ready ${cat.name.toLowerCase()} prompts for ChatGPT, Claude, Midjourney, Flux, Gemini and every major AI tool. Free forever.`;
+    `Curated, copy-paste-ready ${cat.name.toLowerCase()} prompts for ChatGPT, Claude and other chat models.`;
 
   return {
     title: `${cat.name} prompts`,

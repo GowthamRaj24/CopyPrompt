@@ -104,10 +104,10 @@ export function BrowseSeoSection({
                   By AI model
                 </p>
                 <h2 className="text-[1.375rem] font-bold tracking-[-0.03em] md:text-[1.75rem]">
-                  Prompts for every tool
+                  Prompts by model
                 </h2>
                 <p className="mt-1 text-[12.5px] text-muted-foreground">
-                  Midjourney, ChatGPT, Claude, Flux, and more.
+                  Each prompt is labelled with the model it was written for.
                 </p>
               </div>
               <Link
@@ -143,7 +143,7 @@ export function BrowseSeoSection({
                 Popular tags
               </p>
               <h2 className="text-[1.375rem] font-bold tracking-[-0.03em] md:text-[1.75rem]">
-                Trending topics
+                Browse by topic
               </h2>
             </div>
             <div className="flex flex-wrap gap-2">

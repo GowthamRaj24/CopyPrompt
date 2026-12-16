@@ -20,8 +20,8 @@ export function Footer() {
               className="[&_span:last-child]:text-[13px]"
             />
             <p className="mt-2.5 max-w-xs text-[13px] leading-relaxed text-muted-foreground">
-              The fastest way to find, copy and paste prompts for every AI tool.
-              Free forever.
+              Free prompts for ChatGPT, Claude and other chat models, with notes on
+              how to use them.
             </p>
           </div>
 
@@ -32,17 +32,13 @@ export function Footer() {
               links={[
                 { href: "/search", label: "All prompts" },
                 { href: "/models", label: "By AI model" },
-                { href: "/collections", label: "Collections" },
-                { href: "/search?type=image", label: "Image" },
-                { href: "/search?type=text", label: "Text" },
+                { href: "/guides", label: "Guides" },
               ]}
             />
             <FooterColumn
               title="Product"
               links={[
-                { href: "/guides", label: "Guides" },
                 { href: "/submit", label: "Submit" },
-                { href: "/contributors", label: "Contributors" },
                 { href: "/about", label: "About" },
                 { href: "/contact", label: "Contact" },
                 { href: "/changelog", label: "Changelog" },

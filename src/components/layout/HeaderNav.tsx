@@ -1,50 +1,35 @@
 "use client";
 
 import {
-  FileTextIcon,
-  ImageIcon,
+  BookOpenIcon,
   LayoutGridIcon,
   SparklesIcon,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useSearchParams } from "next/navigation";
+import { usePathname } from "next/navigation";
 
 /**
  * Center pill nav in the header.
  *
- * Three "browse" entries share one set of pill styles; the fourth —
+ * The plain entries share one set of pill styles; the last —
  * "Generate" — is intentionally upgraded with a gradient background +
  * sparkle accent + "New" pill so it reads as the headline feature
- * regardless of which browse filter is currently active.
+ * whichever page is open.
  */
 
 type BrowseLink = {
   href: string;
   label: string;
-  type: null | "image" | "text";
   icon: typeof LayoutGridIcon;
 };
 
 const BROWSE_LINKS: ReadonlyArray<BrowseLink> = [
-  { href: "/search", label: "Browse", type: null, icon: LayoutGridIcon },
-  {
-    href: "/search?type=image",
-    label: "Image",
-    type: "image",
-    icon: ImageIcon,
-  },
-  {
-    href: "/search?type=text",
-    label: "Text",
-    type: "text",
-    icon: FileTextIcon,
-  },
+  { href: "/search", label: "Browse", icon: LayoutGridIcon },
+  { href: "/guides", label: "Guides", icon: BookOpenIcon },
 ];
 
 export function HeaderNav() {
   const pathname = usePathname();
-  const searchParams = useSearchParams();
-  const type = searchParams.get("type");
 
   const onSearch =
     pathname === "/search" || pathname.startsWith("/search/");
@@ -57,12 +42,9 @@ export function HeaderNav() {
       className="inline-flex items-center gap-1 rounded-xl border border-border/50 bg-muted/25 p-1 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.04)] backdrop-blur-sm dark:bg-muted/15"
     >
       {/* Browse pills */}
-      {BROWSE_LINKS.map(({ href, label, type: linkType, icon: Icon }) => {
+      {BROWSE_LINKS.map(({ href, label, icon: Icon }) => {
         const active =
-          onSearch &&
-          (linkType === null
-            ? !type || type === "all"
-            : type === linkType);
+          href === "/search" ? onSearch : pathname.startsWith(href);
 
         return (
           <Link

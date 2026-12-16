@@ -50,6 +50,9 @@ interface PromptCardProps {
 
 const TRENDING_THRESHOLD = 1000;
 
+/** Below this, a counter tells the reader nothing, so it isn't shown. */
+const MIN_COPIES_TO_SHOW = 10;
+
 /**
  * PromptCard — the single most important component in the app.
  *
@@ -122,16 +125,18 @@ export function PromptCard({
         {/* ── Footer ── */}
         <div className="flex items-center gap-3 border-t border-border/30 pt-3">
           {/* Copy count */}
-          <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-            <ZapIcon
-              className="size-3 text-primary/50"
-              strokeWidth={2.2}
-              aria-hidden
-            />
-            <span className="font-mono font-medium tabular-nums text-foreground/70">
-              {formatCount(prompt.copyCount)}
-            </span>
-          </div>
+          {prompt.copyCount >= MIN_COPIES_TO_SHOW && (
+            <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
+              <ZapIcon
+                className="size-3 text-primary/50"
+                strokeWidth={2.2}
+                aria-hidden
+              />
+              <span className="font-mono font-medium tabular-nums text-foreground/70">
+                {formatCount(prompt.copyCount)}
+              </span>
+            </div>
+          )}
 
           {/* Model name — truncated */}
           <span className="max-w-[80px] truncate text-[10px] text-muted-foreground/50">

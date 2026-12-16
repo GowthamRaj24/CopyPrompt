@@ -1,0 +1,133 @@
+{
+  "name": "adsense-thin-page-samples",
+  "hide": [],
+  "redirects": [],
+  "edits": [
+    {
+      "n": 1,
+      "slug": "regex-decoder",
+      "set": {
+        "tips": "Give it one string you expect to match and one you don't. If the explanation disagrees with your examples, you've found either the bug or a misunderstanding. Always run the suggested pattern against your own test strings before replacing the old one.",
+        "expected_outcome": "**Input:** `^\\d{3}-\\d{4}$` · Flavor: JavaScript\n\n**In plain English:** the whole string must be exactly three digits, a hyphen, then four digits. `^` and `$` tie the pattern to the start and end, so nothing can come before or after.\n\n| Matches | Doesn't match | Why not |\n| --- | --- | --- |\n| `555-0142` | `5550142` | the hyphen is required |\n| `000-0000` | `555-01423` | five digits after the hyphen |\n| `123-4567` | `tel 555-0142` | text before the first digit |\n\n**Simpler version?** No. This is already the shortest clear form.\n\n**Things to watch**\n- With the `m` flag, `^` and `$` match at every line break, so one valid line inside a longer text would pass.\n- It checks the shape, not whether the number exists.\n- No backtracking risk: every quantifier has a fixed length."
+      }
+    },
+    {
+      "n": 2,
+      "slug": "summarize-long-document-actionable",
+      "set": {
+        "tips": "The MY DECISION line does most of the work. 'Understand this report' gives you an even summary; 'decide whether to renew this contract by Friday' gives you the paragraphs that matter. Ask for section numbers if you'll need to check the source.",
+        "expected_outcome": "**Document:** a 22-page office lease renewal · **Role:** operations manager, 14-person company · **Decision:** renew for three years or look elsewhere\n\n**TL;DR:** Don't sign as written. The rent is reasonable, but the three-year term has no break clause and you expect to outgrow the space in about 18 months.\n\n**5 key facts**\n1. Rent rises 4% a year, fixed (section 3.2)\n2. No break clause; you owe rent to the end of the term (section 7)\n3. Subletting needs written consent (section 9.1)\n4. Service charge is uncapped (schedule 2)\n5. You must give notice by 30 June to avoid automatic renewal (section 12)\n\n**3 things to push back on:** \"standard terms\" isn't a reason for having no break clause · the uncapped service charge · the restoration clause covers changes made before you moved in\n\n**3 unanswered questions:** What was the service charge in the last three years? Would they accept a break at month 18? Who pays for the air-conditioning replacement?\n\n**What to do next:** 1. Put 30 June in the calendar. 2. Ask for a break at month 18. 3. Get two comparable quotes before replying."
+      }
+    },
+    {
+      "n": 3,
+      "slug": "swot-analysis-honest",
+      "set": {
+        "tips": "Check the Weaknesses box first. If both uncomfortable items are things you already say openly, ask for two more. Then delete any line that would also be true of your nearest competitor, because it isn't telling you anything.",
+        "expected_outcome": "**Business:** a two-person meal-kit service delivering in one city, 140 weekly subscribers\n\n| Strengths | Weaknesses |\n| --- | --- |\n| Delivers within 24 hours of packing | One founder does all the purchasing; two weeks of illness stops the business |\n| 61% of sign-ups come from referrals | Profit per box disappears below 120 boxes a week |\n| Menu changes weekly using one supplier's surplus | No record of why people cancel |\n| No debt | Packaging costs more than the vegetables in the smallest box |\n\n| Opportunities | Threats |\n| --- | --- |\n| Offices asking for a Monday bulk order | Van lease renews in May at a higher rate |\n| Supplier has offered a second pickup day | Food-labelling rules apply once they add ready meals |\n| 30 past subscribers paused, not cancelled | Summer churn: 1 in 5 paused last July |\n| Local gym wants a co-branded box | A national brand starts delivering to the area |\n\n**TL;DR for the board:** People like the product and tell their friends. The business depends on one person and a thin margin. Fix purchasing cover and box size before adding customers."
+      }
+    },
+    {
+      "n": 4,
+      "slug": "pre-mortem-failure-analysis",
+      "set": {
+        "tips": "The method comes from psychologist Gary Klein: people find more risks when they're told the project has already failed than when asked what might go wrong. Write your assumptions out honestly, because the failure story is built from them. If it blames something outside your control, ask for a second version where the cause was a decision you made.",
+        "expected_outcome": "**Project:** launching an online booking system for a physiotherapy clinic in 10 weeks · **Assumptions:** patients want it; staff will stop using the paper diary\n\n**How it failed (extract):** The system went live on time. For the first month, reception kept the paper diary \"just in case\", so there were two versions of every day. In week five, two patients arrived for the same slot. After that, reception blocked out half the online calendar to stay safe, patients saw few free times and went back to phoning. By month six, 9% of bookings were online. Nobody decided to stop. It just wasn't mentioned any more.\n\n**5 early warning signs**\n- The paper diary is still open on the desk in week 2\n- More than 10% of slots blocked by hand\n- Reception can't name one benefit to them\n- Any double booking\n- Patients asking \"did my booking go through?\"\n\n**3 bets that would have saved it:** a fixed date for removing the paper diary · one receptionist involved in choosing the system · launching with one practitioner first\n\n**1 rule for today:** there is never more than one calendar."
+      }
+    },
+    {
+      "n": 5,
+      "slug": "competitor-deep-dive",
+      "set": {
+        "tips": "A chat model without web access can't know what a competitor did last month. Use a tool that can search, or paste in their pricing page and recent announcements yourself. Treat anything marked [verify] as a question to look up, not a finding.",
+        "expected_outcome": "**My product:** invoicing for freelance translators · **Competitor 1 of 3:** \"LedgerLeaf\" (fictional), general freelance invoicing\n\n1. **Pricing model:** free for 3 clients, then a monthly fee. Invoice history can't be exported on the free plan, which is the lock-in.\n2. **Strongest moat:** accountants recommend it, so clients arrive already trusting it.\n3. **Weakest flank:** it charges by the hour or by the item. Translators charge by the word, with different rates per language pair, so they work it out in a spreadsheet first.\n4. **Recent moves:** added card payments [verify: source and date needed]\n5. **Dream customer:** a design freelancer with ten regular clients\n6. **One thing to steal:** its reminder email says exactly when the next reminder will be sent\n\n**Positioning statement (after all three):** For translators who bill by the word in more than one language pair, this is invoicing that does the word-count maths. General tools make you calculate first and type the total in. We start from the word count."
+      },
+      "replace": [
+        {
+          "field": "prompt_text",
+          "from": "4. **Recent moves** (the past 6 months)",
+          "to": "4. **Recent moves** (only from sources I paste or you can search; otherwise write [verify])"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "slug": "sql-query-builder",
+      "set": {
+        "tips": "Paste the real CREATE TABLE statements rather than describing the tables, and name the database, because date functions differ between them. Run the query on a small date range first and compare one row by hand.",
+        "expected_outcome": "**Database:** Postgres · **Need:** customers who ordered in 2025 but not in 2026\n\n```sql\nSELECT c.id, c.name, MAX(o.created_at) AS last_order\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nHAVING MAX(o.created_at) >= DATE '2025-01-01'\n   AND MAX(o.created_at) <  DATE '2026-01-01';\n```\n\n**Walk-through:** join each customer to their orders, find each customer's latest order, and keep those whose latest order falls in 2025. If the latest order was in 2025, there can't be one in 2026.\n\n**Performance:** an index on `orders (customer_id, created_at)` helps. The query still reads every customer's orders, so on a very large table, compare it with a `NOT EXISTS` version using `EXPLAIN ANALYZE`.\n\n**Possible surprises**\n- If `created_at` is stored in UTC, an order placed late on 31 December local time may count as 1 January.\n- Cancelled and test orders count as orders unless you filter them out."
+      }
+    },
+    {
+      "n": 7,
+      "slug": "newsletter-3-section-template",
+      "set": {
+        "tips": "Fill in the topic with something that happened to you this week, not a theme. The three observations go flat when they're general. Write the subject line last, and pick one that refers to a specific detail in the issue.",
+        "expected_outcome": "**Subject:** The spreadsheet I was proud of\n\n**3 things I noticed this week**\n\n**People read the second line.** I rewrote a client update so the decision came first. Two replies within the hour, both answering the actual question. The old version had a polite opening paragraph and usually got silence. *The first line gets an email opened. The second gets it answered.*\n\n**I'd automated the wrong thing.** I spent a Sunday building a spreadsheet to track my hours. It works beautifully. I still don't know which client is worth keeping, because I never wrote down what each project earned. *Neat data about the wrong question is still the wrong question.*\n\n**Quiet weeks aren't free.** Nothing was due, so I said yes to three small favours. By Thursday I was behind. *An empty calendar is an invitation, and someone will accept it.*\n\n**1 thing worth your time:** open your last ten sent emails and read only the first sentence of each. It takes two minutes and it's slightly painful.\n\n**1 question for you:** what have you built that works perfectly and doesn't help? Hit reply. I read them all.\n\n*(Shortened here; the prompt asks for 80 words per observation.)*"
+      }
+    },
+    {
+      "n": 8,
+      "slug": "pricing-model-options",
+      "set": {
+        "tips": "Use your real customer count if you have one. The revenue figures are simple multiplication on assumed prices, so they're for comparing models with each other, not for a forecast. Check each assumption before you show the table to anyone.",
+        "expected_outcome": "**Product:** scheduling software for small dental clinics · **Buyer:** practice manager · **Now:** $49 a month flat\n\n| Model | Why it could work | What you must track | Yearly revenue at 100 customers | Main risk |\n| --- | --- | --- | --- | --- |\n| Flat $49/month | Easy to approve | Nothing | $58,800 | Large clinics pay the same as small ones |\n| $19 per chair/month, avg 4 chairs | Grows with the clinic | Chair count | $91,200 | Clinics under-report chairs |\n| $0.20 per reminder, avg 400/month | Pay for what you use | Messages sent | $96,000 | Bills change monthly, which managers dislike |\n| $499 a year, prepaid | Cash up front | Renewal dates | $49,900 | Lower total, one big renewal decision |\n| **Uncomfortable:** $2 per missed appointment avoided, avg 60/month | Tied to the result | An agreed baseline | $144,000 | Arguments about what counts |\n\n**Recommendation:** per chair. It isn't the highest figure, but the number is easy to check and the bill is predictable. Test the uncomfortable option with one friendly clinic before ruling it out."
+      }
+    },
+    {
+      "n": 9,
+      "slug": "debug-with-binary-search",
+      "set": {
+        "tips": "Do the experiment it proposes and report exactly what you saw, even if it's boring. The prompt works because each answer rules out a group of causes. If it starts listing fixes before you've replied, say 'one experiment at a time'.",
+        "expected_outcome": "**Bug:** the total on the checkout page is sometimes one cent too high · **Expected:** it matches the receipt email · **Tried:** clearing the cache\n\n**Likely causes, most likely first**\n1. Tax is rounded per item on one side and on the total on the other\n2. Prices are stored as floating-point numbers\n3. The discount is applied before tax in one place and after it in the other\n4. The page shows an old cart after a quantity change\n\n**Fastest experiment:** make a cart with **one item, quantity 1, no discount**. Compare the page with the email.\n\n- **If they match**, the single-item calculation is fine. That leaves per-item rounding (1), discount order (3) or the old cart (4).\n- **If they differ**, the basic price or tax calculation is wrong, so look at 2 first.\n\nRun that and tell me both totals. I won't suggest a fix until we know which half it's in."
+      }
+    },
+    {
+      "n": 10,
+      "slug": "go-to-market-plan",
+      "set": {
+        "tips": "Give a real budget, even if it's small. With $500 and ten hours a week, the plan has to choose; without a figure, it lists every channel. The 'forbidden' section is worth keeping somewhere you'll see it in week five.",
+        "expected_outcome": "**Product:** rota-planning app for independent cafes · **Buyer:** owner-managers with 5 to 15 staff · **Budget:** $1,500 and 12 hours a week\n\n**Weeks 1-2, setup:** one landing page with one form · a sheet logging every conversation · a list of 60 cafes within travelling distance\n\n**Weeks 3-6, three experiments**\n\n| Channel | Hypothesis | Measure |\n| --- | --- | --- |\n| Visiting cafes, 2:30-4pm | Owners will talk in the quiet hour | 5 trials from 40 visits |\n| Referrals from a coffee supplier | Owners trust their supplier | 3 introductions |\n| Local hospitality group posts | Rota problems get replies | 10 replies |\n\n**Weeks 7-10, double down:** keep the channel with the lowest hours per active trial. \"Active\" means they published a second weekly rota.\n\n**Weeks 11-13:** three paying cafes, or stop and interview everyone who left a trial.\n\n**Forbidden**\n1. Paid ads. You don't yet know which sentence makes an owner stop and read.\n2. Building payroll because one cafe asked.\n3. Free forever for early users. You'd learn nothing about price."
+      }
+    },
+    {
+      "n": 11,
+      "slug": "refactor-with-tests",
+      "set": {
+        "tips": "Name your test framework (Vitest, pytest, Go's testing package). A chat model usually can't run your code, so run the tests yourself twice: once on the original function and once on the new one. If any test fails on the original, the test is wrong, not your code.",
+        "expected_outcome": "**Language:** Python, pytest\n\n```python\ndef price(q, p, m):\n    if m == True:\n        if q > 10:\n            return q * p * 0.9\n        else:\n            return q * p\n    else:\n        return q * p\n```\n\n**1. Tests that pin current behaviour**\n\n```python\nimport pytest\n\n@pytest.mark.parametrize(\"q, p, m, expected\", [\n    (10, 5, True, 50),    # boundary: exactly 10, no discount\n    (11, 5, True, 49.5),  # first discounted quantity\n    (11, 5, False, 55),   # non-member never gets it\n    (0, 5, True, 0),\n    (-1, 5, True, -5),    # negative is accepted today\n])\ndef test_price(q, p, m, expected):\n    assert price(q, p, m) == pytest.approx(expected)\n```\n\n**2. Refactor**\n\n```python\ndef price(quantity, unit_price, is_member):\n    total = quantity * unit_price\n    if is_member and quantity > 10:\n        return total * 0.9\n    return total\n```\n\nOne condition instead of three branches, and names that explain themselves.\n\n**3. Run the tests** on both versions. I haven't run them.\n\n**4. Ambiguities:** negative quantities are accepted, and I kept that. `m == True` ignored other truthy values such as `\"yes\"`; `is_member` now accepts them. Renaming the parameters also breaks calls that use `q=`, `p=` or `m=`."
+      },
+      "replace": [
+        {
+          "field": "prompt_text",
+          "from": "3. Show that all your tests still pass on the refactored version.",
+          "to": "3. Tell me how to run the tests against both versions. Don't claim they pass unless you actually ran them."
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "slug": "customer-interview-script",
+      "set": {
+        "tips": "Based on the approach in Rob Fitzpatrick's book The Mom Test: ask about what people did, not what they would do. Don't describe your idea until the end, if at all. After each interview, write down one thing that surprised you. If nothing did, you were probably leading.",
+        "expected_outcome": "**Idea being tested:** an app that reminds landlords about safety-certificate renewals *(extract: 7 of 13 questions)*\n\n1. Tell me about the last certificate you had to renew. What happened?\n   *Invalidating answer: \"My agent does all that.\"*\n2. How did you know it was due?\n   *Invalidating: an existing reminder that has never failed.*\n3. Have you ever missed one? What did it cost you?\n   *Invalidating: never missed one, and not worried about it.*\n4. Where do you keep the paperwork? Could you show me?\n   *Invalidating: one tidy folder, found in seconds.*\n5. **(Budget)** What do you pay for at the moment to help run the properties?\n   *Invalidating: nothing, and proud of it.*\n6. **(Budget)** Who decides on a cost like that?\n   *Invalidating: someone you aren't talking to.*\n7. **(Killer question)** What have you already tried to fix this?\n   *Invalidating: nothing. If a problem has never been worth ten minutes, it probably isn't worth a subscription.*"
+      }
+    },
+    {
+      "n": 13,
+      "slug": "system-design-interview",
+      "set": {
+        "tips": "Answer out loud or in writing before reading on, and give estimates even when you're unsure. The scoring is only useful if you let it push back, so when it asks a follow-up, defend your choice or change it, and say why.",
+        "expected_outcome": "**Problem:** design a URL shortener *(opening and one exchange)*\n\n**Interviewer:** Before we draw anything, what would you want to clarify?\n\n**You:** How many new links a day, how often are they read, and do links expire?\n\n**Interviewer:** 10 million new links a day, about 100 reads for every write, and links never expire. Give me rough numbers.\n\n**You:** About 115 writes and 11,500 reads a second on average. At 500 bytes each, that's roughly 5 GB a day, so a bit under 2 TB a year.\n\n**Interviewer:** Good. You gave averages. What happens at peak, and which part of your design feels it first?\n\n*(...later)*\n\n| Area | Score | Comment |\n| --- | --- | --- |\n| Requirements | 4 | Asked about expiry early; never asked about custom links |\n| Breadth | 4 | Covered cache, storage and ID generation |\n| Depth | 3 | Didn't say what happens when two servers generate the same ID |\n| Trade-offs | 3 | Chose a key-value store without saying what you gave up |\n| Communication | 4 | Clear; narrate your estimates as you make them |"
+      }
+    },
+    {
+      "n": 14,
+      "slug": "decision-journal-entry",
+      "set": {
+        "tips": "Fill in 5 and 6 yourself before asking the model anything; they're the two it can't do for you. Put the revisit date in your calendar now. Judge the reasoning on that date, not only the result, because good decisions sometimes turn out badly.",
+        "expected_outcome": "**1. Decision:** accept the job in another city, starting in March.\n**2. Optimising for:** learning to run a team within two years.\n**3. Giving up:** living 20 minutes from my parents, and a job I can do without thinking.\n**4. Likely outcomes:** I settle in within six months (55%) · the job is fine but I move back within two years (30%) · I regret it by summer (15%)\n**5. Worried about, but not saying:** that I'm leaving because I'm bored, and I'll be bored there too.\n**6. Emotional state:** flattered. They chased me, and that hasn't happened before.\n**7. Choice and reasoning:** accept. My current role has no team to lead, and my manager confirmed that won't change this year. Moving is reversible; another two years of waiting isn't.\n**8. Revisit:** 1 September.\n\n**One observation:** you gave your manager's answer as the reason, but number 6 says you were flattered. If this company hadn't chased you, would you have applied to it? If you aren't sure, ask to speak to someone on the team you'd be leading before you sign."
+      }
+    }
+  ]
+}

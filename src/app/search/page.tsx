@@ -36,19 +36,15 @@ export async function generateMetadata({
 }: SearchPageProps): Promise<Metadata> {
   const sp = await searchParams;
   const query = sp.q?.trim();
-  // Filtered / paginated result pages are internal search results —
-  // keep them out of the index (Google's guidance) but let crawlers
-  // follow through to the prompts. The bare /search listing stays indexable.
-  const hasParams = Object.values(sp).some(
-    (v) => v !== undefined && v !== "",
-  );
+  // Search pages only repeat prompts that have their own page, so keep them
+  // out of the index but let crawlers follow through to the prompts.
   return {
     alternates: { canonical: "/search" },
-    ...(hasParams ? { robots: { index: false, follow: true } } : {}),
+    robots: { index: false, follow: true },
     title: query ? `Search: "${query}"` : "Search prompts",
     description: query
-      ? `Find AI prompts for "${query}" — for every AI tool, free forever.`
-      : "Search the best free prompts for ChatGPT, Claude, Midjourney, Flux and every AI tool.",
+      ? `Find AI prompts for "${query}" in the My Copyprompt library.`
+      : "Search free, ready-to-copy prompts for ChatGPT, Claude and other chat models.",
   };
 }
 

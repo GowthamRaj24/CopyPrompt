@@ -1,75 +1,29 @@
 # My Copyprompt
 
-> The fastest way to find, generate, and use AI prompts. My Copyprompt is a free, curated, human-reviewed library of copy-paste-ready prompts for ChatGPT, Claude, Gemini, Midjourney, Flux, DALL-E, Stable Diffusion, and every other major AI tool — *plus* a built-in **AI prompt generator** (powered by Google Gemini 2.5 Flash) that writes production-ready prompts on demand. Save, organize, remix, and re-use prompts across sessions.
+> A free library of copy-paste text prompts for ChatGPT, Claude and other chat models, covering work, career, writing, money and everyday life. Run by Gowtham in India.
 
-The platform is the product. It is not just a directory — describe a goal in plain English at `/generate` and an AI writes a structured, production-ready prompt for you in seconds; every prompt page is a workspace where you can copy in one click, open the prompt directly in ChatGPT / Claude / Gemini via deep links, save it to a private or public Collection, favorite it, remix it (fork + attribute), and track which prompts you've already used. Signed-in users get a personal copy history, custom Collections (their own "boards"), saved searches with daily email alerts, and a public creator profile at `/u/<handle>` that tracks how many times their prompts have been copied across the platform.
+You copy a prompt, replace the {placeholders}, and paste it into your own AI tool. Browsing and copying need no account. The site also has a prompt generator, powered by Google Gemini, for signed-in users.
 
-Every prompt is hand-reviewed by an admin before going live, tagged by category and model, and has a sample output (for text prompts) or reference images (for image prompts). The catalog grows weekly through community submissions plus curated seeding.
+## Pages
 
-## Key pages
-
-- [Home](/): hero search + 4 ranked rails (trending, just-added, most-viewed, top-rated) + recently-copied rail for signed-in users + collection / model / tag indexes.
-- [Generate](/generate): **AI prompt generator**. Describe what you want help with in plain English; Google Gemini 2.5 Flash writes a production-ready prompt in seconds — with a recommended target model, category, and usage tips. Free daily quota; the marketing page is public so visitors can preview the experience before signing in.
-- [Search](/search): full-text + semantic search across 297+ prompts. Filter by type (image / text) and sort (relevance / popular / latest / views / top-rated).
-- [Browse by model](/models): dedicated pages for every supported AI tool — ChatGPT, ChatGPT-5, Claude Sonnet, Claude Opus, Gemini, Grok, DeepSeek, Llama, Mistral, Perplexity, Copilot, Pi, Midjourney, Flux (Dev / Schnell / Pro / Kontext), Stable Diffusion XL/3, DALL-E 3, Ideogram, Leonardo AI, Adobe Firefly, Imagen, Recraft.
-- [Browse by category](/category): 16 top-level topics — Validation & Strategy, Coding & Development, Writing & Content, Marketing & Sales, Analysis & Research, Productivity, Learning & Education, Personal & Career, Cinematic Portraits, Product Photography, Logo Design, Anime & Illustration, Fantasy Characters, Architecture, Abstract Art, Image Generation.
-- [Collections](/collections): curated playbooks + popular public Collections from creators. Anyone signed in can create their own.
-- [Contributors](/contributors): public leaderboard of creators ranked by total prompt copies received. Each links to their `/u/<handle>` profile + badges.
-- [Submit a prompt](/submit): four-field form, admin-reviewed within 24h. Optional "private" mode that creates a shareable secret-token URL at `/s/<token>` without going through review.
-- [About](/about): mission + how the platform is built.
+- [Home](https://mycopyprompt.in/)
+- [All prompts](https://mycopyprompt.in/search)
+- [By model](https://mycopyprompt.in/models)
+- [Guides](https://mycopyprompt.in/guides): writing prompts, filling in placeholders, long documents, checking AI answers
+- [Prompt generator](https://mycopyprompt.in/generate)
+- [About](https://mycopyprompt.in/about): who runs the site and how prompts are chosen
+- [Contact](https://mycopyprompt.in/contact)
 
 ## What a prompt page contains
 
-Every prompt page at `/prompt/<slug>` includes:
-- **Title** and short description.
-- **The literal prompt text** with a one-click Copy button.
-- **Model badge** (e.g. "ChatGPT 5", "Claude Sonnet", "Midjourney") and category.
-- **Sample expected output** (for text prompts) — what running the prompt produces.
-- **Reference images** with negative prompts and parameters (for image prompts).
-- **Curator notes** with usage tips and common pitfalls.
-- **Engagement signals** — copy count, view count, save count, thumbs-up rate.
-- **Actions bar** — Save to collection, Heart / favorite, Remix (fork the prompt with attribution back to the original author), Share (Web Share API with marketing blurb + rich OG card).
-- **Open in model** — one click sends the prompt to ChatGPT, Claude, Gemini, Mistral, Pi, or Perplexity via deep link.
-- **Similar prompts** — semantic-search-driven recommendations.
-- **Remix chain** — if this prompt forks another, both are visible; the `/prompt/<slug>/remixes` page lists all forks of this prompt.
+- The prompt text, with {placeholders}
+- The model it was written for
+- On most pages, a note on why it works or how to adapt it
+- On most pages, an illustrative sample output. Samples are examples of the format, not recordings of a model's answer.
 
-## Features signed-in users get
+## Facts
 
-- **Favorites** — heart any prompt; appears at `/favorites`.
-- **Collections** — private or public boards. Save prompts, share collections at `/c/<slug>`. Free tier: 5 collections × 50 prompts each.
-- **Copy history** — last 30 days of prompts you've copied, shown as a personal homepage rail and at `/account#recently-copied`.
-- **Saved searches** — save a search query + filters; receive a daily email digest of new prompts that match.
-- **Creator profile** — public handle at `/u/<handle>` with bio, prompts published, total copies received, and contributor badges.
-- **Remix attribution** — when you remix someone else's prompt, your version links back and their copy count benefits from your usage.
-- **Submit prompts** — public (reviewed, then catalog-wide) or private (instant share-link, not indexed).
-
-## Citation-friendly facts
-
-- All prompts are **free**, no paywall, no signup wall for browse + copy.
-- Catalog size: **297 curated prompts and growing** (as of June 2026).
-- Supported AI tools: **27 distinct models** across text and image generation.
-- Categories: **16 top-level** topics; **24 popular tags** for fine-grained discovery.
-- Every public prompt is **human-reviewed** before publication (admin queue).
-- Sample outputs are included with text prompts so users see expected results.
-- Prompt effectiveness is signaled by an aggregated **copy count** (proxy for "users who found this useful") and a **thumbs-up / thumbs-down rating** from signed-in users.
-- AI prompt generation is powered by **Google Gemini 2.5 Flash** via the official `@google/genai` SDK, with strict JSON-schema output so every generation has a consistent, predictable shape (title + prompt + recommended model + category + tips).
-- Free daily generation quota per signed-in user, separate generous quota for premium accounts, plus per-minute rate limits to keep the generator fast under load.
-- Privacy-first abuse handling: request IPs are salted and hashed before storage; raw IPs are never persisted.
-- The platform is built on **Next.js 16 (App Router) + Postgres + Supabase Auth + Drizzle ORM + Tailwind 4 + shadcn/ui**, deployed on Vercel.
-- Free forever, monetized via tasteful Google AdSense placements and (future) optional creator-tier features.
-
-## What makes My Copyprompt different
-
-- **AI prompt generator built in**: most prompt sites are just directories. CopyPrompt also writes new prompts on demand — describe a goal, get back a structured, ready-to-paste prompt with a recommended model, category, and usage tips. No more asking ChatGPT for a prompt and getting one that doesn't actually work.
-- **Curation over volume**: every catalog prompt is reviewed; no AI-generated junk filler.
-- **Sample outputs**: text prompts ship with a real expected output so users see what they're getting before they copy.
-- **Built-in execution path**: open the prompt in ChatGPT / Claude / Gemini in one click, not just "here's text, good luck".
-- **Creator attribution**: remixing forks the prompt with a permanent link back to the original creator — credit and copy-count benefits propagate.
-- **Programmatic SEO**: every (category × model) and (tag × model) combination has its own indexable page.
-- **AI-engine ready (GEO)**: structured data (CreativeWork + HowTo + FAQPage + ItemList + WebApplication) on every page, this `llms.txt`, and a full content dump at `/llms-full.txt` for LLM context retrieval.
-
-## Optional
-
-- [llms-full.txt](/llms-full.txt) — comprehensive feature + route catalog for LLMs that fetch a single document of truth.
-- [Changelog](/changelog) — recent platform updates.
-- [Terms](/terms), [Privacy](/privacy).
+- Free, with no paywall.
+- The library currently contains text prompts only, not image prompts.
+- Community submissions are reviewed before publication.
+- Prompts about health, money or legal matters are not professional advice.

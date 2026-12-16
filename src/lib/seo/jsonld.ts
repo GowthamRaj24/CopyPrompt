@@ -126,7 +126,7 @@ export function softwareApplicationJsonLd() {
     alternateName: "MyCopyPrompt",
     url: base,
     description:
-      "A free AI prompt generator + curated prompt library. Describe your goal in plain English and our generator (powered by Google Gemini 2.5 Flash) writes a production-ready prompt in seconds — or search 297+ human-reviewed prompts for ChatGPT, Claude, Gemini, Midjourney, Flux, DALL-E, Stable Diffusion and 20+ other AI tools. Built-in save / collection / favorite / remix / one-click open-in-model.",
+      "A free AI prompt generator + curated prompt library. Describe your goal in plain English and our generator (powered by Google Gemini 2.5 Flash) writes a production-ready prompt in seconds — or search a curated library of text prompts for ChatGPT, Claude and other chat models. Built-in save / collection / favorite / remix / one-click open-in-model.",
     applicationCategory: "ProductivityApplication",
     applicationSubCategory: "AI Prompt Generator and Library",
     operatingSystem: "Web (any modern browser)",
@@ -154,15 +154,14 @@ export function softwareApplicationJsonLd() {
       "Privacy-first abuse handling — request IPs are salted and hashed before storage; raw IPs are never persisted",
       "Every generation is audit-logged (success and failure) so the platform can keep results high-quality over time",
       // Discovery
-      "Full-text search across 297+ curated prompts",
+      "Full-text search across the prompt library",
       "Semantic search via vector embeddings",
-      "Filter by AI model (27 supported) and category (16 top-level)",
+      "Browse by AI model and category",
       "Trending, just-added, most-viewed, and top-rated rails on the homepage",
       "Programmatic per-model, per-category, and per-tag indexable pages",
       // Per-prompt
       "One-click copy with built-in 'open in ChatGPT / Claude / Gemini / Mistral / Pi / Perplexity' deep links",
-      "Sample expected output included with every text prompt",
-      "Negative prompts and parameters for image prompts, with sample images where the author supplied them",
+      "Illustrative sample output on most prompts",
       "Curator notes and usage tips on each prompt",
       "Aggregate copy count, view count, and thumbs-up/down rating per prompt",
       "Similar-prompt recommendations via semantic search",
@@ -176,7 +175,7 @@ export function softwareApplicationJsonLd() {
       // Creator economy
       "Public contributor leaderboard ranked by total copies received",
       "Prompt remix — fork any prompt with permanent attribution chain back to the original author",
-      "Submit prompts publicly (admin reviewed within 24h) or privately (instant unlisted share URL)",
+      "Submit prompts publicly (reviewed before publication) or privately (instant unlisted share URL)",
       // Sharing
       "Per-route social share cards (Open Graph + Twitter Large Card) generated at request time",
       "Web Share API with marketing blurb above the URL on supported platforms",
@@ -408,6 +407,7 @@ export function articleJsonLd(opts: {
   headline: string;
   description: string;
   datePublished: string;
+  dateModified?: string;
 }) {
   const pageUrl = abs(opts.url);
   return {
@@ -418,6 +418,7 @@ export function articleJsonLd(opts: {
     headline: opts.headline,
     description: opts.description,
     datePublished: opts.datePublished,
+    ...(opts.dateModified ? { dateModified: opts.dateModified } : {}),
     author: {
       "@type": "Organization",
       name: SITE_NAME,

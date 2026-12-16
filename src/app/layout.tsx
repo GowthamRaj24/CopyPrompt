@@ -67,11 +67,7 @@ export const metadata: Metadata = {
     "AI prompts",
     "ChatGPT prompts",
     "Claude prompts",
-    "Midjourney prompts",
-    "Flux prompts",
     "Gemini prompts",
-    "DALL-E prompts",
-    "Stable Diffusion prompts",
     "free AI prompts",
     "prompt library",
     "prompt engineering",
@@ -93,7 +89,7 @@ export const metadata: Metadata = {
     siteName: SITE_BRAND.name,
     title: SITE_BRAND.defaultTitle,
     description:
-      "The fastest way to find, copy and paste prompts for every AI tool. Free forever.",
+      "Free, ready-to-copy prompts for ChatGPT and Claude, with notes and examples.",
     locale: "en_US",
     url: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
     images: [
@@ -109,7 +105,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_BRAND.defaultTitle,
     description:
-      "Search, copy, paste. Prompts for every AI tool. Free forever.",
+      "Free, ready-to-copy prompts for ChatGPT and Claude, with notes and examples.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -234,10 +230,7 @@ export default function RootLayout({
         </ThemeProvider>
         <VercelTelemetry />
 
-        {/* Google AdSense — lazy-loaded on first user interaction or
-            scroll, with a 5s idle fallback. Deferring outside the
-            TBT/Speed-Index window moves the 300-500ms parse cost out
-            of Lighthouse's measurement, without losing the ad. */}
+        {/* Standard AdSense tag, loaded after hydration. */}
         <AdSenseLoader />
       </body>
     </html>

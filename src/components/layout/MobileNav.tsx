@@ -16,9 +16,8 @@ import { useCurrentUser } from "@/components/auth/CurrentUserProvider";
 
 const NAV_LINKS = [
   { href: "/search", label: "Browse all" },
-  { href: "/search?type=image", label: "Image prompts" },
-  { href: "/search?type=text", label: "Text prompts" },
-  { href: "/search?sort=trending", label: "Trending" },
+  { href: "/guides", label: "Guides" },
+  { href: "/about", label: "About" },
   { href: "/favorites", label: "Favorites" },
 ];
 
@@ -33,7 +32,7 @@ export function MobileNav() {
         <button
           type="button"
           aria-label="Open menu"
-          className="press grid size-8 place-items-center rounded-lg border border-border/50 bg-card/60 transition-colors hover:bg-card md:hidden"
+          className="press grid size-8 place-items-center rounded-lg border border-border/50 bg-card/60 transition-colors hover:bg-card lg:hidden"
         >
           <MenuIcon className="size-4" />
         </button>
