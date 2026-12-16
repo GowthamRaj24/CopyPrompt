@@ -146,8 +146,8 @@ export function CommandTrigger({ mobile = false }: CommandTriggerProps) {
         onClick={() => setOpen(true)}
         className={
           mobile
-            ? "press grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground md:hidden"
-            : "press hidden h-9 min-w-[200px] items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground lg:min-w-[240px] md:inline-flex"
+            ? "press grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground lg:hidden"
+            : "press hidden h-9 min-w-[200px] items-center gap-2 rounded-lg border-0 bg-transparent px-2.5 text-[13px] text-muted-foreground transition-colors hover:bg-muted/80 hover:text-foreground 2xl:min-w-[240px] lg:inline-flex"
         }
         aria-label="Search (Cmd+K)"
       >

@@ -2,313 +2,414 @@ export interface GuideArticle {
   slug: string;
   title: string;
   description: string;
-  readTimeMinutes: number;
   publishedAt: string;
+  /** Set when the body is substantially rewritten. */
+  updatedAt?: string;
   /** Markdown body */
   body: string;
+}
+
+const WORDS_PER_MINUTE = 220;
+
+/** Reading time worked out from the body, so the label can never overstate it. */
+export function guideReadMinutes(guide: GuideArticle): number {
+  const words = guide.body.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
 }
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: "chatgpt-prompt-engineering",
-    title: "ChatGPT prompt engineering: a practical guide",
+    title: "How to write a ChatGPT prompt: one email, rewritten four times",
     description:
-      "Learn the role-task-format pattern, placeholder tokens, and guardrails that make ChatGPT prompts reliable for writing, coding, and analysis.",
-    readTimeMinutes: 8,
+      "Start with a one-line request, fix one problem at a time, and see what each change does to the answer. Includes a template you can reuse.",
     publishedAt: "2026-06-01",
-    body: `## Why structure beats length
+    updatedAt: "2026-12-16",
+    body: `Most advice on prompting is a list of rules. This guide takes one ordinary task, a renewal email to a customer, and improves the prompt in four steps. Each step fixes one specific problem, so you can see which rule does what.
 
-Most ChatGPT failures are not model failures — they are instruction failures. A prompt that says "write a blog post about AI" forces the model to guess audience, tone, length, and structure. A prompt that opens with **You are a B2B SaaS editor**, defines **600 words**, **three H2 sections**, and **banned phrases** removes guesswork.
-
-My Copyprompt templates follow this pattern because it survives model updates better than clever one-liners.
-
-## The four-block template
-
-Use four blocks in order:
-
-1. **Role + objective** — "You are a senior technical editor. Your job is to…"
-2. **Context** — paste facts, URLs, or bullet inputs the model must use
-3. **Rules** — 4–7 dos and don'ts (cite sources, no hallucinated stats, markdown output)
-4. **Output format** — headings, table, JSON schema, or word count
-
-Example skeleton:
+## Version 1: the one-line request
 
 \`\`\`text
-You are a customer success lead. Draft a renewal email for a B2B analytics account.
-
-Context:
-- Customer: {COMPANY}
-- Usage trend: {METRIC}
-- Renewal date: {DATE}
-
-Rules:
-- Lead with value delivered, not feature list
-- One clear CTA for a 15-minute call
-- Under 180 words
-- No exclamation marks
-
-Output: subject line + body in markdown
+Write a renewal email to a customer.
 \`\`\`
 
-## Placeholders
+You will get a tidy, polite email that could be from any company to any customer. That is the correct answer to the question you asked. The model doesn't know who the customer is, what they bought, whether they are happy, or what you want them to do next, so it fills every gap with the most average option.
 
-Curly-brace tokens like \`{COMPANY}\` tell humans what to swap without confusing the model. Replace every placeholder before sending; leaving \`{COMPANY}\` in place is the most common copy-paste mistake.
+The problem here isn't wording. It's missing facts.
 
-## Temperature and follow-ups
+## Version 2: add the facts only you know
 
-For factual or coding tasks, ask for **step-by-step reasoning** then **final answer only**. For creative drafts, request **two variants** (concise vs narrative) in one shot to avoid re-rolling.
+\`\`\`text
+Write a renewal email to a customer.
 
-## Common pitfalls
+Customer: Northwind Dental, 3 clinics, customer for 11 months
+What they use: appointment reminders (heavily), online booking (barely)
+Renewal date: 14 March
+Price: no change
+Their last support ticket: reminders sent twice to some patients, fixed in January
+\`\`\`
 
-- **Stacking conflicting styles** ("be brief" + "be exhaustive")
-- **Hidden constraints** buried in paragraph 3 — put rules in a list
-- **No failure mode** — add "If data is missing, ask one clarifying question"
+This is the biggest improvement of the four. Now the email can mention reminders, skip the feature they ignore, and acknowledge the January problem.
 
-## Next steps
+A quick test for this step: **could a capable new colleague do the task using only what you wrote?** If they would have to come back with questions, the model has the same questions. The difference is that it won't ask. It will guess.
 
-Browse [ChatGPT prompts on My Copyprompt](/models/chatgpt) for ready-made templates, or [submit](/submit) your own after you validate it twice in production.`,
+## Version 3: say what a good answer looks like
+
+The second version still tends to come back too long, with a warm-up paragraph and three different requests at the end. Add rules, and make each one something you could check with a yes or no.
+
+\`\`\`text
+Rules:
+- Under 130 words
+- Open with the result they got, not with "I hope you're well"
+- Mention the January duplicate-reminder fix in one sentence, without over-apologising
+- One request only: a 15-minute call before 1 March
+- No exclamation marks
+\`\`\`
+
+Compare "keep it short and professional" with "under 130 words, no exclamation marks". The first is an opinion the model has to interpret. The second is a rule you can check.
+
+Keep the list to about five rules. When there are fifteen, some will pull against each other ("be brief", "be thorough", "cover every benefit") and you can't tell which one the model dropped.
+
+## Version 4: say what to do when something is missing
+
+\`\`\`text
+If you need a number I haven't given you, write [ADD NUMBER] instead of estimating.
+After the email, list any assumptions you made in one or two lines.
+\`\`\`
+
+Without this, the model may write "you've cut no-shows by 30%", because renewal emails often contain a sentence like that. It looks like a fact and it's invented. Giving the model an approved way to leave a gap is the simplest protection against that. There's more on this in [how to check an AI answer before you use it](/guides/check-ai-answers).
+
+## The template behind it
+
+The four versions add up to four blocks, in this order:
+
+\`\`\`text
+TASK: one sentence, with a verb
+FACTS: what only you know
+RULES: three to six, each one checkable
+GAPS: what to do when information is missing
+\`\`\`
+
+You'll notice there's no "You are a world-class copywriter" line. A role can help set the vocabulary and level ("you are reviewing this as a database engineer"), but it doesn't replace facts. If you only have time to improve one block, improve FACTS.
+
+## When the answer still isn't right
+
+Fix one thing at a time, and name the problem instead of asking for "better":
+
+| What you see | What to say next |
+| --- | --- |
+| Too generic | "Which sentences could apply to any customer? Replace them using the facts above." |
+| Too long | "Cut to 90 words. Keep the January sentence." |
+| Wrong tone | Paste two sentences you wrote yourself and say "match this" |
+| Confident but unsure if true | "Mark every claim that did not come from my notes." |
+
+If you've corrected the same thing three times, start a new chat with the correction built into the prompt. A long conversation keeps all the earlier attempts in view, and they keep influencing the next one.
+
+## Try it
+
+These prompts in the library already use this structure, so you can compare them with your own:
+
+- [Cold outbound email](/prompt/cold-email-outbound-b2b): strict length and one request
+- [Landing page hero copy](/prompt/landing-page-hero-copy): asks for facts about the buyer first
+- [Reply to a rude email](/prompt/reply-to-rude-email-professional): rules about tone that you can check`,
   },
   {
-    slug: "midjourney-prompt-structure",
-    title: "Midjourney prompt structure that actually renders",
+    slug: "fill-in-prompt-placeholders",
+    title: "How to fill in prompt placeholders so the answer isn't generic",
     description:
-      "Subject, camera, lighting, and style tokens for Midjourney v6 — with examples you can copy into Discord /imagine.",
-    readTimeMinutes: 9,
-    publishedAt: "2026-06-02",
-    body: `## Midjourney is not a paragraph generator
+      "The same prompt gives a weak or a useful answer depending on what you type into the curly brackets. Worked examples for work, career and planning prompts.",
+    publishedAt: "2026-12-16",
+    body: `Every prompt in this library has placeholders in curly brackets, like \`{your_role}\` or \`{what_happened}\`. They look like form fields, so people fill them in like form fields: two or three words each. That is usually why a good prompt gives a dull answer.
 
-Midjourney parses **short, high-signal phrases** separated by commas or line breaks. Long narrative paragraphs dilute emphasis. Think: *subject → environment → lighting → camera → style reference*.
+## The same prompt, filled in twice
 
-## Core anatomy
+Here are three lines from a typical prompt for asking for a promotion. First, the quick version:
 
-| Layer | Purpose | Example |
+\`\`\`text
+MY ROLE: marketing manager
+WHAT I'VE DONE: ran campaigns, improved results
+WHAT I WANT: promotion
+\`\`\`
+
+And the version that took four minutes:
+
+\`\`\`text
+MY ROLE: marketing manager, 2 years, team of 3, report to the head of growth
+WHAT I'VE DONE:
+- moved the newsletter from monthly to weekly; sign-ups went from about 200 to 520 a month
+- took over the events budget in May when a colleague left, still doing it
+- trained two juniors who now run paid social without me
+WHAT I WANT: senior title at the April review. Salary matters less than the title this year.
+\`\`\`
+
+The first version forces the model to invent your achievements or stay vague. The second gives it three pieces of evidence, a deadline and a priority. The prompt itself didn't change.
+
+## Four things worth adding to almost any placeholder
+
+**1. A number, even a rough one.** "About 200 to 520 a month" is more useful than "improved a lot". If you're not sure, write "roughly" so the uncertainty carries through to the answer.
+
+**2. The constraint that makes your case awkward.** Budget, deadline, a person who will object, a tool you can't change. Generic advice is generic because it ignores these.
+
+**3. What you already tried.** Otherwise the first three suggestions will be things you've done.
+
+**4. What you don't want.** "Not another app" or "I won't cold-call" removes whole categories of useless answers.
+
+## When a placeholder asks for something you don't have
+
+Don't delete the line and don't make something up. Say that it's unknown:
+
+\`\`\`text
+CURRENT CONVERSION RATE: don't know, we don't track it yet
+\`\`\`
+
+That is real information. A good answer will change because of it: it might tell you what to measure first instead of assuming a figure.
+
+## What to leave out
+
+You're pasting into someone else's service, so think about what's in the text:
+
+- **Replace names** with roles: "my manager", "the client", "Employee A". The answer will be just as good.
+- **Remove identifiers**: account numbers, addresses, ID numbers, passwords, API keys, patient or student details.
+- **Check your employer's policy** before pasting contracts, source code or customer data. Many companies only allow specific tools.
+
+If you're working with a document, do a search for the company name and for "@" before you paste it.
+
+## Long inputs: paste, then point
+
+When a placeholder wants a whole document, say what part matters:
+
+\`\`\`text
+CONTRACT TEXT: (pasted below)
+WHAT I CARE ABOUT: the notice period and who owns work I do outside office hours
+\`\`\`
+
+Without the second line, you get an even summary of everything. With it, the answer starts where you need it to.
+
+## A 30-second check before you send
+
+1. Is there any \`{bracket}\` left? Unfilled placeholders are easy to miss near the bottom.
+2. Could someone else in my job send exactly this text? If yes, add one fact that's only true for me.
+3. Is there anything in here I wouldn't want stored by another company?
+
+## Practise on these
+
+Each of these depends heavily on what you put into it, so the difference is easy to see:
+
+- [Ask for a promotion with data](/prompt/ask-for-promotion-with-data)
+- [Monthly zero-based budget](/prompt/monthly-budget-zero-based)
+- [Ideal week with time blocking](/prompt/time-blocking-ideal-week)`,
+  },
+  {
+    slug: "check-ai-answers",
+    title: "How to check an AI answer before you use it",
+    description:
+      "AI models write true and false sentences in the same confident tone. A short routine for finding the parts that need checking, and how to check them.",
+    publishedAt: "2026-12-16",
+    body: `A chat model produces text that is likely to follow from your question. Often that's also true. Sometimes it isn't, and nothing in the tone tells you which is which. You don't need to check every sentence, but you do need to know which ones to check.
+
+## Where errors cluster
+
+Some kinds of statement go wrong far more often than others. Look for these first:
+
+| Type of claim | Why it's risky | How to check |
 | --- | --- | --- |
-| Subject | Who/what | "solo mountaineer, red jacket" |
-| Scene | Where | "alpine ridge, pre-dawn fog" |
-| Lighting | Mood | "soft rim light, cool shadows" |
-| Camera | Lens feel | "35mm film still, shallow DOF" |
-| Style | Aesthetic | "editorial outdoor, muted palette" |
+| Exact statistics | Easy to generate, hard to notice | Find the original report, not an article quoting it |
+| Quotes | Often a paraphrase with quote marks added | Search the exact sentence in quotes |
+| Books, papers, court cases | Titles and authors can be blended together | Look it up in a library catalogue, Google Scholar or the court's site |
+| Prices, opening hours, rules | The model may be working from old information | The official page, today |
+| Who invented or said something first | Famous names attract credit | An encyclopedia entry with sources |
+| Code using a specific library | Functions may not exist in your version | Run it, and check the library's documentation |
 
-## Parameters that matter
+General explanations, rewording, and structure (an outline, an agenda, a list of questions) are lower risk, because you can judge them by reading them.
 
-- **Aspect ratio** — \`--ar 16:9\` for banners, \`--ar 2:3\` for posters
-- **Style raw** — when you want less default beautification
-- **No** — use sparingly; describe what you want instead of long negative lists
+## The three-pass routine
 
-## Reference images
+**Pass 1: mark the checkable claims.** Ask the model to do the tedious part:
 
-When using \`--cref\` or style references, keep language consistent with the reference (wardrobe, palette). Change one variable at a time when iterating.
+\`\`\`text
+List every factual claim in your last answer that someone could look up.
+For each one, say whether it came from the text I gave you or from your general knowledge.
+\`\`\`
 
-## Workflow on My Copyprompt
+This list is a to-do list, not a verdict. The model can be wrong about its own sources too. But it turns a page of prose into six lines you can work through.
 
-1. Start from a prompt you already like
-2. Copy the prompt block
-3. Paste into Discord \`/imagine\`
-4. Adjust \`--ar\` only if the curator note suggests a different crop
+**Pass 2: check the claims that would hurt.** Ask what happens if a claim is wrong. A wrong example in your own notes costs nothing. A wrong notice period in a resignation letter costs a month's pay. Check from the most expensive mistake down, and stop when the rest wouldn't matter.
 
-## Quality checks
+**Pass 3: check what's missing.** Wrong statements are visible and gaps aren't. Try:
 
-Before publishing your own Midjourney prompt to the community:
+\`\`\`text
+What would someone who disagrees with this answer say you left out?
+What would change your recommendation?
+\`\`\`
 
-- Include **at least one output image** you generated with the exact text
-- Add a **curator note** explaining which words are load-bearing
-- Mention **version-specific quirks** (v6 vs niji)
+## Questions that don't work
 
-## Explore further
+**"Are you sure?"** This mostly tests how agreeable the model is. It may apologise and change a correct answer. Ask for something specific instead: "Which section of the document supports the second point? Quote it."
 
-Read our [Flux prompting guide](/guides/flux-image-prompting) for cross-model comparison.`,
-  },
-  {
-    slug: "flux-image-prompting",
-    title: "Flux image prompting: Dev, Schnell, and Pro",
-    description:
-      "How to write Flux-friendly prompts, tune guidance and steps, and when to switch between Dev, Schnell, and Pro.",
-    readTimeMinutes: 7,
-    publishedAt: "2026-06-03",
-    body: `## Natural language first
+**"Give me sources."** If the tool isn't searching the web, the sources are generated the same way as everything else. Open each one. If the link doesn't exist or doesn't say what's claimed, throw out the claim, not just the link.
 
-Flux models (Dev, Schnell, Pro, Kontext) respond well to **descriptive prose** with explicit materials and lighting. Unlike older SD tag soups, write scenes as art direction notes.
+**"Rate your confidence out of 10."** You'll get a number. It isn't a measurement.
 
-## Model selection
+## Reduce the problem at the start
 
-- **Schnell** — layout exploration, storyboards, fast A/B
-- **Dev** — default quality for most social and concept work
-- **Pro** — hero assets, print-bound detail, client delivery
-- **Kontext** — edit existing images while preserving subject identity
+You'll have less to check if the prompt gives the model a way out:
 
-## Parameter hygiene
+\`\`\`text
+Use only the information I've pasted.
+If the answer isn't in it, say "not in the document".
+Where you'd need a figure I haven't given, write [CHECK] instead of estimating.
+\`\`\`
 
-Document in your prompt or curator note:
+Some prompts in this library already do this. The [three-day trip planner](/prompt/weekend-trip-3-day-planner) marks places it is unsure about with [check], and the [bank dispute letter](/prompt/dispute-charge-bank-letter) marks rules that need verifying.
 
-- **Steps** — higher for fine texture; lower for drafts
-- **Guidance** — too high causes waxiness; too low drifts from prompt
-- **Aspect ratio** — set in UI or embed in workflow JSON
+## Subjects where checking isn't enough
 
-## Negative prompts
+For health, legal, tax and money decisions, a well-checked answer can still be wrong for *you*, because it depends on your country, your contract or your medical history. Use the model to prepare: to understand the vocabulary, organise your facts, and list the questions to ask. Then ask someone qualified. An hour with a professional goes a lot further when you arrive with a clear summary and five good questions.
 
-Flux often needs **short negatives** ("no watermark, no text overlay") rather than SD-style walls of exclusions.
+If you or someone near you is in danger or crisis, contact local emergency services or a crisis line, not a chatbot.
 
-## Building a reusable template
+## The short version
 
-1. Lock composition language (camera height, subject placement)
-2. Parameterize nouns (\`{PRODUCT_NAME}\`, \`{COLOR_PALETTE}\`)
-3. Attach **proof images** from the exact settings you document
-
-## Library starting points
-
-Start with short prompts on Flux Schnell to explore compositions, then move to Flux Dev or Pro for the final render.
-
-## Submitting Flux prompts
-
-When you [submit](/submit) an image prompt, upload real outputs (HTTPS URLs). Placeholder stock images delay approval and hurt site quality standards.`,
+- Same confident tone for true and false, so tone tells you nothing.
+- Check numbers, quotes, citations, prices and rules first.
+- Start with the claim that would cost the most if it were wrong.
+- Build "say so if you don't know" into the prompt.`,
   },
   {
     slug: "claude-prompt-best-practices",
-    title: "Claude prompt best practices for long documents",
+    title: "Working with long documents in Claude",
     description:
-      "System-style prefaces, XML sections, and citation rules that make Claude Sonnet and Opus outputs consistent.",
-    readTimeMinutes: 7,
+      "How to ask about contracts, reports and transcripts: where to put the document, how to get quotes you can verify, and what to do when it misses something.",
     publishedAt: "2026-06-04",
-    body: `## Claude prefers explicit structure
+    updatedAt: "2026-12-16",
+    body: `Pasting a forty-page report and asking for a summary gives you a shorter report. It rarely gives you what you needed, which was usually an answer to a question. This guide covers how to set up long-document work in Claude. Most of it applies to other chat models as well.
 
-Anthropic models follow **delimiters** reliably. Wrap inputs and outputs:
+## Separate the document from the instructions
 
-\`\`\`xml
-<document>{PASTE_SOURCE}</document>
+When instructions and document run together, a sentence in the document can be read as an instruction, or the reverse. Mark the boundary. Anthropic's own documentation recommends XML-style tags for this:
 
-<task>Summarize risks for an executive audience</task>
+\`\`\`text
+<document>
+(paste the full text here)
+</document>
 
-<format>
-- 5 bullets max
-- Each bullet: risk → impact → mitigation
-</format>
+<question>
+Can the landlord raise the rent during the first 12 months?
+</question>
 \`\`\`
 
-## Sonnet vs Opus
+The tag names aren't special. They just need to be clear and used consistently. With several documents, give each its own label, such as \`<lease_2025>\` and \`<lease_2026>\`, so that you can ask about one or compare both.
 
-- **Sonnet** — daily writing, code review, fast iteration
-- **Opus** — multi-step research, adversarial review, complex planning
+Put the document first and the question last. Anthropic suggests that order for long inputs, and it also makes follow-ups easier, because your question is next to the answer.
 
-Use Opus templates only when latency and cost are acceptable; many Sonnet prompts upgrade cleanly by adding "think step-by-step internally, output final only."
+## Ask for the quote before the answer
 
-## Document-grounded tasks
+\`\`\`text
+First, copy out the exact sentences that relate to my question, with section numbers.
+Then answer, using only those sentences.
+If nothing in the document covers it, say so.
+\`\`\`
 
-When citing uploaded PDFs or pasted text:
+This does two useful things. The answer is built on text that's actually there, and you can check it with Ctrl+F instead of rereading the contract. If a quote doesn't turn up when you search for it, don't trust the answer built on it.
 
-- Tell Claude **what to do if the answer is not in the document**
-- Request **quoted spans** or paragraph references
-- Forbid inventing statistics
+## Say who you are and what you'll do next
 
-## Safety and tone
+A summary has to leave things out. The model can only choose well if it knows what the summary is for.
 
-Claude responds well to **tone matrices** ("confident but not salesy"). Avoid asking for disallowed content; reframe red-team tasks as defensive security reviews with scope limits.
+\`\`\`text
+I'm the tenant. I'm deciding whether to sign by Friday.
+Tell me: what I'd be committing to, what's unusual, and what to ask before signing.
+\`\`\`
 
-## Templates on My Copyprompt
+Run the same lease past a landlord, a tenant and an accountant and you should get three different summaries. If you don't say which one you are, you'll get a fourth, written for nobody.
 
-Explore [Claude Sonnet](/models/claude-sonnet) and [Claude Opus](/models/claude-opus) prompts. Most include an illustrative sample output so you can compare depth before running.
+## Split the work when the document is really long
 
-## Contribute back
+With very long material, details in the middle are easier to miss. Instead of one large request, go in stages:
 
-If you maintain Claude prompts for legal review, product specs, or education, [submit them publicly](/submit) with a curator note describing attachment size limits that worked for you.`,
-  },
-  {
-    slug: "image-vs-text-prompts",
-    title: "Image prompts vs text prompts: choose the right tool",
-    description:
-      "When to use Midjourney/Flux versus ChatGPT/Claude, and how My Copyprompt organizes both types.",
-    readTimeMinutes: 6,
-    publishedAt: "2026-06-05",
-    body: `## Two different animals
+1. **Map it.** "List every section with a one-line description."
+2. **Choose.** Pick the sections that matter for your decision.
+3. **Go deep.** Ask your question about those sections only.
+4. **Sweep.** "Is there anything in the other sections that changes this answer?"
 
-**Text prompts** instruct language models to produce words: emails, code, analysis, plans.
+Step 4 matters. Exceptions tend to sit far away from the rule they change, in definitions, schedules and appendices.
 
-**Image prompts** instruct diffusion models to produce pixels: characters, products, scenes.
+## Transcripts need different instructions
 
-Copying an image prompt into ChatGPT will **describe** an image, not render one. Copying a chat prompt into Midjourney will ignore most formatting.
+Meeting transcripts are full of half-finished ideas. Without guidance, "we could maybe look at March" becomes "Launch: March". Ask for the categories separately:
 
-## How My Copyprompt separates them
+\`\`\`text
+From this transcript, list:
+- Decisions: only where someone clearly agreed
+- Suggestions: raised, not agreed
+- Actions: task, owner, date. Write "no owner" if nobody took it
+- Open questions
+\`\`\`
 
-- **Browse → Image / Text** filters the catalog by model type
-- **Model pages** ([/models](/models)) group prompts by target tool
-- **Categories** map to use cases (marketing, portraits, coding)
+The "no owner" line is often the most useful part of the output.
 
-Always check the model badge on a prompt page before copying.
+## When it gets something wrong
 
-## Proof expectations
+- **It missed a clause:** quote the clause and ask how it changes the answer. Don't just say "look again".
+- **It mixed in outside knowledge:** "Which parts of that answer are not from the document?"
+- **It's too cautious:** ask for the reading that's most likely and the strongest alternative reading, in one line each.
 
-| Type | Proof on My Copyprompt |
-| --- | --- |
-| Image | Reference renders (1–3 images) |
-| Text | Sample output panel showing real model response |
+## Before you paste
 
-Submissions without proof are unlikely to be approved.
+Remove names, account numbers and anything confidential you aren't allowed to share. For contracts, use the answer to prepare questions for a lawyer, not to replace one. A model can tell you what a clause says. It can't tell you how it would be enforced where you live.
 
-## Picking a workflow
+## Prompts that use this approach
 
-1. Define deliverable (PNG vs markdown doc)
-2. Pick model family
-3. Filter library by model or category
-4. Copy prompt + read curator note
-5. Iterate locally, then remix or submit improvements
-
-## Deep dives
-
-- [ChatGPT prompt engineering](/guides/chatgpt-prompt-engineering)
-- [Midjourney structure](/guides/midjourney-prompt-structure)
-- [Flux prompting](/guides/flux-image-prompting)`,
+- [Summarise a long document for a decision](/prompt/summarize-long-document-actionable)
+- [Explain a contract clause in plain English](/prompt/contract-clause-plain-english)
+- [Review an NDA](/prompt/nda-review-redline)`,
   },
   {
     slug: "how-to-use-copyprompt",
-    title: "How to use My Copyprompt effectively",
+    title: "How this library works, and how to get the most from it",
     description:
-      "Search, collections, favorites, remix, and submission — a complete tour of the platform beyond copy-paste.",
-    readTimeMinutes: 6,
+      "What's on a prompt page, what the labels mean, what you need an account for, and what makes a submission likely to be accepted.",
     publishedAt: "2026-06-06",
-    body: `## What My Copyprompt is
+    updatedAt: "2026-12-16",
+    body: `My Copyprompt is a collection of prompts you copy into your own AI tool. It doesn't run them for you. This page explains how the pieces fit together.
 
-My Copyprompt is a **curated prompt library**, not a model host. We do not run ChatGPT or Midjourney for you — we store reviewed prompts, usage notes, and sample outputs so you can copy them into your own tools in one click.
+## Finding a prompt
 
-## Find prompts
+Search by the thing you're trying to produce, not by topic. "Resignation" or "lease" works better than "career" or "legal". If you'd rather browse, the [full list](/search) can be sorted by newest or most copied, and each category page lists the prompts for one kind of work.
 
-- **Search** — keyword + semantic relevance
-- **Categories** — use-case taxonomies (coding, portraits, marketing)
-- **Models** — filter by target AI tool
-- **Tags** — cross-cutting topics (#logo, #cyberpunk)
-- **Collections** — themed boards curated by editors or users
+## Reading a prompt page
 
-## Use a prompt
+- **The prompt** is the text you copy. Words in \`{curly_brackets}\` are for you to replace. There's a [separate guide](/guides/fill-in-prompt-placeholders) on doing that well, because it affects the answer more than anything else.
+- **Note from the curator** says why the prompt is built the way it is, or what to change first if the result isn't right.
+- **Sample output** is an illustrative example of the shape and level of detail to expect. It isn't a recording of a particular model's answer, and yours will be different.
+- **Model** is the tool the prompt was written for. Text prompts are plain language, so they generally work in other chat models as well.
+- **Parameters** such as temperature only apply if you're calling a model through its API. In the normal ChatGPT, Claude or Gemini apps you can ignore them.
 
-1. Open a prompt page
-2. Read the curator note and FAQ
-3. Click **Copy**
-4. Paste into your AI tool
-5. Replace \`{placeholders}\`
+## Using it
 
-No account required for browsing or copying.
+1. Copy the prompt.
+2. Paste it into your AI tool, and replace every placeholder before you send.
+3. Read the answer against the rules in the prompt. If it broke one, say which.
+4. [Check anything factual](/guides/check-ai-answers) before you rely on it.
 
-## Save and organize (account)
+## What an account adds
 
-- **Favorites** — heart prompts for quick access
-- **Collections** — private or public boards (share at \`/c/your-slug\`)
-- **Copy history** — recent prompts you copied (signed-in users)
+You can search, read and copy without one. Signing in lets you save favourites, group prompts into collections, see what you copied in the last 30 days, and use the [prompt generator](/generate), which drafts a new prompt from a description using Google's Gemini.
 
-## Remix and submit
+## Submitting a prompt
 
-- **Remix** forks a public prompt with attribution to the original author
-- **Submit** sends prompts through human review (~24 hours)
-- Public submissions need **proof** (images or sample output) and a **curator note**
+Submissions are read by a person before they're published. The ones that get accepted usually have four things:
 
-## Generate new prompts
+- **One clear job.** "Write a follow-up after a job interview", not "help with emails".
+- **Placeholders for facts** the model couldn't know.
+- **Rules you can check**, such as a length, a format or something to avoid.
+- **A sample of the result**, so readers can see what they'd get.
 
-Signed-in users can use [/generate](/generate) to draft prompts with Gemini, then edit before submitting.
+We turn down prompts that duplicate one already here, and prompts that ask a model to state facts it has no way of knowing.
 
-## Quality bar
+## Found a mistake?
 
-We review submissions for clarity, proof, and originality. Low-effort duplicates or prompts without guidance are rejected — this keeps the library useful for everyone and maintains publisher quality standards.
-
-## Help and contact
-
-Read [About](/about) for the full feature list or email [hello@mycopyprompt.in](/contact) with questions.`,
+Tell us through the [contact page](/contact) with the address of the page. Corrections are welcome, including small ones.`,
   },
 ];
 

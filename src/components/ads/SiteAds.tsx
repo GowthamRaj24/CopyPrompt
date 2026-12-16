@@ -3,27 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AdSlot } from "@/components/ads/AdSlot";
-import { ADSENSE_CLIENT, ADSENSE_SLOTS } from "@/lib/adsense";
-
-/**
- * No ads on auth/admin screens, private/utility screens, or community pages
- * that are still thin — Google disallows ads on screens without substantial
- * publisher content, and these pages are mostly forms or empty lists.
- */
-const HIDE_PREFIXES = [
-  "/signin",
-  "/signup",
-  "/forgot-password",
-  "/reset-password",
-  "/admin",
-  "/account",
-  "/favorites",
-  "/submit",
-  "/s/",
-  "/u/",
-  "/contributors",
-  "/collections",
-];
+import { ADSENSE_CLIENT, ADSENSE_SLOTS, isAdFreePath } from "@/lib/adsense";
 
 type SlotKey = "display" | "multiplex";
 type SlotStatus = "pending" | "filled" | "unfilled";
@@ -55,7 +35,7 @@ export function SiteAds() {
   }, [statuses]);
 
   if (!ADSENSE_CLIENT) return null;
-  if (HIDE_PREFIXES.some((p) => pathname.startsWith(p))) return null;
+  if (isAdFreePath(pathname)) return null;
   if (allUnfilled) return null;
 
   /*

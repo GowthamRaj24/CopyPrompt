@@ -215,16 +215,13 @@ export default async function GeneratePage({
             What makes a great AI prompt?
           </h3>
           <p className="mt-3 text-[14.5px] leading-[1.7] text-foreground/85">
-            Every prompt our generator writes follows the same proven structure
-            used by the best published prompt libraries. It opens with a clear
+            Every prompt our generator writes follows the same structure. It opens with a clear
             role and objective (&ldquo;You are X. Your job is Y.&rdquo;),
             specifies what placeholders the user must fill in, lists four to
             seven specific rules (do this, don&apos;t do that), defines the
             output format the user wants back, and ends with a single warning
-            about the most common failure mode for that task. This structure
-            is what separates a prompt that consistently produces useful
-            results from one that you have to retry six times to get what you
-            meant.
+            about the most common failure mode for that task. Read it
+            through and correct anything that doesn&apos;t fit before you use it.
           </p>
 
           <h3 className="mt-10 text-xl font-bold tracking-[-0.015em] md:text-2xl">
@@ -236,29 +233,26 @@ export default async function GeneratePage({
               Yes. Every signed-in user gets 30 generations per day on the
               free tier — more than enough for most users. Generations are
               processed via Google Gemini&apos;s free tier under the hood, so
-              there&apos;s no paywall. Browsing the existing catalog of 297+
-              prompts is free without an account.
+              there&apos;s no paywall. Browsing the existing library is free without an account.
             </Faq>
             <Faq question="Which AI model does the generator use?">
-              We use Google Gemini 2.5 Flash because it is fast, accurate, and
-              free to use through Google AI Studio at our current scale. The
-              generator&apos;s system instructions are tuned by hand to produce
-              prompts that match how the best prompt engineers write them, not
-              what Gemini would output by default.
+              We use Google Gemini 2.5 Flash because it is fast and
+              inexpensive to run. The generator adds its own instructions, so
+              the result follows a fixed structure: role, inputs, rules and
+              output format.
             </Faq>
             <Faq question="Will the prompts work in ChatGPT and Claude too?">
               Yes — the generated prompts are model-agnostic by design. The
               generator picks the most appropriate model slug as a suggestion,
               but every text prompt is portable to ChatGPT, Claude, Gemini,
-              Perplexity, or any other LLM. For image prompts (Midjourney,
-              Flux, DALL-E, Stable Diffusion) the syntax also transfers
-              cleanly across models.
+              Perplexity, or any other LLM. Image prompts are less portable: Midjourney
+              parameters such as --ar do nothing in other tools.
             </Faq>
             <Faq question="Can I submit my generated prompt to the public catalog?">
               Yes. After generating, click <em>Submit to catalog</em> and the
               fields are pre-filled. Add a sample output (for text prompts) or
               an example image URL (for image prompts) and submit for review.
-              We review submissions within 24 hours, and approved prompts go
+              A person reviews each submission, and approved prompts go
               live with full attribution to you on your public profile.
             </Faq>
             <Faq question="What about privacy?">

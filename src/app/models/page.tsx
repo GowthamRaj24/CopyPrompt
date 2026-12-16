@@ -10,12 +10,12 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "AI models",
   description:
-    "Browse free copy-paste prompts by AI model — ChatGPT, Claude, Midjourney, Flux, Gemini, DALL-E and more.",
+    "Browse free copy-paste prompts by AI model — ChatGPT, Claude and other chat models.",
   alternates: { canonical: "/models" },
   openGraph: {
     title: "Free AI prompts by model",
     description:
-      "Find prompts for every major AI tool — image and text models.",
+      "Find prompts by the chat model they were written for.",
     url: "/models",
   },
 };
@@ -60,8 +60,10 @@ export default async function ModelsIndexPage() {
             AI models
           </h1>
           <p className="mt-3 max-w-2xl text-[14px] text-muted-foreground md:text-[15px]">
-            Every prompt is labeled for the model it was built for. Pick your
-            tool and start copying.
+            Each prompt is labelled with the model it was written for. They
+            are all plain text, so if you use a different chat tool, copy the
+            prompt anyway and adjust the output format if the first answer
+            isn&apos;t laid out the way you want.
           </p>
         </header>
 

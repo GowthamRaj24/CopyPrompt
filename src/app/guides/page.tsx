@@ -3,13 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbListJsonLd, itemListJsonLd } from "@/lib/seo/jsonld";
-import { GUIDE_ARTICLES } from "@/lib/guides/content";
+import { GUIDE_ARTICLES, guideReadMinutes } from "@/lib/guides/content";
 import { SITE_BRAND } from "@/lib/site-brand";
 
 export const metadata: Metadata = {
   title: "Prompt engineering guides",
   description:
-    "Free, in-depth guides on ChatGPT, Claude, Midjourney, and Flux prompting — written by the My Copyprompt team to help you get better AI results.",
+    "Practical guides to writing prompts, filling in the details that matter, working with long documents and checking AI answers before you use them.",
   alternates: { canonical: "/guides" },
 };
 
@@ -27,7 +27,7 @@ export default function GuidesIndexPage() {
       {
         name: `${SITE_BRAND.displayName} prompt guides`,
         description:
-          "Original tutorials on prompt engineering for text and image AI tools.",
+          "Practical guides to writing prompts and checking AI answers.",
       },
     ),
   ];
@@ -50,10 +50,9 @@ export default function GuidesIndexPage() {
             Learn prompt engineering
           </h1>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground md:text-[16px]">
-            Original tutorials on writing prompts that work in production — not
-            generic listicles. Each guide includes copy-ready patterns you can
-            use in ChatGPT, Claude, Midjourney, Flux, and the rest of the
-            catalog on {SITE_BRAND.displayName}.
+            How to ask for what you want, what to put in the blanks, and how to
+            tell when an answer is wrong. Each guide works through real examples
+            you can copy.
           </p>
         </header>
 
@@ -73,7 +72,7 @@ export default function GuidesIndexPage() {
               </p>
               <p className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
                 <ClockIcon className="size-3" aria-hidden />
-                {guide.readTimeMinutes} min read
+                {guideReadMinutes(guide)} min read
               </p>
             </Link>
           ))}

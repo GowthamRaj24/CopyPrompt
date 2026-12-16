@@ -12,8 +12,8 @@ interface AuthLayoutProps {
 const HIGHLIGHTS = [
   {
     icon: ZapIcon,
-    title: "Every AI tool",
-    body: "ChatGPT, Claude, Midjourney, Flux, Gemini and beyond.",
+    title: "Works in your chat tool",
+    body: "Written for ChatGPT and Claude; most work in Gemini too.",
   },
   {
     icon: BoltIcon,
@@ -108,8 +108,8 @@ export function AuthLayout({
                 </span>
               </h2>
               <p className="mt-5 text-[15px] leading-relaxed text-muted-foreground">
-                Search, copy and paste prompts that actually work — for ChatGPT,
-                Claude, Midjourney, Flux and every AI tool you use.
+                Search, copy and paste prompts for ChatGPT, Claude and other chat
+                models.
               </p>
 
               {/* Feature list */}

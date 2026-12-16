@@ -13,6 +13,7 @@ import { HeartButton } from "@/components/prompt/HeartButton";
 import { PromptCard } from "@/components/prompt/PromptCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { formatRelativeTime } from "@/lib/format";
+import { isPromptIndexable } from "@/lib/prompt-visibility";
 import {
   breadcrumbListJsonLd,
   promptCreativeWorkJsonLd,
@@ -36,6 +37,9 @@ import { ViewBeacon } from "./components/ViewBeacon";
  * page never needs to know who the visitor is.
  */
 export const revalidate = 300;
+
+/** Below this, a counter tells the reader nothing, so it isn't shown. */
+const MIN_COPIES_TO_SHOW = 10;
 
 /**
  * Empty list = render each path on its first visit, then serve it from the
@@ -96,6 +100,9 @@ export async function generateMetadata({
       // Same as above: `twitter-image.tsx` sibling handles the image.
     },
     alternates: { canonical: `/prompt/${prompt.slug}` },
+    ...(isPromptIndexable(prompt)
+      ? {}
+      : { robots: { index: false, follow: true } }),
   };
 }
 
@@ -309,22 +316,14 @@ export default async function PromptDetailPage({ params }: PageProps) {
           )}
 
           {/* Stats */}
-          <p className="mt-4 text-[12px] text-muted-foreground">
-            <span className="font-semibold text-foreground">
-              {prompt.copyCount.toLocaleString()}
-            </span>{" "}
-            copies
-            <span className="mx-1.5 text-muted-foreground/25">·</span>
-            <span className="font-semibold text-foreground">
-              {prompt.upvotes.toLocaleString()}
-            </span>{" "}
-            saves
-            <span className="mx-1.5 text-muted-foreground/25">·</span>
-            <span className="font-semibold text-foreground">
-              {prompt.viewCount.toLocaleString()}
-            </span>{" "}
-            views
-          </p>
+          {prompt.copyCount >= MIN_COPIES_TO_SHOW && (
+            <p className="mt-4 text-[12px] text-muted-foreground">
+              <span className="font-semibold text-foreground">
+                {prompt.copyCount.toLocaleString()}
+              </span>{" "}
+              copies
+            </p>
+          )}
 
           {/* Copy CTA — primary action */}
           <div className="mt-5">
@@ -437,7 +436,7 @@ export default async function PromptDetailPage({ params }: PageProps) {
                 You might also like
               </h2>
               <p className="mt-1 text-[12.5px] text-muted-foreground">
-                Matched against every prompt in the catalog by title.
+                Prompts for related tasks.
               </p>
             </div>
             <Link

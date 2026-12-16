@@ -42,19 +42,19 @@ export async function generateMetadata({
   if (!tag) return { title: "Tag not found" };
 
   const promptCount = await countPublishedPromptsForTag(tag.id);
-  const indexable = promptCount >= MIN_TAG_PROMPTS_FOR_INDEX;
 
-  const title = `#${tag.name} AI prompts — free for ChatGPT, Midjourney & more`;
-  const description = `Browse ${promptCount} free, copy-paste-ready prompts tagged #${tag.name.toLowerCase()} for ChatGPT, Claude, Midjourney, Flux, Gemini and every major AI tool.`;
+  const title = `#${tag.name} AI prompts — free for ChatGPT and Claude`;
+  const description = `Browse ${promptCount} free, copy-paste-ready prompts tagged #${tag.name.toLowerCase()} for ChatGPT, Claude and other chat models.`;
 
   return {
     title: `#${tag.name} prompts`,
     description,
-    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
+    // Tag pages re-list prompts that already have their own page and a
+    // category page, so they help navigation but add nothing to the index.
+    robots: { index: false, follow: true },
     keywords: [
       `${tag.name} prompts`,
       `${tag.name} AI prompts`,
-      `${tag.name} Midjourney prompts`,
       "free AI prompts",
       "prompt library",
     ],

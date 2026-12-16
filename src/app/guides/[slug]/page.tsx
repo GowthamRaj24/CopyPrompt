@@ -7,6 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getAllGuideSlugs,
   getGuideBySlug,
+  guideReadMinutes,
 } from "@/lib/guides/content";
 import { articleJsonLd, breadcrumbListJsonLd } from "@/lib/seo/jsonld";
 
@@ -59,6 +60,7 @@ export default async function GuidePage({ params }: PageProps) {
       headline: guide.title,
       description: guide.description,
       datePublished: guide.publishedAt,
+      dateModified: guide.updatedAt,
     }),
   ];
 
@@ -87,7 +89,7 @@ export default async function GuidePage({ params }: PageProps) {
         </nav>
 
         <header className="reveal delay-1 mb-10 border-b border-border pb-6">
-          <p className="eyebrow mb-2">Guide · {guide.readTimeMinutes} min read</p>
+          <p className="eyebrow mb-2">Guide · {guideReadMinutes(guide)} min read</p>
           <h1 className="text-3xl font-bold tracking-[-0.02em] text-balance md:text-4xl">
             {guide.title}
           </h1>

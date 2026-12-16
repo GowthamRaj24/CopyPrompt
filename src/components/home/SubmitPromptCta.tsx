@@ -26,7 +26,7 @@ const ROTATING_QUOTES = [
   },
   {
     text: "If it worked for you twice, it deserves to be here.",
-    author: "Quality bar, human-reviewed",
+    author: "Our quality bar",
   },
   {
     text: "Drop the template you'd send a friend — not the one you'd sell.",
@@ -47,7 +47,7 @@ const STEPS = [
   {
     icon: ClockIcon,
     title: "We review",
-    detail: "Real humans · ~24 hours",
+    detail: "Read by a person before it goes live",
   },
   {
     icon: SparklesIcon,
@@ -58,7 +58,7 @@ const STEPS = [
 
 const TRUST = [
   "Free forever",
-  "Human-reviewed",
+  "Reviewed before publishing",
   "Email when approved",
 ] as const;
 
@@ -138,8 +138,8 @@ export function SubmitPromptCta() {
               </h2>
 
               <p className="mt-3 max-w-md text-[14px] leading-relaxed text-muted-foreground">
-                Share the exact wording, tags, and sample output. We test every
-                submission before it hits the library.
+                Share the exact wording, tags, and sample output. Every
+                submission is read before it&apos;s published.
               </p>
 
               {/* Rotating quote */}

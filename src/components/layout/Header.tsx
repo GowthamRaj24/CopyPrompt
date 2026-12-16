@@ -29,13 +29,13 @@ export function Header() {
         <div className="container relative mx-auto flex h-[60px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:gap-8">
           <LogoLink size="md" variant="header" className="shrink-0" />
 
-          <div className="absolute left-1/2 hidden -translate-x-1/2 md:block">
+          <div className="hidden lg:block 2xl:absolute 2xl:left-1/2 2xl:-translate-x-1/2">
             <Suspense fallback={<HeaderNavFallback />}>
               <HeaderNav />
             </Suspense>
           </div>
 
-          <div className="hidden items-center gap-2 md:flex">
+          <div className="hidden items-center gap-2 lg:flex">
             <div className="flex items-center gap-0.5 rounded-xl border border-border/50 bg-card/30 p-0.5 shadow-[inset_0_1px_0_0_oklch(1_0_0/0.05)] backdrop-blur-sm dark:bg-card/20">
               <CommandTrigger />
               <ThemeToggle className="size-9 rounded-lg border-0 bg-transparent hover:bg-muted/80" />
@@ -54,7 +54,7 @@ export function Header() {
               variant="ghost"
               size="sm"
               asChild
-              className="press h-9 gap-1.5 rounded-lg px-3 text-[13px] font-medium text-muted-foreground hover:bg-muted/60 hover:text-foreground"
+              className="press hidden h-9 gap-1.5 rounded-lg px-3 xl:inline-flex text-[13px] font-medium text-muted-foreground hover:bg-muted/60 hover:text-foreground"
             >
               <Link href="/submit">
                 <PlusIcon className="size-3.5" strokeWidth={2.2} />
@@ -65,7 +65,7 @@ export function Header() {
             <HeaderAccount />
           </div>
 
-          <div className="flex items-center gap-1 md:hidden">
+          <div className="flex items-center gap-1 lg:hidden">
             <CommandTrigger mobile />
             <ThemeToggle className="size-9 rounded-lg" />
             <MobileNav />

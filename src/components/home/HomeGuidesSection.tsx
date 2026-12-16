@@ -19,8 +19,8 @@ export function HomeGuidesSection() {
               Prompt engineering guides
             </h2>
             <p className="mt-1 max-w-lg text-[12.5px] text-muted-foreground">
-              Original tutorials on ChatGPT, Claude, Midjourney, and Flux — not
-              generic tips lists.
+              How to write a prompt, what to put in the blanks, and how to check
+              the answer.
             </p>
           </div>
           <Link
