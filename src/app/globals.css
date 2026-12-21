@@ -1547,3 +1547,81 @@ section:not(:has([data-inview])) .hiw-to { opacity: 1; transform: none; filter: 
 @media (prefers-reduced-motion: reduce) {
   .hero-light::before, .hero-light::after { animation: none; }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   BORDER BEAMS — a line of light travelling round an edge.
+   A conic gradient whose angle turns (@property), masked to a ring.
+   Crisp line, no bloom (MOTION.md §6: no glow). Still under
+   reduced motion: the ring stays, faintly, at a fixed angle.
+   ═══════════════════════════════════════════════════════════════ */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes beam-turn { to { --beam-angle: 360deg; } }
+
+/* hero film window: an indigo comet and a fainter white one opposite */
+.stage-beam {
+  position: absolute;
+  inset: -1px;
+  z-index: 5;
+  border-radius: 23px;
+  padding: 1.5px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 210deg,
+    color-mix(in oklab, #6283FF 25%, transparent) 260deg,
+    #6283FF 318deg,
+    #C9D3FF 352deg,
+    #fff 358deg,
+    transparent 360deg
+  ),
+  conic-gradient(
+    from calc(var(--beam-angle) + 180deg),
+    transparent 0deg,
+    transparent 290deg,
+    rgb(255 255 255 / 0.35) 352deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: beam-turn 6s linear infinite;
+}
+
+/* generate pill: a full spectrum ring that slowly turns, brighter on hover */
+.gen-cta { isolation: isolate; }
+.gen-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--beam-angle), #6283FF, #A78BFA, #F472B6, #FBBF24, #34D399, #6283FF);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  opacity: 0.75;
+  animation: beam-turn 5s linear infinite;
+  transition: opacity var(--dur-state) var(--ease-out);
+  z-index: -1;
+}
+.gen-cta:hover::before { opacity: 1; animation-duration: 2.5s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-beam, .gen-cta::before { animation: none; }
+  .stage-beam { --beam-angle: 140deg; opacity: 0.6; }
+}
+
+/* Page width: cap content at 1280px so wide laptops (≥1536px) keep
+   generous side margins instead of running text to the screen edge.
+   Header, hero and sections all use .container, so they stay aligned. */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 80rem;
+}

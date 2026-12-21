@@ -143,6 +143,9 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
         className="pointer-events-none absolute -inset-20 -z-10 [background:radial-gradient(45%_45%_at_50%_45%,color-mix(in_oklab,var(--primary)_20%,transparent),transparent_70%)]"
       />
 
+      {/* travelling border light: two comets chasing round the frame */}
+      <div aria-hidden className="stage-beam" style={{ opacity: fade }} />
+
       <div
         className="absolute inset-0 overflow-hidden rounded-[22px] border border-border bg-[#07080B] shadow-[0_30px_80px_rgb(0_0_0/0.5)] dark:bg-[#07080B]"
         style={{ opacity: fade }}

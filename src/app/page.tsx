@@ -341,7 +341,7 @@ export default async function HomePage() {
               ))}
             </div>
 
-            <div className="reveal delay-5 mt-6 flex items-center gap-2 text-[13px] text-muted-foreground">
+            <div className="reveal delay-5 mt-6 flex items-center gap-2.5 text-[13px] text-muted-foreground">
               <span aria-hidden>or</span>
               <HeroGenerateCta />
             </div>
