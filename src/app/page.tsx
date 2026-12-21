@@ -315,8 +315,9 @@ export default async function HomePage() {
               {promptCount > 0 ? `${promptCount} prompts, no signup to browse` : "No signup to browse"}
             </p>
 
-            <h1 className="hero-enter mt-6 max-w-[13ch] text-balance text-[clamp(2.6rem,6.2vw,4.9rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-foreground">
-              The fastest way to find AI prompts.
+            <h1 className="hero-enter mt-6 text-balance text-[clamp(2.25rem,4.4vw,3.65rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-foreground">
+              The fastest way <br className="hidden sm:block" />
+              to find AI prompts.
             </h1>
 
             <p className="reveal delay-2 mt-5 max-w-[46ch] text-balance text-[15px] leading-relaxed text-muted-foreground md:text-[17px]">
