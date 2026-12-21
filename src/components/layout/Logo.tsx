@@ -44,7 +44,7 @@ export function Logo({
         alt={`${SITE_BRAND.displayName} logo`}
         width={dim}
         height={dim}
-        className={`${sizeClasses[size]} shrink-0 object-contain drop-shadow-[0_2px_8px_oklch(0.54_0.225_270/0.25)]`}
+        className={`${sizeClasses[size]} shrink-0 object-contain`}
         priority={size === "md"}
         aria-hidden
       />

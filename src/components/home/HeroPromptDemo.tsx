@@ -92,7 +92,7 @@ export function HeroPromptDemo({ prompt }: HeroPromptDemoProps) {
         className="pointer-events-none absolute -inset-x-16 -inset-y-10 -z-10 opacity-70 [background:radial-gradient(50%_60%_at_50%_40%,color-mix(in_oklab,var(--primary)_14%,transparent),transparent_70%)]"
       />
       <figure className="overflow-hidden rounded-[18px] border border-border bg-card shadow-pop">
-        <figcaption className="flex items-center justify-between gap-3 border-b border-border px-4 py-3 sm:px-5">
+        <figcaption className="flex flex-col items-start justify-between gap-3 border-b border-border px-4 py-3 sm:flex-row sm:items-center sm:px-5">
           <div className="min-w-0">
             <p className="text-[11.5px] text-muted-foreground">
               Real prompt from the library · {prompt.modelName}

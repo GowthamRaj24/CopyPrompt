@@ -47,10 +47,6 @@ export function RecentlyCopiedRail() {
       <div className="container mx-auto px-4 py-10 sm:px-6 md:py-14">
         <div className="reveal mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end sm:gap-4 md:mb-7">
           <div className="min-w-0">
-            <p className="eyebrow mb-1.5 inline-flex items-center gap-1.5">
-              <ClockIcon className="size-3" />
-              For you
-            </p>
             <h2 className="text-[1.375rem] font-bold leading-tight tracking-[-0.03em] md:text-[1.75rem]">
               Continue where you left off
             </h2>
