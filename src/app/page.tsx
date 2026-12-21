@@ -290,10 +290,6 @@ export default async function HomePage() {
          (mesh + orbs + lattice) does the rest of the work.
          ════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="bg-hero pointer-events-none absolute inset-0 opacity-80"
-        />
 
         <div className="container relative mx-auto flex min-h-[58svh] flex-col items-center justify-center px-4 py-12 text-center sm:px-6 md:py-16">
           {/* Eyebrow pill — only when catalog has content */}

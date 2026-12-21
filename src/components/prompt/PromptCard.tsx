@@ -276,11 +276,6 @@ function CodeVisual({ prompt }: { prompt: PromptCardData }) {
         }}
       />
 
-      {/* Dot pattern background */}
-      <div
-        aria-hidden
-        className="bg-dots pointer-events-none absolute inset-0 opacity-15"
-      />
 
       {/* Window chrome — top bar */}
       <div className="relative flex items-center gap-1.5 border-b border-white/[0.04] px-3.5 py-2">

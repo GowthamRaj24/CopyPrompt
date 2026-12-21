@@ -3,10 +3,6 @@ import { PromptCardGridSkeleton } from "@/components/prompt/PromptCardSkeleton";
 export default function SearchLoading() {
   return (
     <section className="relative">
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[400px]"
-      />
 
       <div className="container relative mx-auto px-4 py-8 sm:px-6 md:py-12">
         {/* Search bar placeholder */}

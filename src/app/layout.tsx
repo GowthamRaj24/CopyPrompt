@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { AdSenseLoader } from "@/components/ads/AdSenseLoader";
 import { LazyMount } from "@/components/ads/LazyMount";
 import { SiteAds } from "@/components/ads/SiteAds";
-import { AmbientOrbs } from "@/components/ambient/AmbientOrbs";
 import { CurrentUserProvider } from "@/components/auth/CurrentUserProvider";
 import { FavoritesProvider } from "@/components/favorites/FavoritesProvider";
 import { DeferredToaster } from "@/components/layout/DeferredToaster";
@@ -184,10 +183,6 @@ export default function RootLayout({
         )}
       </head>
       <body className="flex min-h-full flex-col">
-        {/* Five colored orbs floating slowly behind every page —
-            stays outside ThemeProvider so its CSS-only animations
-            never re-mount on theme toggle. */}
-        <AmbientOrbs />
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

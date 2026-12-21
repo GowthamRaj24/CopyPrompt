@@ -182,11 +182,6 @@ export default async function PromptDetailPage({ params }: PageProps) {
       <JsonLd data={jsonLd} />
       <ViewBeacon promptId={prompt.id} />
 
-      {/* Subtle ambient background */}
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[360px]"
-      />
 
       <div className="container relative mx-auto px-4 py-5 sm:px-6 md:py-8">
         {/* Breadcrumb */}
