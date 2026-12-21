@@ -27,7 +27,7 @@ interface CopyButtonProps {
 /**
  * The most important button in the app.
  *
- * Click (or `C` anywhere) → clipboard, satisfying scale-pulse, indigo glow.
+ * Click (or `C` anywhere) → clipboard; the label cross-fades to "Copied".
  * Briefly morphs to checkmark + "Copied" before reverting.
  * Fire-and-forget POST /api/prompts/[id]/copy increments counter.
  */
@@ -46,7 +46,6 @@ export function CopyButton({
 }: CopyButtonProps) {
   const router = useRouter();
   const [copied, setCopied] = useState(false);
-  const [animating, setAnimating] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>({ kind: "hidden" });
   const [pendingFeedback, setPendingFeedback] = useState(false);
   const dismissTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -77,7 +76,6 @@ export function CopyButton({
     try {
       await navigator.clipboard.writeText(textToCopy);
       setCopied(true);
-      setAnimating(true);
       toast.success("Prompt copied", {
         description: label,
         action: launcher
@@ -92,7 +90,6 @@ export function CopyButton({
       fetch(`/api/prompts/${promptId}/copy`, { method: "POST" }).catch(() => {});
       void notifyGuestCopy();
       setTimeout(() => setCopied(false), 2000);
-      setTimeout(() => setAnimating(false), 500);
 
       // Open the micro-feedback prompt — but only on the first copy
       // of this page-session, so power-users hammering "C" don't see
@@ -189,13 +186,12 @@ export function CopyButton({
       <button
         type="button"
         onClick={copyJustPrompt}
-        className={`magnetic relative flex h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary text-primary-foreground shadow-[0_1px_2px_0_oklch(0_0_0/0.15),inset_0_1px_0_0_oklch(1_0_0/0.1),0_4px_12px_-4px_oklch(0.66_0.21_270_/_0.35)] transition-all duration-150 hover:bg-primary/90 hover:shadow-[0_1px_2px_0_oklch(0_0_0/0.15),inset_0_1px_0_0_oklch(1_0_0/0.1),0_8px_20px_-6px_oklch(0.66_0.21_270_/_0.45)] md:h-12 ${
-          animating ? "animate-copy-success" : ""
-        }`}
+        id="primary-copy-button"
+        className="press relative flex h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-xl bg-primary text-primary-foreground transition-colors duration-200 hover:bg-primary/90 md:h-12"
       >
         <span
-          className={`flex items-center gap-2 transition-all duration-150 ${
-            copied ? "scale-50 opacity-0" : "scale-100 opacity-100"
+          className={`flex items-center gap-2 transition-[opacity,transform] duration-200 ease-[var(--ease-out)] ${
+            copied ? "scale-90 opacity-0" : "scale-100 opacity-100"
           }`}
         >
           <CopyIcon className="size-3.5" strokeWidth={2} />
@@ -207,8 +203,8 @@ export function CopyButton({
           </kbd>
         </span>
         <span
-          className={`absolute flex items-center gap-2 transition-all duration-150 ${
-            copied ? "scale-100 opacity-100" : "scale-50 opacity-0"
+          className={`absolute flex items-center gap-2 transition-[opacity,transform] duration-200 ease-[var(--ease-out)] ${
+            copied ? "scale-100 opacity-100" : "scale-90 opacity-0"
           }`}
         >
           <CheckIcon className="size-3.5" strokeWidth={2.5} />
@@ -223,7 +219,7 @@ export function CopyButton({
           type="button"
           onClick={openInModel}
           aria-label={modelName ? `${launcher.label} (${modelName})` : launcher.label}
-          className="press group inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-border/60 bg-card/50 text-[12.5px] font-medium text-muted-foreground transition-all hover:border-primary/30 hover:bg-primary/[0.04] hover:text-primary md:h-10"
+          className="press group inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-xl border border-border text-[12.5px] font-medium text-muted-foreground transition-colors duration-200 hover:border-foreground/20 hover:text-foreground md:h-10"
         >
           {launcher.label}
           <ArrowUpRightIcon className="size-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
