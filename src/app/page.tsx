@@ -624,6 +624,7 @@ function PromptRail({
           prompts={prompts}
           ariaLabel={title}
           priorityCount={priorityCount}
+          morph={priorityCount > 0}
         />
       </div>
     </section>

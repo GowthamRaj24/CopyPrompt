@@ -6,7 +6,7 @@
 export function PromptCardSkeleton() {
   return (
     <div
-      className="flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-gradient-to-b from-card/95 to-card/85 shadow-soft dark:border-white/[0.06] dark:from-card/90 dark:to-card/70 dark:shadow-none"
+      className="flex flex-col overflow-hidden rounded-[18px] border border-border bg-card"
       aria-hidden="true"
     >
       {/* Visual region — 16:10 */}
