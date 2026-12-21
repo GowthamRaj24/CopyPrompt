@@ -13,7 +13,8 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { BrowseSeoSection } from "@/components/home/BrowseSeoSection";
 import { HeroGenerateCta } from "@/components/home/HeroGenerateCta";
-import { HeroPromptDemo } from "@/components/home/HeroPromptDemo";
+import { HeroStage } from "@/components/home/HeroStage";
+import { HowItWorks } from "@/components/home/HowItWorks";
 import { splitPlaceholders } from "@/lib/placeholders";
 import { HomeGuidesSection } from "@/components/home/HomeGuidesSection";
 import { RecentlyCopiedRail } from "@/components/home/RecentlyCopiedRail";
@@ -270,15 +271,14 @@ export default async function HomePage() {
   const demoSource = [...trending, ...topRated, ...recent].find(
     (p) => p.modelType === "text" && splitPlaceholders(p.promptText).some((x) => x.ph),
   );
-  const demoPrompt = demoSource
-    ? {
-        id: demoSource.id,
-        slug: demoSource.slug,
-        title: demoSource.title,
-        modelName: demoSource.modelName,
-        promptText: demoSource.promptText,
-      }
-    : null;
+  // Hero film: the demo prompt first, then two more real titles as the
+  // other search results.
+  const stagePrompts = demoSource
+    ? [
+        demoSource,
+        ...trending.filter((p) => p.id !== demoSource.id && p.modelType === "text").slice(0, 2),
+      ].map((p) => ({ title: p.title, modelName: p.modelName, promptText: p.promptText }))
+    : [];
 
   // ── Structured data for the homepage ──────────────────────
   const homepageJsonLd = [
@@ -305,45 +305,50 @@ export default async function HomePage() {
          light up: the product explained in a single glance.
          ════════════════════════════════════════════════════ */}
       <section className="relative overflow-hidden">
+        <div className="container relative mx-auto grid items-center gap-12 px-4 pt-12 pb-16 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-20 lg:pb-24 xl:gap-16">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+            <p className="reveal inline-flex items-center gap-2 rounded-full border border-border bg-card/60 py-1 pr-3 pl-1 text-[12px] text-muted-foreground backdrop-blur">
+              <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-medium text-primary">
+                Free
+              </span>
+              {promptCount > 0 ? `${promptCount} prompts, no signup to browse` : "No signup to browse"}
+            </p>
 
-        <div className="container relative mx-auto flex flex-col items-center justify-center px-4 pt-14 pb-16 text-center sm:px-6 md:pt-20 md:pb-20">
-          <h1 className="hero-enter max-w-2xl text-balance text-[clamp(2rem,5.5vw,3.75rem)] font-bold leading-[1.04] tracking-[-0.045em] text-foreground">
-            The fastest way to find AI prompts.
-          </h1>
+            <h1 className="hero-enter mt-6 max-w-[13ch] text-balance text-[clamp(2.6rem,6.2vw,4.9rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-foreground">
+              The fastest way to find AI prompts.
+            </h1>
 
-          <p className="reveal delay-2 mt-4 max-w-lg text-balance text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
-            Ready-made prompts for work, career, money and everyday life. Copy
-            one, fill in the blanks, paste it into ChatGPT or Claude.
-          </p>
+            <p className="reveal delay-2 mt-5 max-w-[46ch] text-balance text-[15px] leading-relaxed text-muted-foreground md:text-[17px]">
+              Ready-made prompts for work, career, money and everyday life. Copy
+              one, fill in the blanks, paste it into ChatGPT or Claude.
+            </p>
 
-          {/* HERO SEARCH */}
-          <div className="reveal delay-3 mt-8 w-full max-w-xl md:mt-10">
-            <HeroSearchForm placeholder="Search prompts…" />
+            <div className="reveal delay-3 mt-8 w-full max-w-xl">
+              <HeroSearchForm placeholder="Search prompts…" />
+            </div>
+
+            <div className="reveal delay-4 mt-5 flex max-w-xl flex-wrap items-center justify-center gap-1.5 lg:justify-start">
+              <span className="mr-1 text-[12.5px] text-muted-foreground">Try</span>
+              {TRY_SUGGESTIONS.map((suggestion) => (
+                <Link
+                  key={suggestion}
+                  href={`/search?q=${encodeURIComponent(suggestion)}`}
+                  className="press inline-flex items-center rounded-full border border-border bg-card/40 px-3 py-1 text-[12.5px] text-muted-foreground transition-colors duration-200 hover:border-foreground/25 hover:text-foreground"
+                >
+                  {suggestion}
+                </Link>
+              ))}
+            </div>
+
+            <div className="reveal delay-5 mt-6 flex items-center gap-2 text-[13px] text-muted-foreground">
+              <span aria-hidden>or</span>
+              <HeroGenerateCta />
+            </div>
           </div>
 
-          {/* Secondary path: write your own prompt. */}
-          <div className="reveal delay-3 mt-4 flex flex-wrap items-center justify-center gap-2 text-[12.5px] text-muted-foreground">
-            <span aria-hidden>or</span>
-            <HeroGenerateCta />
-          </div>
-
-          {/* Try suggestions — refined pills */}
-          <div className="reveal delay-4 mt-5 flex max-w-2xl flex-wrap items-center justify-center gap-1.5">
-            <span className="text-[12px] text-muted-foreground">Try</span>
-            {TRY_SUGGESTIONS.map((suggestion) => (
-              <Link
-                key={suggestion}
-                href={`/search?q=${encodeURIComponent(suggestion)}`}
-                className="press inline-flex items-center rounded-full border border-border px-2.5 py-0.5 text-[12px] text-muted-foreground transition-colors duration-200 hover:border-foreground/20 hover:text-foreground"
-              >
-                {suggestion}
-              </Link>
-            ))}
-          </div>
-
-          {demoPrompt && (
-            <div className="reveal delay-5 mt-12 w-full md:mt-14 flex justify-center">
-              <HeroPromptDemo prompt={demoPrompt} />
+          {stagePrompts.length >= 3 && (
+            <div className="reveal delay-3 w-full">
+              <HeroStage prompts={stagePrompts} />
             </div>
           )}
         </div>
@@ -383,6 +388,8 @@ export default async function HomePage() {
 
       {/* "For you" rail — only for signed-in users with copy history.
          Client-rendered so the homepage HTML stays ISR-cacheable. */}
+      <HowItWorks examples={stagePrompts.map((p) => p.title)} />
+
       <RecentlyCopiedRail />
 
       {/* ════════════════════════════════════════════════════
@@ -544,11 +551,11 @@ function SectionHeader({
   return (
     <div className="reveal mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end sm:gap-4 md:mb-7">
       <div className="min-w-0">
-        <h2 className="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em] md:text-[1.75rem]">
+        <h2 className="text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.035em] md:text-[2.25rem]">
           {title}
         </h2>
         {subtitle && (
-          <p className="mt-1.5 max-w-md text-[13px] leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-md text-[14px] leading-relaxed text-muted-foreground">
             {subtitle}
           </p>
         )}

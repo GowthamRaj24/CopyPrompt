@@ -1,3 +1,4 @@
+import { SpotlightTracker } from "@/components/motion/SpotlightTracker";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { AdSenseLoader } from "@/components/ads/AdSenseLoader";
@@ -224,6 +225,7 @@ export default function RootLayout({
           </CurrentUserProvider>
         </ThemeProvider>
         <VercelTelemetry />
+        <SpotlightTracker />
 
         {/* Standard AdSense tag, loaded after hydration. */}
         <AdSenseLoader />

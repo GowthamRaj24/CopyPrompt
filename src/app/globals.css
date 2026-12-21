@@ -1387,3 +1387,110 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   MATERIAL — one soft indigo light from above + fine film grain.
+   Static (no animation), behind everything, never intercepts input.
+   ═══════════════════════════════════════════════════════════════ */
+body {
+  background-image:
+    radial-gradient(1100px 520px at 50% -160px, color-mix(in oklab, var(--primary) 13%, transparent), transparent 70%),
+    radial-gradient(700px 400px at 85% 8%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 70%);
+  background-repeat: no-repeat;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root:not(.dark) body::after { opacity: 0.025; }
+
+/* ═══════════════════════════════════════════════════════════════
+   SPOTLIGHT — a light that follows the cursor around a card's border
+   and faintly across its surface. --mx/--my are set by SpotlightTracker.
+   ═══════════════════════════════════════════════════════════════ */
+.spotlight { position: relative; isolation: isolate; }
+.spotlight::before,
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-overlay) var(--ease-out);
+}
+/* border light: a masked 1px ring */
+.spotlight::before {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--foreground) 38%, transparent), transparent 60%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  z-index: 3;
+}
+/* surface light */
+.spotlight::after {
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in oklab, var(--primary) 7%, transparent), transparent 55%);
+  z-index: 1;
+}
+.spotlight:hover::before,
+.spotlight:hover::after,
+.group\/card:hover .spotlight::before,
+.group\/card:hover .spotlight::after { opacity: 1; }
+@media (hover: none) { .spotlight::before, .spotlight::after { display: none; } }
+
+/* ═══════════════════════════════════════════════════════════════
+   IN-VIEW — sections add [data-inview] once (InView component); their
+   children marked .iv rise in with the house ease and stagger.
+   Content is visible by default if JS never runs.
+   ═══════════════════════════════════════════════════════════════ */
+[data-inview="false"] .iv {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  filter: blur(4px);
+}
+[data-inview="true"] .iv {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition:
+    opacity var(--dur-enter) var(--ease-out),
+    transform var(--dur-enter) var(--ease-out),
+    filter var(--dur-enter) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-inview] .iv { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+}
+
+
+/* ── How it works: per-panel moments (play once on [data-inview=true]) ── */
+.hiw-caret { animation: hiw-blink 1.1s steps(1) infinite; }
+@keyframes hiw-blink { 50% { opacity: 0; } }
+.hiw-swap { display: inline-grid; vertical-align: top; }
+.hiw-swap > * { grid-area: 1 / 1; transition: opacity 450ms var(--ease-out), transform 450ms var(--ease-out), filter 450ms var(--ease-out); }
+.hiw-to { opacity: 0; transform: translate3d(0, 6px, 0); filter: blur(3px); color: var(--foreground); box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--primary) 70%, transparent); }
+[data-inview="true"] .hiw-swap .hiw-from { opacity: 0; transform: translate3d(0, -6px, 0); filter: blur(3px); transition-delay: 1100ms; }
+[data-inview="true"] .hiw-swap .hiw-to { opacity: 1; transform: none; filter: none; transition-delay: 1100ms; }
+[data-inview="true"] .hiw-swap-2 > * { transition-delay: 1500ms !important; }
+.hiw-copied { opacity: 0; transform: scale(0.9); transition: opacity 300ms var(--ease-out) 1300ms, transform 300ms var(--ease-out) 1300ms; }
+.hiw-bubble { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.98); transform-origin: bottom right; transition: opacity 600ms var(--ease-out) 1500ms, transform 600ms var(--ease-out) 1500ms; }
+[data-inview="true"] .hiw-copied,
+[data-inview="true"] .hiw-bubble { opacity: 1; transform: none; }
+/* No JS / already on screen: show the finished state. */
+section:not(:has([data-inview])) .hiw-copied,
+section:not(:has([data-inview])) .hiw-bubble { opacity: 1; transform: none; }
+section:not(:has([data-inview])) .hiw-from { opacity: 0; }
+section:not(:has([data-inview])) .hiw-to { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .hiw-caret { animation: none; }
+  .hiw-swap > *, .hiw-copied, .hiw-bubble { transition: none !important; }
+  .hiw-from { opacity: 0 !important; }
+  .hiw-to, .hiw-copied, .hiw-bubble { opacity: 1 !important; transform: none !important; filter: none !important; }
+}

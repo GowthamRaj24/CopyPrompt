@@ -83,7 +83,7 @@ export function PromptCard({
       href={`/prompt/${prompt.slug}`}
       className="group/card relative block h-full rounded-[18px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
     >
-      <div className="lift-surface relative flex h-full flex-col overflow-hidden rounded-[18px] border border-border bg-card">
+      <div className="lift-surface spotlight flex h-full flex-col overflow-hidden rounded-[18px] border border-border bg-card">
 
       {/* ── Visual region ── */}
       {/* Image prompts without a real sample image fall back to the
