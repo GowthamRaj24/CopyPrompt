@@ -1393,12 +1393,6 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
    MATERIAL — one soft indigo light from above + fine film grain.
    Static (no animation), behind everything, never intercepts input.
    ═══════════════════════════════════════════════════════════════ */
-body {
-  background-image:
-    radial-gradient(1100px 520px at 50% -160px, color-mix(in oklab, var(--primary) 13%, transparent), transparent 70%),
-    radial-gradient(700px 400px at 85% 8%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 70%);
-  background-repeat: no-repeat;
-}
 body::after {
   content: "";
   position: fixed;
@@ -1493,4 +1487,63 @@ section:not(:has([data-inview])) .hiw-to { opacity: 1; transform: none; filter: 
   .hiw-swap > *, .hiw-copied, .hiw-bubble { transition: none !important; }
   .hiw-from { opacity: 0 !important; }
   .hiw-to, .hiw-copied, .hiw-bubble { opacity: 1 !important; transform: none !important; filter: none !important; }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO LIGHT — soft indigo light falling from behind the header onto
+   the hero (MOTION.md §5: faint indigo radial light). Two layers drift
+   very slowly (20s / 26s, house ease, alternate) so the light breathes
+   without ever reading as a moving shape. Hero only; fades out before
+   the content below. Still under reduced motion.
+   ═══════════════════════════════════════════════════════════════ */
+.hero-light {
+  position: absolute;
+  inset: -120px 0 0 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 0%, #000 60%, transparent 100%);
+}
+.hero-light::before,
+.hero-light::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  will-change: transform, opacity;
+}
+/* the main fall of light: a wide, flattened ellipse from the top edge */
+.hero-light::before {
+  width: min(1400px, 140vw);
+  height: 980px;
+  background:
+    radial-gradient(50% 60% at 50% 0%, color-mix(in oklab, var(--primary) 42%, transparent) 0%, color-mix(in oklab, var(--primary) 16%, transparent) 42%, color-mix(in oklab, var(--primary) 5%, transparent) 65%, transparent 82%);
+  animation: hero-light-a 20s var(--ease-out) infinite alternate;
+}
+/* a narrower, cooler shaft that drifts against it */
+.hero-light::after {
+  width: min(700px, 90vw);
+  height: 760px;
+  background:
+    radial-gradient(50% 60% at 50% 0%, color-mix(in oklab, #9fb3ff 22%, transparent) 0%, transparent 70%);
+  animation: hero-light-b 26s var(--ease-out) infinite alternate;
+}
+@keyframes hero-light-a {
+  0%   { transform: translate3d(-4%, 0, 0) scale(1);    opacity: 0.85; }
+  50%  { transform: translate3d(3%, 12px, 0) scale(1.06); opacity: 1; }
+  100% { transform: translate3d(5%, 0, 0) scale(0.98);  opacity: 0.9; }
+}
+@keyframes hero-light-b {
+  0%   { transform: translate3d(14%, 0, 0) rotate(4deg);  opacity: 0.7; }
+  100% { transform: translate3d(-16%, 20px, 0) rotate(-5deg); opacity: 1; }
+}
+:root:not(.dark) .hero-light::before {
+  background: radial-gradient(50% 55% at 50% 0%, color-mix(in oklab, var(--primary) 16%, transparent) 0%, color-mix(in oklab, var(--primary) 5%, transparent) 45%, transparent 75%);
+}
+:root:not(.dark) .hero-light::after { opacity: 0.5; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-light::before, .hero-light::after { animation: none; }
 }

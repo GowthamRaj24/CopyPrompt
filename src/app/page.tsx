@@ -304,7 +304,8 @@ export default async function HomePage() {
          HERO — search first, then one real prompt whose blanks
          light up: the product explained in a single glance.
          ════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden">
+      <section className="relative isolate overflow-hidden">
+        <div aria-hidden className="hero-light" />
         <div className="container relative mx-auto grid items-center gap-12 px-4 pt-12 pb-16 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-20 lg:pb-24 xl:gap-16">
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
             <p className="reveal inline-flex items-center gap-2 rounded-full border border-border bg-card/60 py-1 pr-3 pl-1 text-[12px] text-muted-foreground backdrop-blur">
