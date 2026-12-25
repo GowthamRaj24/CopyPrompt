@@ -1353,6 +1353,47 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
   background: color-mix(in oklab, var(--primary) 12%, transparent);
 }
 
+/* Blanks on the prompt page are controls: click one to fill it in. */
+.ph-fill {
+  cursor: pointer;
+  transition: background-color var(--dur-state) var(--ease-out);
+}
+.ph-fill:hover {
+  background: color-mix(in oklab, var(--primary) 22%, transparent);
+}
+.ph-fill:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+/* Filled: reads as the reader's own text, underlined in indigo. */
+.ph-filled {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: var(--primary);
+  text-underline-offset: 0.25em;
+}
+.ph-input {
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 0.4em;
+  overflow: hidden;
+  resize: none;
+  vertical-align: top;
+  font: inherit;
+  color: var(--foreground);
+  background: var(--background);
+  border-radius: 4px;
+  /* a ring, not an outline: the global field rule above removes outlines */
+  box-shadow: 0 0 0 1.5px var(--primary);
+  scroll-margin-block: 6rem; /* clear of the sticky copy bar on phones */
+}
+.ph-input::placeholder { color: var(--muted-foreground); opacity: 1; }
+/* iOS zooms the page when a focused field is under 16px. */
+@media (pointer: coarse) {
+  .ph-input { font-size: 16px; }
+}
+
 /* Hover lift lives on a child so the hit area never moves. */
 .lift-surface {
   transition:
@@ -1382,7 +1423,7 @@ ins.adsbygoogle[data-ad-status="unfilled"] {
 @media (prefers-reduced-motion: reduce) {
   .lift-surface { transition: border-color var(--dur-state) linear; }
   .group\/card:hover .lift-surface { transform: none; }
-  .ph-pending { transition: none; }
+  .ph-pending, .ph-fill { transition: none; }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }

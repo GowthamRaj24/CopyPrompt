@@ -33,7 +33,7 @@ export function PromptCardCopyButton({
     e.stopPropagation();
 
     try {
-      await copyFullPrompt(promptId, promptText);
+      const fullText = await copyFullPrompt(promptId, promptText);
       setCopied(true);
       toast.success("Prompt copied", {
         description: "Paste it into your AI tool.",
@@ -42,7 +42,7 @@ export function PromptCardCopyButton({
               label: launcher.label,
               onClick: () => {
                 window.open(
-                  launcher.build(promptText),
+                  launcher.build(fullText),
                   "_blank",
                   "noopener",
                 );
