@@ -122,10 +122,6 @@ export function SubmitPromptCta() {
           <div className="relative grid gap-10 p-6 sm:p-8 md:grid-cols-[1.1fr_0.9fr] md:gap-12 md:p-10 lg:p-12">
             {/* Left — story + rotating quote */}
             <div className="flex flex-col justify-center">
-              <p className="eyebrow mb-3 inline-flex w-fit items-center gap-1.5 rounded-full border border-primary/25 bg-primary/8 px-2.5 py-0.5">
-                <SparklesIcon className="size-3 text-primary" strokeWidth={2} />
-                Contribute
-              </p>
 
               <h2
                 id="submit-cta-heading"

@@ -13,6 +13,9 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { BrowseSeoSection } from "@/components/home/BrowseSeoSection";
 import { HeroGenerateCta } from "@/components/home/HeroGenerateCta";
+import { HeroStage } from "@/components/home/HeroStage";
+import { HowItWorks } from "@/components/home/HowItWorks";
+import { splitPlaceholders } from "@/lib/placeholders";
 import { HomeGuidesSection } from "@/components/home/HomeGuidesSection";
 import { RecentlyCopiedRail } from "@/components/home/RecentlyCopiedRail";
 import { SubmitPromptCta } from "@/components/home/SubmitPromptCta";
@@ -153,11 +156,14 @@ const getCuratedCollectionsCached = unstable_cache(
   { revalidate: 1800, tags: ["home:collections", "home"] },
 );
 
+/** A rail with fewer unseen prompts than this is left out. */
+const MIN_RAIL_PROMPTS = 4;
+
 const TRY_SUGGESTIONS = [
   "resignation",
   "validate startup idea",
   "code review",
-  "monthly budget",
+  "sql query",
   "interview stories",
 ];
 
@@ -260,9 +266,36 @@ export default async function HomePage() {
     ),
   ]);
 
-  const { trending, recent, mostViewed, topRated } = rails;
+  const { trending } = rails;
+  // Each prompt appears in one rail only, and a rail left with too few new
+  // prompts is dropped. Otherwise a small library shows the same cards again
+  // and again.
+  const shown = new Set(trending.map((p) => p.id));
+  const [recent, mostViewed, topRated] = [
+    rails.recent,
+    rails.mostViewed,
+    rails.topRated,
+  ].map((rail) => {
+    const fresh = rail.filter((p) => !shown.has(p.id));
+    if (fresh.length < MIN_RAIL_PROMPTS) return [];
+    for (const p of fresh) shown.add(p.id);
+    return fresh;
+  });
 
   const promptCount = Number(publishedCountRows[0]?.c ?? 0);
+
+  // Hero demo: the most-copied text prompt that has {blanks} to fill.
+  const demoSource = [...trending, ...topRated, ...recent].find(
+    (p) => p.modelType === "text" && splitPlaceholders(p.promptText).some((x) => x.ph),
+  );
+  // Hero film: the demo prompt first, then two more real titles as the
+  // other search results.
+  const stagePrompts = demoSource
+    ? [
+        demoSource,
+        ...trending.filter((p) => p.id !== demoSource.id && p.modelType === "text").slice(0, 2),
+      ].map((p) => ({ title: p.title, modelName: p.modelName, promptText: p.promptText }))
+    : [];
 
   // ── Structured data for the homepage ──────────────────────
   const homepageJsonLd = [
@@ -285,70 +318,58 @@ export default async function HomePage() {
       <JsonLd data={homepageJsonLd} />
 
       {/* ════════════════════════════════════════════════════
-         HERO — minimal, search-dominant, instantly useful.
-         Single subtle bg-hero spotlight; the global atmosphere
-         (mesh + orbs + lattice) does the rest of the work.
+         HERO — search first, then one real prompt whose blanks
+         light up: the product explained in a single glance.
          ════════════════════════════════════════════════════ */}
-      <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="bg-hero pointer-events-none absolute inset-0 opacity-80"
-        />
-
-        <div className="container relative mx-auto flex min-h-[58svh] flex-col items-center justify-center px-4 py-12 text-center sm:px-6 md:py-16">
-          {/* Eyebrow pill — only when catalog has content */}
-          {promptCount > 0 && (
-            <div className="reveal inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-card/40 px-2.5 py-1 text-[11px] font-medium text-muted-foreground backdrop-blur-md">
-              <SparklesIcon className="size-3 text-primary" strokeWidth={2} />
-              <span className="text-foreground">
-                {promptCount.toLocaleString()}
+      <section className="relative isolate overflow-hidden">
+        <div aria-hidden className="hero-light" />
+        <div className="container relative mx-auto grid items-center gap-12 px-4 pt-12 pb-16 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-20 lg:pb-24 xl:gap-16">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+            <p className="reveal inline-flex items-center gap-2 rounded-full border border-border bg-card/60 py-1 pr-3 pl-1 text-[12px] text-muted-foreground backdrop-blur">
+              <span className="rounded-full bg-primary/15 px-2 py-0.5 text-[11px] font-medium text-primary">
+                Free
               </span>
-              curated {promptCount === 1 ? "prompt" : "prompts"}
+              {promptCount > 0 ? `${promptCount} prompts, no signup to browse` : "No signup to browse"}
+            </p>
+
+            <h1 className="hero-enter mt-6 text-balance text-[clamp(2.25rem,4.4vw,3.65rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-foreground">
+              The fastest way <br className="hidden sm:block" />
+              to find AI prompts.
+            </h1>
+
+            <p className="reveal delay-2 mt-5 max-w-[46ch] text-balance text-[15px] leading-relaxed text-muted-foreground md:text-[17px]">
+              Ready-made prompts for job hunting, work emails, planning and code.
+              Copy one, fill in the blanks, paste it into ChatGPT or Claude.
+            </p>
+
+            <div className="reveal delay-3 mt-8 w-full max-w-xl">
+              <HeroSearchForm placeholder="Search prompts…" />
+            </div>
+
+            <div className="reveal delay-4 mt-5 flex max-w-xl flex-wrap items-center justify-center gap-1.5 lg:justify-start">
+              <span className="mr-1 text-[12.5px] text-muted-foreground">Try</span>
+              {TRY_SUGGESTIONS.map((suggestion) => (
+                <Link
+                  key={suggestion}
+                  href={`/search?q=${encodeURIComponent(suggestion)}`}
+                  className="press inline-flex items-center rounded-full border border-border bg-card/40 px-3 py-1 text-[12.5px] text-muted-foreground transition-colors duration-200 hover:border-foreground/25 hover:text-foreground"
+                >
+                  {suggestion}
+                </Link>
+              ))}
+            </div>
+
+            <div className="reveal delay-5 mt-6 flex items-center gap-2.5 text-[13px] text-muted-foreground">
+              <span aria-hidden>or</span>
+              <HeroGenerateCta />
+            </div>
+          </div>
+
+          {stagePrompts.length >= 3 && (
+            <div className="reveal delay-3 w-full">
+              <HeroStage prompts={stagePrompts} />
             </div>
           )}
-
-          <h1 className="hero-enter mt-6 max-w-2xl text-balance text-[clamp(2rem,5.5vw,3.75rem)] font-bold leading-[1.04] tracking-[-0.045em] text-foreground">
-            The fastest way to find{" "}
-            <span className="text-gradient-flow">AI prompts.</span>
-          </h1>
-
-          <p className="reveal delay-2 mt-4 max-w-lg text-balance text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
-            Ready-made prompts for work, career, money and everyday life. Copy
-            one, fill in the blanks, paste it into ChatGPT or Claude.
-          </p>
-
-          {/* HERO SEARCH */}
-          <div className="reveal delay-3 mt-8 w-full max-w-xl md:mt-10">
-            <HeroSearchForm placeholder="Search prompts…" />
-          </div>
-
-          {/* Hero "Generate with AI" CTA — the secondary path with a
-              rotating Gemini-color gradient border + pulsing glow +
-              shimmering text. Always visible since it's a flagship
-              feature. Extra vertical padding lets the box-shadow halo
-              breathe without being clipped by the adjacent rows. */}
-          <div className="reveal delay-3 mt-5 flex flex-wrap items-center justify-center gap-2 px-2 py-2 text-[12px] text-muted-foreground/80">
-            <span aria-hidden className="font-mono uppercase tracking-wider">
-              or
-            </span>
-            <HeroGenerateCta />
-          </div>
-
-          {/* Try suggestions — refined pills */}
-          <div className="reveal delay-4 mt-5 flex max-w-2xl flex-wrap items-center justify-center gap-1.5">
-            <span className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground/60">
-              Try
-            </span>
-            {TRY_SUGGESTIONS.map((suggestion) => (
-              <Link
-                key={suggestion}
-                href={`/search?q=${encodeURIComponent(suggestion)}`}
-                className="press inline-flex items-center rounded-full border border-border/50 bg-card/50 px-2.5 py-0.5 text-[11.5px] font-medium text-muted-foreground backdrop-blur-sm transition-colors hover:border-primary/40 hover:bg-card hover:text-foreground"
-              >
-                {suggestion}
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -386,6 +407,8 @@ export default async function HomePage() {
 
       {/* "For you" rail — only for signed-in users with copy history.
          Client-rendered so the homepage HTML stays ISR-cacheable. */}
+      <HowItWorks examples={stagePrompts.map((p) => p.title)} />
+
       <RecentlyCopiedRail />
 
       {/* ════════════════════════════════════════════════════
@@ -532,30 +555,26 @@ export default async function HomePage() {
  * use this so the page reads as one consistent typographic system.
  */
 function SectionHeader({
-  eyebrow,
-  eyebrowIcon,
   title,
   subtitle,
   action,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   eyebrowIcon?: React.ReactNode;
   title: string;
   subtitle?: string;
   action?: React.ReactNode;
 }) {
+  // eyebrow/eyebrowIcon are accepted for call-site compatibility but no
+  // longer rendered: kicker labels above headings read as template.
   return (
     <div className="reveal mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end sm:gap-4 md:mb-7">
       <div className="min-w-0">
-        <p className="eyebrow mb-1.5 inline-flex items-center gap-1.5">
-          {eyebrowIcon}
-          {eyebrow}
-        </p>
-        <h2 className="text-[1.375rem] font-bold leading-tight tracking-[-0.03em] md:text-[1.75rem]">
+        <h2 className="text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.035em] md:text-[2.25rem]">
           {title}
         </h2>
         {subtitle && (
-          <p className="mt-1 max-w-md text-[12.5px] leading-relaxed text-muted-foreground">
+          <p className="mt-2 max-w-md text-[14px] leading-relaxed text-muted-foreground">
             {subtitle}
           </p>
         )}
@@ -631,6 +650,7 @@ function PromptRail({
           prompts={prompts}
           ariaLabel={title}
           priorityCount={priorityCount}
+          morph={priorityCount > 0}
         />
       </div>
     </section>

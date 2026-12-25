@@ -21,7 +21,7 @@ interface SearchBoxProps {
  * Premium search box. Submits → /search?q=...
  *
  * Sizes:
- *   - hero: 56-60px tall, indigo focus glow, submit button on right
+ *   - hero: 56-60px tall, indigo focus ring, submit button on right
  *   - lg:   48-52px tall, secondary placements
  *   - md:   40px, compact in nav/sidebar
  *
@@ -79,13 +79,13 @@ export function SearchBox({
 
   const iconSize = isHero ? "size-[17px]" : "size-4";
 
-  const formClassName = `group relative z-[1] flex w-full items-center overflow-hidden rounded-xl border bg-card/60 backdrop-blur-md transition-[border-color,box-shadow] duration-300 ease-out ${heightClass} ${
+  const formClassName = `group relative z-[1] flex w-full items-center overflow-hidden rounded-2xl border bg-card transition-[border-color,box-shadow] duration-200 ease-[var(--ease-out)] ${heightClass} ${
     isHero
       ? focused
-        ? "border-primary/70 shadow-[0_0_0_1px_oklch(0.66_0.21_270/0.5),0_0_32px_-6px_oklch(0.66_0.21_270/0.45),0_0_64px_-12px_oklch(0.55_0.22_262/0.35),inset_0_1px_0_0_oklch(1_0_0/0.06)]"
-        : "border-primary/35 shadow-[0_0_0_1px_oklch(0.54_0.225_270/0.2),0_0_28px_-8px_oklch(0.54_0.225_270/0.28),0_0_48px_-16px_oklch(0.55_0.22_262/0.18)] hover:border-primary/50"
+        ? "border-primary/60 shadow-[0_0_0_4px_color-mix(in_oklab,var(--primary)_14%,transparent)]"
+        : "border-border shadow-pop hover:border-foreground/20"
       : focused
-        ? "border-primary/60 shadow-[0_0_0_3px_oklch(0.66_0.21_270_/_0.12)]"
+        ? "border-primary/60 shadow-[0_0_0_3px_color-mix(in_oklab,var(--primary)_14%,transparent)]"
         : "border-border/60 hover:border-border"
   }`;
 
@@ -141,7 +141,7 @@ export function SearchBox({
           type="submit"
           aria-label={isPending ? "Searching" : "Search"}
           disabled={!query.trim() || isPending}
-          className={`magnetic absolute right-2 grid place-items-center rounded-lg bg-primary text-primary-foreground shadow-[0_1px_2px_0_oklch(0_0_0/0.15),inset_0_1px_0_0_oklch(1_0_0/0.1)] transition-all duration-150 hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none ${
+          className={`press absolute right-2 grid place-items-center rounded-xl bg-primary text-primary-foreground transition-colors duration-150 hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-30 disabled:shadow-none ${
             isHero ? "size-9 md:size-10" : "size-8"
           }`}
         >
@@ -188,20 +188,7 @@ export function SearchBox({
   if (!isHero) return form;
 
   return (
-    <div className="search-hero-glow-wrap relative w-full">
-      {/* Ambient glow behind the bar */}
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-r from-primary/40 via-[#3B82F6]/30 to-[#8B5CF6]/40 opacity-70 blur-2xl transition-[opacity,transform] duration-300 sm:-inset-1.5 sm:blur-3xl ${
-          focused ? "opacity-100 scale-[1.02]" : "scale-100"
-        }`}
-      />
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute inset-0 rounded-xl ring-1 ring-primary/25 transition-opacity duration-300 ${
-          focused ? "opacity-100 ring-primary/45" : "opacity-60"
-        }`}
-      />
+    <div className="relative w-full">
       {form}
     </div>
   );

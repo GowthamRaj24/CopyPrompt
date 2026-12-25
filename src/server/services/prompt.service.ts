@@ -791,14 +791,9 @@ export async function getRelatedPrompts(
  * every other published prompt. `ts_rank` orders by lexical similarity;
  * copy_count breaks ties so popular matches surface first.
  *
- * Strategy: AND → OR fallback
- *   First we try the AND-flavored `websearch_to_tsquery` (treats the
- *   title as a single phrase-y query). If that returns < ⅔ of the
- *   requested limit, we relax to OR by replacing every '&' in the
- *   compiled query with '|' — so any term matches, ordered by rank.
- *   This keeps results PRECISE for distinctive titles ("Cinematic
- *   Cyberpunk Portrait") while still returning useful matches for
- *   common ones ("Email Draft").
+ * Strategy: every term must match
+ *   We deliberately don't relax to OR. One shared word ("review") used to
+ *   put an NDA prompt under a code review.
  *
  * Why the fallback to same-category
  *   Brand-new prompts whose title shares no vocabulary with anything
@@ -814,29 +809,9 @@ export async function getSimilarPromptsViaFts(
   const cleaned = query.trim();
   if (!cleaned) return [];
 
-  // Try a precise AND-style match first.
-  const andRows = await runFtsSimilarity(currentPromptId, cleaned, limit, "and");
-  if (andRows.length >= Math.max(2, Math.floor(limit * 2 / 3))) {
-    return andRows;
-  }
-
-  // Relaxed OR-style — broader, useful for short/common titles.
-  return runFtsSimilarity(currentPromptId, cleaned, limit, "or");
-}
-
-async function runFtsSimilarity(
-  currentPromptId: string,
-  query: string,
-  limit: number,
-  mode: "and" | "or",
-): Promise<PromptListItem[]> {
-  // Convert the natural-language query into a tsquery. websearch is the
-  // friendliest variant — it handles quotes, OR, and minus signs.
-  const tsQuery =
-    mode === "and"
-      ? sql`websearch_to_tsquery('english', ${query})`
-      : // Compile to AND, then swap '&' for '|' to relax to OR.
-        sql`replace(websearch_to_tsquery('english', ${query})::text, '&', '|')::tsquery`;
+  // websearch is the friendliest tsquery parser: it handles quotes, OR and
+  // minus signs.
+  const tsQuery = sql`websearch_to_tsquery('english', ${cleaned})`;
 
   const rows = await db
     .select({

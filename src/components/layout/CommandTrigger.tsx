@@ -94,7 +94,7 @@ export function CommandTrigger({ mobile = false }: CommandTriggerProps) {
 
   const overlay = (
     <div
-      className="cmd-overlay fade-in-blur"
+      className="cmd-overlay"
       onClick={close}
       onKeyDown={(e) => {
         if (e.key === "Escape") close();
@@ -104,7 +104,7 @@ export function CommandTrigger({ mobile = false }: CommandTriggerProps) {
       aria-label="Search prompts"
     >
       <div
-        className="cmd-panel fade-in-blur"
+        className="cmd-panel"
         onClick={(e) => e.stopPropagation()}
         onKeyDown={(e) => e.stopPropagation()}
       >

@@ -187,7 +187,7 @@ export default function Image() {
         >
           <div style={{ display: "flex", gap: 24 }}>
             <div style={{ color: "#FAFAFB", fontWeight: 700 }}>
-              180+ prompts
+              Prompts for work
             </div>
             <div>·</div>
             <div>Free forever</div>

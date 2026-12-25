@@ -22,10 +22,6 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <section className="relative">
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[460px]"
-      />
 
       <div className="container relative mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-14">
         <header className="reveal mb-10 border-b border-border pb-6 md:mb-14">
@@ -36,7 +32,7 @@ export default function AboutPage() {
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground md:text-[16px]">
             {SITE_BRAND.displayName} is a free library of copy-paste prompts for
             ChatGPT, Claude, Gemini and other AI tools. Each one is written for a
-            specific task, like a cold email, a code review or a budget, rather
+            specific task, like a cold email, a code review or a weekly review, rather
             than a general topic.
           </p>
         </header>

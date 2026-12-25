@@ -5,6 +5,8 @@ export const metadata: Metadata = {
   description:
     "What's new in mycopyprompt — every release, in plain English.",
   alternates: { canonical: "/changelog" },
+  // A release log for existing users, not a page to land on from search.
+  robots: { index: false, follow: true },
 };
 
 interface Release {
@@ -20,7 +22,6 @@ const RELEASES: Release[] = [
     highlights: [
       "Privacy policy expanded — data retention, COPPA, cookie enumeration, international transfers, GDPR basis",
       "Terms of service strengthened — liability, IP, DMCA, governing law, age requirements, dispute resolution",
-      "ads.txt verified and cache headers configured for reliable AdSense detection",
       "JSON-LD logo reference fixed to match actual file",
       "Canonical URLs added to legal and informational pages",
     ],
@@ -77,16 +78,6 @@ const RELEASES: Release[] = [
     ],
   },
   {
-    version: "0.4",
-    date: "June 2026",
-    highlights: [
-      "Google AdSense integration with lazy loading and Auto ads",
-      "AdSense meta tag + ads.txt + script tag triple verification",
-      "Ad units hidden on auth routes — no ads on signin/signup/admin pages",
-      "Lighthouse-friendly deferred loading — ads load after first interaction or 15s idle",
-    ],
-  },
-  {
     version: "0.3",
     date: "May 11, 2026",
     highlights: [
@@ -120,10 +111,6 @@ const RELEASES: Release[] = [
 export default function ChangelogPage() {
   return (
     <section className="relative">
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[460px]"
-      />
 
       <div className="container relative mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-14">
         <header className="reveal mb-10 border-b border-border pb-6 md:mb-14">
