@@ -6,11 +6,11 @@ import {
   CodeIcon,
   CopyIcon,
   GraduationCapIcon,
+  MailIcon,
   PenLineIcon,
   SearchIcon,
   SendHorizontalIcon,
-  SunIcon,
-  WalletIcon,
+  TableIcon,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { splitPlaceholders } from "@/lib/placeholders";
@@ -203,7 +203,7 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
             style={{ opacity: 1 - p(t, 1.4, 1.8), transform: `translate3d(0, ${p(t, 1.4, 1.8) * -6}px, 0)` }}
           >
             <span className="py-1 text-[11px] text-white/35">Popular</span>
-            {["cover letter", "code review", "meal plan", "budget", "cold email", "study plan"].map((c) => (
+            {["resignation", "code review", "linkedin", "sql query", "cold email", "promotion"].map((c) => (
               <span
                 key={c}
                 className="rounded-full border border-white/[0.08] px-2.5 py-1 text-[11px] text-white/55"
@@ -218,10 +218,10 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
               [
                 ["Work", BriefcaseIcon],
                 ["Career", GraduationCapIcon],
-                ["Money", WalletIcon],
+                ["Email", MailIcon],
                 ["Writing", PenLineIcon],
                 ["Coding", CodeIcon],
-                ["Everyday", SunIcon],
+                ["Spreadsheets", TableIcon],
               ] as const
             ).map(([c, Icon]) => (
               <div key={c} className="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3 py-3">

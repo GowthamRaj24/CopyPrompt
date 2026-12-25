@@ -110,7 +110,7 @@ If you've corrected the same thing three times, start a new chat with the correc
 These prompts in the library already use this structure, so you can compare them with your own:
 
 - [Cold outbound email](/prompt/cold-email-outbound-b2b): strict length and one request
-- [Landing page hero copy](/prompt/landing-page-hero-copy): asks for facts about the buyer first
+- [Follow up after no reply](/prompt/follow-up-after-no-response): asks why they might not have answered first
 - [Reply to a rude email](/prompt/reply-to-rude-email-professional): rules about tone that you can check`,
   },
   {
@@ -196,8 +196,8 @@ Without the second line, you get an even summary of everything. With it, the ans
 Each of these depends heavily on what you put into it, so the difference is easy to see:
 
 - [Ask for a promotion with data](/prompt/ask-for-promotion-with-data)
-- [Monthly zero-based budget](/prompt/monthly-budget-zero-based)
-- [Ideal week with time blocking](/prompt/time-blocking-ideal-week)`,
+- [First 90 days in a new job](/prompt/first-90-days-new-job-plan)
+- [A weekly review you'll keep doing](/prompt/weekly-review-deep-template)`,
   },
   {
     slug: "check-ai-answers",
@@ -260,7 +260,7 @@ If the answer isn't in it, say "not in the document".
 Where you'd need a figure I haven't given, write [CHECK] instead of estimating.
 \`\`\`
 
-Some prompts in this library already do this. The [three-day trip planner](/prompt/weekend-trip-3-day-planner) marks places it is unsure about with [check], and the [bank dispute letter](/prompt/dispute-charge-bank-letter) marks rules that need verifying.
+Some prompts in this library already do this. The [interview stories prompt](/prompt/interview-storytelling-star-prep) tells the model to ask you a question when your notes are thin, and the [CV prompt](/prompt/cv-resume-ats-keyword-optimize) forbids invented achievements.
 
 ## Subjects where checking isn't enough
 
@@ -361,8 +361,8 @@ Remove names, account numbers and anything confidential you aren't allowed to sh
 ## Prompts that use this approach
 
 - [Summarise a long document for a decision](/prompt/summarize-long-document-actionable)
-- [Explain a contract clause in plain English](/prompt/contract-clause-plain-english)
-- [Review an NDA](/prompt/nda-review-redline)`,
+- [Explain a spreadsheet formula in plain English](/prompt/excel-formula-explainer-plain-english)
+- [Review a piece of code](/prompt/code-review-best-practices)`,
   },
   {
     slug: "how-to-use-copyprompt",
@@ -375,12 +375,13 @@ Remove names, account numbers and anything confidential you aren't allowed to sh
 
 ## Finding a prompt
 
-Search by the thing you're trying to produce, not by topic. "Resignation" or "lease" works better than "career" or "legal". If you'd rather browse, the [full list](/search) can be sorted by newest or most copied, and each category page lists the prompts for one kind of work.
+Search by the thing you're trying to produce, not by topic. "Resignation" or "SQL" works better than "career" or "coding". If you'd rather browse, the [full list](/search) can be sorted by newest or most copied, and each category page lists the prompts for one kind of work.
 
 ## Reading a prompt page
 
 - **The prompt** is the text you copy. Words in \`{curly_brackets}\` are for you to replace. There's a [separate guide](/guides/fill-in-prompt-placeholders) on doing that well, because it affects the answer more than anything else.
 - **Note from the curator** says why the prompt is built the way it is, or what to change first if the result isn't right.
+- **Test result**, where a page has one, is what a named model actually returned on the date shown, along with what it got wrong.
 - **Sample output** is an illustrative example of the shape and level of detail to expect. It isn't a recording of a particular model's answer, and yours will be different.
 - **Model** is the tool the prompt was written for. Text prompts are plain language, so they generally work in other chat models as well.
 - **Parameters** such as temperature only apply if you're calling a model through its API. In the normal ChatGPT, Claude or Gemini apps you can ignore them.

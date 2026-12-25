@@ -1,0 +1,582 @@
+{
+  "name": "2026-12-work-focus",
+  "hide": [
+    {
+      "n": 1,
+      "slug": "linkedin-write-recommendation-for-someone",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 2,
+      "slug": "tinder-bio-rewrite-conversation-starter",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 3,
+      "slug": "wedding-speech-best-man-maid-of-honor",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 4,
+      "slug": "youtube-title-10-variants-with-strategy",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 5,
+      "slug": "youtube-thumbnail-text-options",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 6,
+      "slug": "youtube-description-seo-template",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 7,
+      "slug": "instagram-caption-storytelling",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 8,
+      "slug": "instagram-carousel-10-slide-template",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 9,
+      "slug": "tiktok-script-30sec-hook-formula",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 10,
+      "slug": "ai-video-sequence-storyboard-runway-pika",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 11,
+      "slug": "runway-pika-prompt-shot-builder",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 12,
+      "slug": "ai-music-prompt-suno-udio",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 13,
+      "slug": "elevenlabs-voiceover-script-formatter",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 14,
+      "slug": "birthday-message-meaningful",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 15,
+      "slug": "instagram-reel-hook-bank-30",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 16,
+      "slug": "trip-itinerary-7-day-local-recommendations",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 17,
+      "slug": "weekend-trip-3-day-planner",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 18,
+      "slug": "packing-list-trip-customized",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 19,
+      "slug": "travel-emergency-plan",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 20,
+      "slug": "meal-prep-weekly-sunday",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 21,
+      "slug": "grocery-list-budget-week",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 22,
+      "slug": "workout-plan-beginner-12-week",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 23,
+      "slug": "workout-plan-busy-30-min",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 24,
+      "slug": "running-plan-couch-to-5k",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 25,
+      "slug": "sleep-schedule-fix-rotating-shifts",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 26,
+      "slug": "monthly-budget-zero-based",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 27,
+      "slug": "emergency-fund-timeline",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 28,
+      "slug": "invest-first-1000-plan",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 29,
+      "slug": "credit-score-fix-90-days",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 30,
+      "slug": "rent-vs-buy-math",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 31,
+      "slug": "negotiate-rent-renewal-script",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 32,
+      "slug": "moving-checklist-30-day",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 33,
+      "slug": "roommate-agreement-real",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 34,
+      "slug": "insurance-claim-letter",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 35,
+      "slug": "dispute-charge-bank-letter",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 36,
+      "slug": "cancel-subscription-firm-email",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 37,
+      "slug": "plant-care-diagnosis-from-symptoms",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 38,
+      "slug": "new-dog-first-30-days-plan",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 39,
+      "slug": "car-buying-negotiation-script",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 40,
+      "slug": "wedding-vows-personal-not-generic",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 41,
+      "slug": "eulogy-writing-from-memories",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 42,
+      "slug": "birthday-message-parent-meaningful",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 43,
+      "slug": "sympathy-condolence-message",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 44,
+      "slug": "apology-letter-personal-mistake",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 45,
+      "slug": "difficult-family-conversation-prep",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 46,
+      "slug": "couples-checkin-weekly-questions",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 47,
+      "slug": "breakup-conversation-script",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 48,
+      "slug": "recover-from-breakup-journaling",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 49,
+      "slug": "first-date-conversation-bank",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 50,
+      "slug": "reconnect-old-friend-message",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 51,
+      "slug": "letter-to-younger-self",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 52,
+      "slug": "personal-mission-statement-real",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 53,
+      "slug": "cbt-reframe-anxious-thought",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 54,
+      "slug": "handle-criticism-without-spiraling",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 55,
+      "slug": "quit-job-financial-runway-check",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 56,
+      "slug": "side-hustle-30-day-validation",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 57,
+      "slug": "freelance-rate-calculator-with-floor",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 58,
+      "slug": "reference-check-prep-coaching",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 59,
+      "slug": "networking-event-icebreaker-bank",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 60,
+      "slug": "career-change-at-40-plus-plan",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 61,
+      "slug": "resume-from-stay-at-home-parent",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 62,
+      "slug": "internal-transfer-pitch",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 63,
+      "slug": "ask-for-feedback-after-failed-pitch",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 64,
+      "slug": "college-application-essay-coach",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 65,
+      "slug": "scholarship-essay-frame",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 66,
+      "slug": "phd-research-statement",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 67,
+      "slug": "recommendation-letter-write-for-me",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 68,
+      "slug": "d-and-d-character-backstory",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 69,
+      "slug": "d-and-d-session-one-shot-design",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 70,
+      "slug": "novel-chapter-outline-from-premise",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 71,
+      "slug": "children-bedtime-story-with-lesson",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 72,
+      "slug": "song-lyrics-cowrite-emotion",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 73,
+      "slug": "podcast-episode-outline",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 74,
+      "slug": "sql-data-quality-checks",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 75,
+      "slug": "ab-test-design-checklist",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 76,
+      "slug": "ci-cd-pipeline-plan-from-stack",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 77,
+      "slug": "kubernetes-yaml-review",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 78,
+      "slug": "docker-compose-local-dev",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 79,
+      "slug": "bug-bash-plan-prerelease",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 80,
+      "slug": "security-pentest-report-translator",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 81,
+      "slug": "cloud-cost-audit-3-pass",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 82,
+      "slug": "monitoring-alerting-baseline",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 83,
+      "slug": "job-description-write-from-scratch",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 84,
+      "slug": "interview-rubric-design",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 85,
+      "slug": "take-home-assignment-review",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 86,
+      "slug": "onboarding-30-60-90-new-hire",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 87,
+      "slug": "performance-improvement-plan-pip",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 88,
+      "slug": "let-someone-go-script",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 89,
+      "slug": "customer-churn-risk-diagnosis",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 90,
+      "slug": "nps-comment-synthesis",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 91,
+      "slug": "refund-request-handling-email",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 92,
+      "slug": "upsell-email-natural",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 93,
+      "slug": "winback-campaign-3-touch",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 94,
+      "slug": "nda-review-redline",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 95,
+      "slug": "contract-clause-plain-english",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 96,
+      "slug": "cease-and-desist-letter",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 97,
+      "slug": "notion-workspace-setup-personal",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 98,
+      "slug": "inbox-zero-playbook",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 99,
+      "slug": "time-blocking-ideal-week",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 100,
+      "slug": "yearly-strategic-planning-solo",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 101,
+      "slug": "customer-onboarding-playbook",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 102,
+      "slug": "garden-design-for-climate",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 103,
+      "slug": "recipe-substitution-baker",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 104,
+      "slug": "new-cat-first-week-plan",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 105,
+      "slug": "dating-app-reply-template",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 106,
+      "slug": "mvp-scope-cutter",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 107,
+      "slug": "competitor-deep-dive",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 108,
+      "slug": "customer-interview-script",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 109,
+      "slug": "pricing-model-options",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 110,
+      "slug": "swot-analysis-honest",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 111,
+      "slug": "go-to-market-plan",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 112,
+      "slug": "blog-post-outline-seo",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 113,
+      "slug": "newsletter-3-section-template",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 114,
+      "slug": "decision-journal-entry",
+      "reason": "outside the 30 job and work prompts"
+    },
+    {
+      "n": 115,
+      "slug": "landing-page-hero-copy",
+      "reason": "outside the 30 job and work prompts"
+    }
+  ],
+  "redirects": [],
+  "edits": []
+}

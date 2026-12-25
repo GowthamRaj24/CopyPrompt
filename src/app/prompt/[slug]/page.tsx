@@ -15,6 +15,7 @@ import { HeartButton } from "@/components/prompt/HeartButton";
 import { PromptCard } from "@/components/prompt/PromptCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { formatRelativeTime } from "@/lib/format";
+import { getPromptTest } from "@/lib/prompt-tests";
 import { isPromptIndexable } from "@/lib/prompt-visibility";
 import {
   breadcrumbListJsonLd,
@@ -29,6 +30,7 @@ import { ActionsBar } from "./components/ActionsBar";
 import { CopyButton } from "./components/CopyButton";
 import { ImageStack } from "./components/ImageStack";
 import { ParametersList } from "./components/ParametersList";
+import { TestResultCard } from "./components/TestResultCard";
 import { FillablePrompt, PromptFillProvider } from "./components/PromptFill";
 import { ViewBeacon } from "./components/ViewBeacon";
 
@@ -129,6 +131,7 @@ export default async function PromptDetailPage({ params }: PageProps) {
     6,
   );
 
+  const test = getPromptTest(prompt.slug);
   const isImage = prompt.model.type === "image";
   // Placeholder stock photos are filtered out in the service layer, so
   // `images` only ever holds real, author-supplied sample outputs.
@@ -384,6 +387,8 @@ export default async function PromptDetailPage({ params }: PageProps) {
               your result will follow the description above — results vary
               with the random seed and settings.
             </p>
+          ) : test ? (
+            <TestResultCard test={test} />
           ) : (
             prompt.expectedOutcome && (
               <SampleOutputCard

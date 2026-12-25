@@ -16,15 +16,14 @@ import { getCurrentUser } from "@/server/lib/auth";
 import { getRemainingQuotaToday } from "@/server/services/prompt-generator.service";
 
 export const metadata: Metadata = {
-  title: "AI Prompt Generator — write prompts with Gemini for ChatGPT, Claude, Midjourney and more",
+  title: "AI Prompt Generator — write prompts with Gemini for ChatGPT, Claude and more",
   description:
-    "Describe what you want help with and our AI prompt generator (powered by Google Gemini 2.5 Flash) writes a production-ready prompt — role + rules + placeholders + sample format — ready to copy into ChatGPT, Claude, Gemini, Midjourney, Flux, DALL-E, Stable Diffusion or any other AI tool. Free, fast, no signup to preview.",
+    "Describe what you want help with and our AI prompt generator (powered by Google Gemini 2.5 Flash) writes a production-ready prompt — role + rules + placeholders + sample format — ready to copy into ChatGPT, Claude, Gemini or another chat tool. Free with an account.",
   keywords: [
     "AI prompt generator",
     "free prompt generator",
     "ChatGPT prompt generator",
     "Claude prompt generator",
-    "Midjourney prompt generator",
     "Gemini prompt writer",
     "prompt engineering tool",
   ],
@@ -32,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "AI Prompt Generator — write prompts with Gemini",
     description:
-      "Tell us what you want; Gemini writes a production-ready prompt. Copy into ChatGPT, Claude, Midjourney and more. Free.",
+      "Tell us what you want; Gemini writes a production-ready prompt. Copy into ChatGPT, Claude and more. Free with an account.",
     type: "website",
   },
 };
@@ -93,7 +92,7 @@ export default async function GeneratePage({
           </h1>
           <p className="reveal delay-3 mt-4 text-balance text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
             Production-ready, model-specific, with sample structure and placeholders.
-            Copy straight into ChatGPT, Claude, Gemini, Midjourney, Flux and more.
+            Copy straight into ChatGPT, Claude, Gemini and more.
           </p>
 
           {/* Feature pills */}
@@ -168,7 +167,7 @@ export default async function GeneratePage({
             entirely on how you ask. Our prompt generator does the asking for
             you. Describe your task in plain English — &ldquo;help me write a
             cold outbound email to a SaaS founder,&rdquo; or &ldquo;a
-            Midjourney prompt for a moody cyberpunk detective at dusk&rdquo; —
+            review checklist for a pull request&rdquo; —
             and Google&apos;s Gemini 2.5 Flash composes a complete
             production-grade prompt: role and objective, specific rules,
             placeholders you can fill in, output format, and one common
@@ -178,9 +177,7 @@ export default async function GeneratePage({
           <p className="mt-4 text-[14.5px] leading-[1.7] text-foreground/85">
             Every generated prompt is tagged with the recommended AI model
             (ChatGPT, ChatGPT 5, Claude Sonnet, Claude Opus, Gemini, Grok,
-            DeepSeek, Llama, Mistral, Perplexity, Copilot, Pi, Midjourney,
-            Flux, Stable Diffusion XL, Stable Diffusion 3, DALL-E 3, Ideogram,
-            Leonardo AI, Adobe Firefly, Imagen, or Recraft) and a category so
+            DeepSeek, Llama, Mistral, Perplexity, Copilot or Pi, plus image models) and a category so
             you know exactly where to use it. Click <strong>Copy</strong> to
             send the prompt to your clipboard, click{" "}
             <strong>Open in ChatGPT</strong> (or any of our 6 deep-link
