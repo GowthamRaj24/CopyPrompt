@@ -1,27 +1,45 @@
+import results from "./prompt-test-results.json";
+
 /**
  * Results of really running a prompt, keyed by prompt slug.
  *
- * Only add an entry for a run that happened. `output` is what the model
- * returned; cut it with "[…]" if it's long, but don't reword it. A prompt
- * without an entry keeps showing its illustrative sample.
+ * The runs live in prompt-test-results.json. Only add an entry for a run that
+ * happened. `output` is what the model returned on the first attempt; cut it
+ * with "[…]" if it's long, but don't reword it. A prompt without an entry
+ * keeps showing its illustrative sample.
+ *
+ * All entries so far come from one batch that an AI ran and checked. A run by
+ * a person needs its own `testedBy` and `checkedBy`, and the wording in
+ * TestResultCard has to change with it.
  */
 export interface PromptTest {
   /** Day of the run, YYYY-MM-DD. */
   testedOn: string;
-  /** Who ran it. */
-  testedBy: string;
-  /** Model name exactly as the app showed it. */
+  /** Model that wrote the answer. */
   model: string;
-  /** What was filled in, in a sentence. Markdown. */
+  /** Who compared the answer with the prompt's rules and ran any code. */
+  checkedBy: string;
+  /** What was filled in. Markdown. */
   input: string;
   /** What came back. Markdown. */
   output: string;
-  /** What it got wrong, or what the tester would change. Markdown. */
+  /** What held up, what didn't, and what to change. Markdown. */
   verdict: string;
 }
 
-const PROMPT_TESTS: Record<string, PromptTest> = {};
+const BATCH = {
+  testedOn: "2026-12-25",
+  model: "Claude Sonnet 5.6",
+  checkedBy: "Claude Opus 5.6",
+};
+
+const RESULTS: Record<
+  string,
+  Pick<PromptTest, "input" | "output" | "verdict">
+> = results;
 
 export function getPromptTest(slug: string): PromptTest | undefined {
-  return Object.hasOwn(PROMPT_TESTS, slug) ? PROMPT_TESTS[slug] : undefined;
+  return Object.hasOwn(RESULTS, slug)
+    ? { ...BATCH, ...RESULTS[slug] }
+    : undefined;
 }

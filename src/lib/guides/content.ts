@@ -24,7 +24,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     description:
       "Start with a one-line request, fix one problem at a time, and see what each change does to the answer. Includes a template you can reuse.",
     publishedAt: "2026-06-01",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-25",
     body: `Most advice on prompting is a list of rules. This guide takes one ordinary task, a renewal email to a customer, and improves the prompt in four steps. Each step fixes one specific problem, so you can see which rule does what.
 
 ## Version 1: the one-line request
@@ -33,7 +33,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
 Write a renewal email to a customer.
 \`\`\`
 
-You will get a tidy, polite email that could be from any company to any customer. That is the correct answer to the question you asked. The model doesn't know who the customer is, what they bought, whether they are happy, or what you want them to do next, so it fills every gap with the most average option.
+You will get a tidy, polite email that could be from any company to any customer. That is the correct answer to the question you asked. The model doesn't know who the customer is, what they bought, whether they are happy, or what you want them to do next, so it either picks the most average option or leaves a blank.
 
 The problem here isn't wording. It's missing facts.
 
@@ -79,6 +79,41 @@ After the email, list any assumptions you made in one or two lines.
 
 Without this, the model may write "you've cut no-shows by 30%", because renewal emails often contain a sentence like that. It looks like a fact and it's invented. Giving the model an approved way to leave a gap is the simplest protection against that. There's more on this in [how to check an AI answer before you use it](/guides/check-ai-answers).
 
+## What came back when we ran it
+
+We gave version 1 and version 4 to Claude Sonnet 5.6 on 25 December 2026, each in a fresh conversation, and kept the first answer. An AI model did the running and the comparing. Northwind Dental is made up.
+
+Version 1 came back as a form to fill in. It starts like this, and carries on with more brackets for the plan, the term and the price:
+
+> Hi [Customer Name],
+>
+> Your [Product/Service] [subscription/contract] renews on **[Date]**, and I wanted to reach out ahead of time so you have room to review it.
+>
+> Thank you for being with us for the past [length of time]. [One specific result or highlight, e.g., "Your team has completed over 400 projects on the platform this year."]
+
+Version 4 came back like this:
+
+> **Subject:** Your 14 March renewal
+>
+> Hi [Name],
+>
+> Over the past 11 months, appointment reminders across your three clinics have [ADD NUMBER: result, e.g. reduction in no-shows].
+>
+> Your renewal is on 14 March, and your price stays the same.
+>
+> We fixed the issue that sent some patients duplicate reminders in January, and I'm sorry for the disruption.
+>
+> Could we set up a 15-minute call before 1 March? Please reply with a time that suits you.
+>
+> Best regards,  
+> [Your name]
+>
+> **Assumptions:** The January fix has already happened and holds, and no-shows are the result you track (swap in another measure if not). I left out online booking, since raising it could read as a second ask.
+
+It kept to the length, mentioned January once and asked for one thing. The most useful part is the gap in the first sentence. We asked it to open with a result, but we never gave it one, so it wrote \`[ADD NUMBER]\` where a made-up percentage could have gone. That tells you what to look up before you send the email.
+
+It also left out online booking and said why. If you disagree, that's one line to correct.
+
 ## The template behind it
 
 The four versions add up to four blocks, in this order:
@@ -119,6 +154,7 @@ These prompts in the library already use this structure, so you can compare them
     description:
       "The same prompt gives a weak or a useful answer depending on what you type into the curly brackets. Worked examples for work, career and planning prompts.",
     publishedAt: "2026-12-16",
+    updatedAt: "2026-12-25",
     body: `Every prompt in this library has placeholders in curly brackets, like \`{your_role}\` or \`{what_happened}\`. They look like form fields, so people fill them in like form fields: two or three words each. That is usually why a good prompt gives a dull answer.
 
 ## The same prompt, filled in twice
@@ -142,7 +178,47 @@ WHAT I'VE DONE:
 WHAT I WANT: senior title at the April review. Salary matters less than the title this year.
 \`\`\`
 
-The first version forces the model to invent your achievements or stay vague. The second gives it three pieces of evidence, a deadline and a priority. The prompt itself didn't change.
+The first version forces the model to stay vague, leave blanks or invent your achievements. The second gives it three pieces of evidence, a deadline and a priority. The prompt itself didn't change.
+
+## What came back
+
+We put both versions under the same request, "Write the message I'll send my manager to ask for a promotion. Under 120 words." An AI model ran each one in Claude Sonnet 5.6 on 25 December 2026, in a fresh conversation. The manager and the numbers are made up.
+
+The quick version returned this:
+
+> Hi [Name],
+>
+> I'd like to discuss a promotion to [target title]. As marketing manager, I've run campaigns that delivered stronger results, including [campaign] which improved [metric] by [X%] and [second result].
+>
+> I'm ready to take on more, such as [responsibility at the next level]. Could we set up 30 minutes in the next two weeks to talk about it, and what you'd need to see to support the move?
+>
+> Thanks,  
+> [Your name]
+
+The four-minute version returned this:
+
+> Subject: Senior title at the April review
+>
+> Hi [Name],
+>
+> I'd like to be considered for promotion to Senior Marketing Manager at the April review.
+>
+> Over my two years here, I've:
+>
+> - Moved the newsletter from monthly to weekly, growing monthly sign-ups from about 200 to 520
+> - Taken on the events budget since May, after a colleague left
+> - Trained two juniors who now run paid social without me
+>
+> The title matters more to me than salary this year, as I think it reflects the scope I'm already covering.
+>
+> Could we find 30 minutes in January to discuss it, including anything you'd need to see before April?
+>
+> Thanks,  
+> [Your name]
+
+The first message isn't wrong. It's a list of the things that should have gone into the brackets. The second can be sent after a read-through.
+
+Do read it, though. Telling your manager that "the title matters more to me than salary" may weaken a later conversation about pay. It's there because it was in the input. The model will use what you give it, including the parts you meant as background.
 
 ## Four things worth adding to almost any placeholder
 
@@ -205,6 +281,7 @@ Each of these depends heavily on what you put into it, so the difference is easy
     description:
       "AI models write true and false sentences in the same confident tone. A short routine for finding the parts that need checking, and how to check them.",
     publishedAt: "2026-12-16",
+    updatedAt: "2026-12-25",
     body: `A chat model produces text that is likely to follow from your question. Often that's also true. Sometimes it isn't, and nothing in the tone tells you which is which. You don't need to check every sentence, but you do need to know which ones to check.
 
 ## Where errors cluster
@@ -241,6 +318,18 @@ This list is a to-do list, not a verdict. The model can be wrong about its own s
 What would someone who disagrees with this answer say you left out?
 What would change your recommendation?
 \`\`\`
+
+## Three mistakes from our own tests
+
+On 25 December 2026 an AI model ran every prompt in this library in Claude Sonnet 5.6, and a second model checked the answers. Most held up. These three didn't, and none of them looked wrong on a first read.
+
+- **A sum that contradicted itself.** Asked to test a business idea, the answer set a pass mark of "at least 5 of the 17", then said two of those people didn't count. The real number is 5 of 15. [See the full answer](/prompt/validate-project-idea).
+- **A column letter that slipped.** A spreadsheet plan split names, companies and cities into columns G, H and I, then gave a formula for cities that read column H. It would have run without an error and tidied the wrong column. [See the full answer](/prompt/excel-cleanup-messy-spreadsheet).
+- **A rule that was softened.** An answer about password patterns said that official US guidance "advises against" rules like "must contain a digit". The [current text](https://pages.nist.gov/800-63-4/sp800-63b/authenticators) says systems *shall not* impose them. [See the full answer](/prompt/regex-decoder).
+
+Each took a different check: adding up the numbers, following one formula to its source, and opening the original page. Reading the answer again wouldn't have caught the last one.
+
+The company names in the business idea answer went the other way. That's a classic place for invented facts, so we looked up its three failed companies and the three grooming tools it listed. All six are real.
 
 ## Questions that don't work
 
@@ -281,7 +370,7 @@ If you or someone near you is in danger or crisis, contact local emergency servi
     description:
       "How to ask about contracts, reports and transcripts: where to put the document, how to get quotes you can verify, and what to do when it misses something.",
     publishedAt: "2026-06-04",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-25",
     body: `Pasting a forty-page report and asking for a summary gives you a shorter report. It rarely gives you what you needed, which was usually an answer to a question. This guide covers how to set up long-document work in Claude. Most of it applies to other chat models as well.
 
 ## Separate the document from the instructions
@@ -322,6 +411,14 @@ Tell me: what I'd be committing to, what's unusual, and what to ask before signi
 \`\`\`
 
 Run the same lease past a landlord, a tenant and an accountant and you should get three different summaries. If you don't say which one you are, you'll get a fourth, written for nobody.
+
+Here's a small example. We gave the [summary prompt](/prompt/summarize-long-document-actionable) a short made-up memo about changing helpdesk software. It costs 7,200 a year today and 5,400 with the new supplier, plus a one-time 2,500 to move the data. The memo also said "Switching saves money from the first year."
+
+The prompt states a role and a decision, and asks for three things to push back on. An AI model ran it in Claude Sonnet 5.6 on 25 December 2026, and this was the first of the three:
+
+> **"Saves money from the first year" is wrong.** Year one is 7,900, which is **700 more**. The 1,800 annual saving repays migration after about 17 months.
+
+The sums are right. A plain "summarise this" gives the model no reason to question the memo. If you're going to act on a document, ask what's wrong with it as well as what it says.
 
 ## Split the work when the document is really long
 
@@ -370,7 +467,7 @@ Remove names, account numbers and anything confidential you aren't allowed to sh
     description:
       "What's on a prompt page, what the labels mean, what you need an account for, and what makes a submission likely to be accepted.",
     publishedAt: "2026-06-06",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-25",
     body: `My Copyprompt is a collection of prompts you copy into your own AI tool. It doesn't run them for you. This page explains how the pieces fit together.
 
 ## Finding a prompt
@@ -381,8 +478,8 @@ Search by the thing you're trying to produce, not by topic. "Resignation" or "SQ
 
 - **The prompt** is the text you copy. Words in \`{curly_brackets}\` are for you to replace. There's a [separate guide](/guides/fill-in-prompt-placeholders) on doing that well, because it affects the answer more than anything else.
 - **Note from the curator** says why the prompt is built the way it is, or what to change first if the result isn't right.
-- **Test result**, where a page has one, is what a named model actually returned on the date shown, along with what it got wrong.
-- **Sample output** is an illustrative example of the shape and level of detail to expect. It isn't a recording of a particular model's answer, and yours will be different.
+- **Test result**, where a page has one, is what a named model actually returned on the date shown, on the first attempt and without edits. The person and details in it are made up. The notes under it say what held up and what didn't. So far both the running and the checking were done by AI models, and the page says which ones. Where the answer contained code or formulas we could run, we ran them.
+- **Sample output**, on pages without a test result, is an illustrative example of the shape and level of detail to expect. It isn't a recording of a particular model's answer, and yours will be different.
 - **Model** is the tool the prompt was written for. Text prompts are plain language, so they generally work in other chat models as well.
 - **Parameters** such as temperature only apply if you're calling a model through its API. In the normal ChatGPT, Claude or Gemini apps you can ignore them.
 

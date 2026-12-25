@@ -39,7 +39,7 @@ const CATEGORY_EDITORIAL: Record<string, string[]> = {
   ],
   "validation-strategy": [
     "Validation and strategy prompts help you stress-test ideas before you build. They structure SWOT analysis, ICP definition, pricing sensitivity, and competitive positioning so ChatGPT or Claude answer with frameworks instead of generic encouragement.",
-    "Use these when pitching investors, prioritizing roadmap bets, or running premortems. Most prompts include an illustrative sample output showing the depth to expect. Swap in your product context and iterate.",
+    "Use these when pitching investors, prioritizing roadmap bets, or running premortems. Most prompts include a test result showing what a model really returned. Swap in your product context and iterate.",
   ],
   "coding-development": [
     "Coding prompts cover code review, debugging, refactoring, architecture decisions, and documentation. The strongest templates specify language, constraints (no new dependencies), and output format (diff vs full file) so the model stays actionable.",
@@ -51,7 +51,7 @@ const CATEGORY_EDITORIAL: Record<string, string[]> = {
   ],
   "marketing-sales": [
     "Marketing prompts generate ad copy, landing page sections, cold emails, and pitch narratives grounded in benefits and objections. They work best when you feed real customer quotes or metrics into the placeholders.",
-    "Use this category for launch campaigns, lifecycle emails, and sales enablement one-pagers. Sample outputs demonstrate the persuasion structure each template enforces.",
+    "Use this category for launch campaigns, lifecycle emails, and sales enablement one-pagers. Test results show how each structure held up in a real run.",
   ],
   "analysis-research": [
     "Analysis prompts structure comparisons, literature summaries, decision matrices, and research briefs. They constrain the model to cite assumptions, score options, and surface risks instead of producing vague summaries.",
@@ -67,7 +67,7 @@ const CATEGORY_EDITORIAL: Record<string, string[]> = {
   ],
   "personal-career": [
     "Career prompts cover resumes, cover letters, interview prep, networking messages, and negotiation scripts. Strong templates ask for your achievements in STAR format so the model quantifies impact.",
-    "Use before applying or interviewing — illustrative sample outputs show the tone and structure to aim for. Avoid submitting PII in public submissions; run these privately in your chat tool.",
+    "Use before applying or interviewing — the test results show what a model really returned, and what to fix in it. Avoid submitting PII in public submissions; run these privately in your chat tool.",
   ],
 };
 
@@ -94,7 +94,7 @@ const MODEL_EDITORIAL: Record<string, string[]> = {
   ],
   chatgpt: [
     "ChatGPT prompts here assume GPT-4o-class models: role-first instructions, explicit output schemas, and guardrails against hallucination. Copy into a new chat, fill placeholders, and pin the prompt as a custom instruction if you reuse it weekly.",
-    "Most text prompts include an illustrative sample output so you can preview the structure before running. For coding or analysis tasks, paste supporting context below the prompt block.",
+    "Most text prompts include a test result, so you can see a real answer before running your own. For coding or analysis tasks, paste supporting context below the prompt block.",
   ],
   "chatgpt-5": [
     "ChatGPT 5 prompts push longer reasoning chains and multi-step deliverables. Templates specify when to show work, when to ask clarifying questions, and how to format final answers for stakeholders.",
@@ -182,7 +182,7 @@ function categoryFallback(name: string, description: string | null): string[] {
   const blurb = description ?? `${name} prompts for major AI tools`;
   return [
     `This ${name.toLowerCase()} collection on My Copyprompt gathers free, copy-paste-ready templates. ${blurb.charAt(0).toUpperCase()}${blurb.slice(1)}.`,
-    "Each listing includes the full prompt and, on most pages, a note on using it and an illustrative example. No account is required to copy — sign in only if you want to save favorites or submit your own.",
+    "Each listing includes the full prompt and, on most pages, a note on using it and a test result. No account is required to copy — sign in only if you want to save favorites or submit your own.",
   ];
 }
 

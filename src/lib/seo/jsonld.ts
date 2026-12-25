@@ -160,7 +160,7 @@ export function softwareApplicationJsonLd() {
       "Popular and newest prompts on the homepage",
       // Per-prompt
       "One-click copy with built-in 'open in ChatGPT / Claude / Gemini / Mistral / Pi / Perplexity' deep links",
-      "Illustrative sample output on most prompts",
+      "Unedited AI test results with notes on what went wrong",
       "Curator notes and usage tips on each prompt",
       "Similar-prompt recommendations via semantic search",
       // Accounts
