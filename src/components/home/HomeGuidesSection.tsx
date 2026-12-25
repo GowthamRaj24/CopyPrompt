@@ -11,10 +11,6 @@ export function HomeGuidesSection() {
       <div className="container mx-auto px-4 py-10 sm:px-6 md:py-14">
         <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <p className="eyebrow mb-1.5 inline-flex items-center gap-1.5">
-              <BookOpenIcon className="size-3" aria-hidden />
-              Learn
-            </p>
             <h2 className="text-[1.375rem] font-bold tracking-[-0.03em] md:text-[1.75rem]">
               Prompt engineering guides
             </h2>

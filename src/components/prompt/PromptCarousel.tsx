@@ -7,6 +7,8 @@ import type { PromptListItem } from "@/server/services/prompt.service";
 
 interface PromptCarouselProps {
   prompts: PromptListItem[];
+  /** Morph card titles into the prompt page (only one rail per page may). */
+  morph?: boolean;
   /** Accessibility label for the scroll region — usually mirrors the section heading. */
   ariaLabel: string;
   /**
@@ -47,6 +49,7 @@ export function PromptCarousel({
   prompts,
   ariaLabel,
   priorityCount = 0,
+  morph = false,
 }: PromptCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [atStart, setAtStart] = useState(true);
@@ -124,7 +127,7 @@ export function PromptCarousel({
           onClick={() => scrollBy("prev")}
           disabled={atStart}
           aria-label="Scroll to previous prompts"
-          className={`magnetic absolute top-1/2 left-1 z-[2] hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-card text-foreground shadow-[0_2px_4px_-1px_oklch(0.25_0.05_264/0.08),0_12px_28px_-6px_oklch(0.66_0.21_270/0.18)] transition-all hover:border-primary/50 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_4px_12px_-2px_oklch(0.25_0.05_264/0.12),0_20px_40px_-10px_oklch(0.66_0.21_270/0.32)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:grid lg:-left-2 xl:-left-3 ${
+          className={`press absolute top-1/2 left-1 z-[2] hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-popover text-foreground shadow-pop transition-colors duration-200 hover:border-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:grid lg:-left-2 xl:-left-3 ${
             atStart ? "pointer-events-none opacity-0" : "opacity-100"
           }`}
         >
@@ -139,7 +142,7 @@ export function PromptCarousel({
           onClick={() => scrollBy("next")}
           disabled={atEnd}
           aria-label="Scroll to more prompts"
-          className={`magnetic absolute top-1/2 right-1 z-[2] hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-card text-foreground shadow-[0_2px_4px_-1px_oklch(0.25_0.05_264/0.08),0_12px_28px_-6px_oklch(0.66_0.21_270/0.18)] transition-all hover:border-primary/50 hover:bg-primary hover:text-primary-foreground hover:shadow-[0_4px_12px_-2px_oklch(0.25_0.05_264/0.12),0_20px_40px_-10px_oklch(0.66_0.21_270/0.32)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:grid lg:-right-2 xl:-right-3 ${
+          className={`press absolute top-1/2 right-1 z-[2] hidden size-10 -translate-y-1/2 place-items-center rounded-full border border-border bg-popover text-foreground shadow-pop transition-colors duration-200 hover:border-foreground/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring md:grid lg:-right-2 xl:-right-3 ${
             atEnd ? "pointer-events-none opacity-0" : "opacity-100"
           }`}
         >
@@ -172,7 +175,7 @@ export function PromptCarousel({
             // snap-always pairs with snap-mandatory so even fast flicks
             // come to rest on a card boundary.
             className="reveal w-[300px] shrink-0 snap-start snap-always md:w-[320px] lg:w-[340px] xl:w-[360px]"
-            style={{ animationDelay: `${idx * 30}ms` }}
+            style={{ animationDelay: `calc(var(--stagger) * ${Math.min(idx, 5)})` }}
           >
             <PromptCard
               prompt={p}
@@ -181,6 +184,7 @@ export function PromptCarousel({
                 p.primaryImage?.cdnUrl.includes("picsum.photos") ?? false
               }
               priority={idx < priorityCount}
+              morph={morph}
             />
           </div>
         ))}
@@ -194,7 +198,7 @@ export function PromptCarousel({
       {canScroll && (
         <div
           aria-hidden
-          className="mx-auto mt-3 hidden h-1 w-44 rounded-full bg-border/50 md:block"
+          className="mx-auto mt-4 hidden h-[3px] w-32 rounded-full bg-border md:block"
         >
           <div
             className="relative h-full rounded-full"
@@ -202,9 +206,8 @@ export function PromptCarousel({
               transform: `translateX(${thumbLeftPct}%)`,
               width: `${thumbWidthPct}%`,
               transition:
-                "transform 150ms cubic-bezier(0.32, 0.72, 0, 1), width 150ms ease",
-              background:
-                "linear-gradient(90deg, oklch(0.66 0.21 270 / 0.85), oklch(0.66 0.21 270))",
+                "transform 200ms var(--ease-out), width 200ms var(--ease-out)",
+              background: "color-mix(in oklab, var(--foreground) 45%, transparent)",
             }}
           />
         </div>

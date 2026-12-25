@@ -98,7 +98,7 @@ export default async function SubmitPage({ searchParams }: SubmitPageProps) {
               </p>
               <h1 className="mt-3 text-balance text-[clamp(2rem,5vw,3.25rem)] font-bold leading-[1.05] tracking-[-0.04em]">
                 Create. Share.{" "}
-                <span className="text-gradient-flow">Grow.</span>
+                Grow.
               </h1>
               <p className="mt-4 text-[14px] leading-relaxed text-muted-foreground md:text-[15px]">
                 Welcome,{" "}

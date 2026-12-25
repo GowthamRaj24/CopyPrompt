@@ -27,10 +27,6 @@ export default async function DangerZonePage() {
 
   return (
     <section className="relative">
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[420px] opacity-50"
-      />
       <div className="container relative mx-auto max-w-2xl px-4 py-10 sm:px-6 md:py-14">
         <Link
           href="/account"

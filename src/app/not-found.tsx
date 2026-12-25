@@ -15,15 +15,6 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="relative flex min-h-[70svh] items-center justify-center overflow-hidden">
-      {/* Ambient background */}
-      <div
-        aria-hidden
-        className="bg-hero pointer-events-none absolute inset-0"
-      />
-      <div
-        aria-hidden
-        className="bg-orb bg-orb-primary animate-orb-pulse pointer-events-none absolute left-1/2 top-1/2 size-[360px] -translate-x-1/2 -translate-y-1/2 opacity-40"
-      />
 
       <div className="relative mx-auto max-w-md px-4 py-14 text-center sm:px-6">
         {/* Big 404 */}

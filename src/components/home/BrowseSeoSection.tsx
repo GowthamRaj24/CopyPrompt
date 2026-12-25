@@ -49,10 +49,6 @@ export function BrowseSeoSection({
           <div className="mb-10">
             <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <p className="eyebrow mb-1.5 inline-flex items-center gap-1.5">
-                  <SparklesIcon className="size-3" />
-                  Curated playbooks
-                </p>
                 <h2 className="text-[1.375rem] font-bold tracking-[-0.03em] md:text-[1.75rem]">
                   Hand-picked collections
                 </h2>
@@ -99,10 +95,6 @@ export function BrowseSeoSection({
           <div className="mb-10">
             <div className="mb-6 flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
               <div>
-                <p className="eyebrow mb-1.5 inline-flex items-center gap-1.5">
-                  <CpuIcon className="size-3" />
-                  By AI model
-                </p>
                 <h2 className="text-[1.375rem] font-bold tracking-[-0.03em] md:text-[1.75rem]">
                   Prompts by model
                 </h2>
@@ -138,10 +130,6 @@ export function BrowseSeoSection({
         {topTags.length > 0 && (
           <div>
             <div className="mb-5">
-              <p className="eyebrow mb-1.5 inline-flex items-center gap-1.5">
-                <HashIcon className="size-3" />
-                Popular tags
-              </p>
               <h2 className="text-[1.375rem] font-bold tracking-[-0.03em] md:text-[1.75rem]">
                 Browse by topic
               </h2>

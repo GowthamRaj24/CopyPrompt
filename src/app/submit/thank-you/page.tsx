@@ -46,20 +46,6 @@ const CONFETTI = Array.from({ length: 36 }).map((_, i) => {
 export default function ThankYouPage() {
   return (
     <section className="relative flex min-h-[80svh] items-center justify-center overflow-hidden">
-      {/* ── Atmosphere ──────────────────────────────────── */}
-      <div
-        aria-hidden
-        className="bg-hero pointer-events-none absolute inset-0"
-      />
-      <div
-        aria-hidden
-        className="bg-grid pointer-events-none absolute inset-0 opacity-25"
-      />
-      <div aria-hidden className="bg-aurora" />
-      <div
-        aria-hidden
-        className="bg-orb bg-orb-primary animate-orb-pulse pointer-events-none absolute left-1/2 top-1/2 size-[480px] -translate-x-1/2 -translate-y-1/2 opacity-60"
-      />
 
       {/* ── Confetti ────────────────────────────────────── */}
       <div

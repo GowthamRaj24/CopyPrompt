@@ -64,10 +64,6 @@ export default async function SharedPromptPage({ params }: PageProps) {
 
   return (
     <article className="relative">
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[360px]"
-      />
 
       <div className="container relative mx-auto px-4 py-5 sm:px-6 md:py-8">
         <div className="reveal mb-5 flex items-start gap-2 rounded-lg border border-primary/30 bg-primary/5 px-3 py-2.5 text-[12px] text-muted-foreground">

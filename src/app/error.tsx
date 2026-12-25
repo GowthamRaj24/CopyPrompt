@@ -27,16 +27,6 @@ export default function Error({
 
   return (
     <section className="relative flex min-h-[70svh] items-center justify-center overflow-hidden">
-      <div
-        aria-hidden
-        className="bg-hero pointer-events-none absolute inset-0"
-      />
-      <div
-        aria-hidden
-        className="bg-orb pointer-events-none absolute left-1/2 top-1/2 size-[360px] -translate-x-1/2 -translate-y-1/2 opacity-40"
-        style={{ background: "oklch(0.64 0.22 25 / 0.20)" }}
-      />
-
       <div className="relative mx-auto max-w-md px-4 py-14 text-center sm:px-6">
         <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-destructive">
           Something went wrong
