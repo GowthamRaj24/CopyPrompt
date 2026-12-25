@@ -191,7 +191,7 @@ const HOMEPAGE_FAQS = [
   {
     question: "What is mycopyprompt?",
     answer:
-      "mycopyprompt is a free, curated library of text prompts you copy into ChatGPT, Claude or another chat model. Every prompt is categorized and labeled with the model it was written for, and most include a curator note and an illustrative sample output.",
+      "mycopyprompt is a free, curated library of text prompts you copy into ChatGPT, Claude or another chat model. Every prompt is categorized and labeled with the model it was written for, and most include a curator note and a test result showing what a model really returned.",
   },
   {
     question: "Is mycopyprompt free?",
