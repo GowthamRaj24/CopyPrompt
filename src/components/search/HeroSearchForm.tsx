@@ -44,21 +44,13 @@ export function HeroSearchForm({
   }
 
   return (
-    <div className="search-hero-glow-wrap relative w-full">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-r from-primary/40 via-[#3B82F6]/30 to-[#8B5CF6]/40 opacity-70 blur-2xl sm:-inset-1.5 sm:blur-3xl"
-      />
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-xl opacity-60 ring-1 ring-primary/25"
-      />
+    <div className="relative w-full">
       <form
         action="/search"
         method="get"
         onSubmit={handleSubmit}
         aria-busy={isPending}
-        className="group relative z-[1] flex h-13 w-full items-center overflow-hidden rounded-xl border border-primary/35 bg-card/60 shadow-[0_0_0_1px_oklch(0.54_0.225_270/0.2),0_0_28px_-8px_oklch(0.54_0.225_270/0.28)] backdrop-blur-md transition-[border-color,box-shadow] duration-300 sm:h-14 md:h-[60px] hover:border-primary/50 focus-within:border-primary/70 focus-within:shadow-[0_0_0_1px_oklch(0.66_0.21_270/0.5),0_0_32px_-6px_oklch(0.66_0.21_270/0.45)]"
+        className="group relative z-[1] flex h-13 w-full items-center overflow-hidden rounded-2xl sm:h-14 md:h-[60px] border-border bg-card shadow-pop transition-[border-color,box-shadow] duration-200 hover:border-foreground/20 focus-within:border-primary/60 focus-within:shadow-[0_0_0_4px_color-mix(in_oklab,var(--primary)_14%,transparent)]"
       >
         <span
           aria-hidden
@@ -82,7 +74,7 @@ export function HeroSearchForm({
           type="submit"
           aria-label={isPending ? "Searching" : "Search"}
           disabled={isPending || !query.trim()}
-          className="magnetic absolute right-2 grid size-9 place-items-center rounded-lg bg-primary text-primary-foreground shadow-[0_1px_2px_0_oklch(0_0_0/0.15)] transition-all hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70 md:size-10"
+          className="press absolute right-2 grid size-9 place-items-center rounded-xl bg-primary text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70 md:size-10"
         >
           {isPending ? (
             <Loader2Icon

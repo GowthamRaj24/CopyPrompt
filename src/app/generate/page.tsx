@@ -74,15 +74,6 @@ export default async function GeneratePage({
 
   return (
     <section className="relative isolate">
-      {/* ── Hero atmosphere ─────────────────────────────── */}
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[500px]"
-      />
-      <div
-        aria-hidden
-        className="bg-hero pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] opacity-70"
-      />
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[640px] bg-[radial-gradient(60%_50%_at_50%_0%,oklch(0.66_0.21_270_/_0.22),transparent_70%)]"

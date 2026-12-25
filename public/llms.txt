@@ -1,6 +1,6 @@
 # My Copyprompt
 
-> A free library of copy-paste text prompts for ChatGPT, Claude and other chat models, covering work, career, writing, money and everyday life. Run by Gowtham in India.
+> A free library of copy-paste text prompts for ChatGPT, Claude and other chat models, covering job hunting, work emails, planning, spreadsheets and coding. Run by Gowtham in India.
 
 You copy a prompt, replace the {placeholders}, and paste it into your own AI tool. Browsing and copying need no account. The site also has a prompt generator, powered by Google Gemini, for signed-in users.
 

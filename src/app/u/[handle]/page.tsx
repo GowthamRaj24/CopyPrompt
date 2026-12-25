@@ -104,10 +104,6 @@ export default async function CreatorProfilePage({ params }: PageProps) {
 
   return (
     <section className="relative">
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[460px]"
-      />
 
       <div className="container relative mx-auto px-4 py-10 sm:px-6 md:py-14">
         <header className="reveal delay-1 mb-10 flex flex-col gap-5 border-b border-border pb-8 md:mb-12 md:flex-row md:items-end md:justify-between">

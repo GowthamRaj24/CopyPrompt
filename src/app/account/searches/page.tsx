@@ -24,10 +24,6 @@ export default async function SavedSearchesPage() {
 
   return (
     <section className="relative">
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[460px]"
-      />
 
       <div className="container relative mx-auto px-4 py-10 sm:px-6 md:py-14">
         <Link

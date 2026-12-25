@@ -9,10 +9,6 @@ export default function HomeLoading() {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="bg-hero pointer-events-none absolute inset-0"
-        />
         <div className="container relative mx-auto flex min-h-[72svh] flex-col items-center justify-center px-4 py-14 text-center sm:px-6 sm:py-18 md:py-22">
           <div className="skeleton h-6 w-48 rounded-full" />
           <div className="skeleton mt-5 h-12 w-[80%] max-w-2xl rounded md:h-16" />

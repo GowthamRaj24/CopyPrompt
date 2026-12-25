@@ -14,10 +14,6 @@ const LAST_UPDATED = "November 19, 2026";
 export default function PrivacyPage() {
   return (
     <section className="relative">
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[460px]"
-      />
 
       <div className="container relative mx-auto max-w-3xl px-4 py-10 sm:px-6 md:py-14">
         <header className="reveal mb-10 border-b border-border pb-6 md:mb-14">

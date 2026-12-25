@@ -46,14 +46,6 @@ export function HomepageFaqSection({ faqs }: HomepageFaqSectionProps) {
     >
       <div className="container mx-auto px-4 py-10 sm:px-6 md:py-14">
         <header className="faq-header mb-6 md:mb-7">
-          <p className="faq-header-item eyebrow mb-1.5 inline-flex items-center gap-1.5">
-            <HelpCircleIcon
-              className="faq-icon-pulse size-3 text-primary"
-              strokeWidth={2}
-              aria-hidden
-            />
-            Frequently asked
-          </p>
           <h2
             id="homepage-faq-title"
             className="faq-header-item text-[1.375rem] font-bold leading-tight tracking-[-0.03em] md:text-[1.75rem]"

@@ -113,10 +113,6 @@ export default async function AccountPage() {
 
   return (
     <section className="relative">
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[460px]"
-      />
 
       <div className="container relative mx-auto px-4 py-10 sm:px-6 md:py-14">
         <header className="reveal delay-1 mb-8 flex flex-col gap-4 border-b border-border pb-6 md:mb-10 md:flex-row md:items-end md:justify-between">

@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
+import { StickyCopyBar } from "./components/StickyCopyBar";
 import { notFound } from "next/navigation";
 import { Markdown } from "@/components/markdown/Markdown";
 import { HeartButton } from "@/components/prompt/HeartButton";
@@ -29,6 +31,7 @@ import { CopyButton } from "./components/CopyButton";
 import { ImageStack } from "./components/ImageStack";
 import { ParametersList } from "./components/ParametersList";
 import { TestResultCard } from "./components/TestResultCard";
+import { FillablePrompt, PromptFillProvider } from "./components/PromptFill";
 import { ViewBeacon } from "./components/ViewBeacon";
 
 /**
@@ -184,12 +187,8 @@ export default async function PromptDetailPage({ params }: PageProps) {
           AI engines and crawlers see it on first byte. */}
       <JsonLd data={jsonLd} />
       <ViewBeacon promptId={prompt.id} />
+      <StickyCopyBar title={prompt.title} />
 
-      {/* Subtle ambient background */}
-      <div
-        aria-hidden
-        className="bg-spotlight-top pointer-events-none absolute inset-x-0 top-0 h-[360px]"
-      />
 
       <div className="container relative mx-auto px-4 py-5 sm:px-6 md:py-8">
         {/* Breadcrumb */}
@@ -216,7 +215,9 @@ export default async function PromptDetailPage({ params }: PageProps) {
         </Link>
       </nav>
 
-      {/* TWO-COLUMN — visual (5/12) + info (7/12) */}
+      {/* TWO-COLUMN — visual (5/12) + info (7/12). The provider links the
+          blanks filled in the prompt panel to the copy button. */}
+      <PromptFillProvider text={prompt.promptText}>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         {/* LEFT — Visual evidence */}
         <div className="reveal delay-1 lg:col-span-5">
@@ -249,9 +250,11 @@ export default async function PromptDetailPage({ params }: PageProps) {
           </div>
 
           {/* Title */}
-          <h1 className="mt-3 text-2xl font-bold leading-[1.08] tracking-[-0.035em] text-balance md:text-3xl lg:text-[2.5rem]">
-            {prompt.title}
-          </h1>
+          <ViewTransition name={`prompt-title-${prompt.slug}`} share="morph" default="none">
+            <h1 className="mt-3 text-2xl font-semibold leading-[1.08] tracking-[-0.035em] text-balance md:text-3xl lg:text-[2.5rem]">
+              {prompt.title}
+            </h1>
+          </ViewTransition>
 
           {/* Meta line */}
           <div className="mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] text-muted-foreground">
@@ -364,7 +367,7 @@ export default async function PromptDetailPage({ params }: PageProps) {
 
           {/* Curator note */}
           {prompt.tips && (
-            <aside className="mt-5 rounded-lg border-l-2 border-primary/40 bg-card/30 px-3.5 py-2.5">
+            <aside className="mt-5 rounded-xl border border-border bg-card px-4 py-3">
               <p className="eyebrow mb-1.5">Note from the curator</p>
               <Markdown content={prompt.tips} />
             </aside>
@@ -428,6 +431,7 @@ export default async function PromptDetailPage({ params }: PageProps) {
           </div>
         </div>
       </div>
+      </PromptFillProvider>
 
       {/* SIMILAR — full-text-search matched on the prompt title.
           Falls back to same-category when FTS finds fewer than 6
@@ -436,8 +440,7 @@ export default async function PromptDetailPage({ params }: PageProps) {
         <section className="mt-16 border-t border-border/40 pt-10 md:mt-24 md:pt-14">
           <div className="mb-6 flex items-end justify-between gap-4 md:mb-8">
             <div>
-              <p className="eyebrow mb-1">Similar prompts</p>
-              <h2 className="text-xl font-bold tracking-[-0.03em] md:text-2xl">
+              <h2 className="text-xl font-semibold tracking-[-0.03em] md:text-2xl">
                 You might also like
               </h2>
               <p className="mt-1 text-[12.5px] text-muted-foreground">
@@ -488,15 +491,8 @@ function PromptShowcase({ prompt }: { prompt: PromptDetail }) {
 }
 
 /**
- * The Prompt — the single most important piece of content on this page.
- *
- * Treated as the hero block: subtle primary-tinted gradient, accent
- * stripe along the top edge, a small primary indicator in the header,
- * a slim outer glow, and larger body text than surrounding chrome.
- * Cheap to render — gradient + shadow are static, no animations.
- *
- * Shared by both layouts so visual identity stays consistent whether
- * the user is on an image-type or text-type prompt detail page.
+ * The prompt itself — the page's focal content. Plain card, mono text,
+ * {blanks} tinted and fillable. Shared by image and text prompt layouts.
  */
 function PromptCodeBlock({
   text,
@@ -506,35 +502,17 @@ function PromptCodeBlock({
   maxHeight: string;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-primary/35 bg-gradient-to-b from-primary/[0.045] via-card/70 to-card/60 shadow-[0_1px_0_0_oklch(0.66_0.21_270_/_0.06),0_10px_30px_-12px_oklch(0.66_0.21_270_/_0.18)] dark:from-primary/[0.06] dark:via-card/40 dark:to-card/20 dark:shadow-[0_1px_0_0_oklch(0.66_0.21_270_/_0.08),0_10px_30px_-12px_oklch(0.66_0.21_270_/_0.22)]">
-      {/* Top accent stripe — a 1px gradient that says "this is the star". */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
-      />
-
-      {/* Header bar */}
-      <div className="flex items-center justify-between border-b border-primary/20 bg-primary/[0.07] px-4 py-2.5 dark:bg-primary/[0.09]">
-        <span className="inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-primary">
-          <span
-            aria-hidden
-            className="size-1.5 rounded-full bg-primary shadow-[0_0_6px_1px_oklch(0.66_0.21_270_/_0.45)]"
-          />
-          The Prompt
+    <div className="relative overflow-hidden rounded-[18px] border border-border bg-card shadow-pop">
+      <div className="flex items-center justify-between border-b border-border px-4 py-2.5 md:px-5">
+        <span className="text-[12px] font-medium text-foreground">
+          The prompt
         </span>
-        <span className="font-mono text-[10px] tracking-wide text-muted-foreground">
-          {text.length.toLocaleString()} chars
+        <span className="text-[11.5px] tabular-nums text-muted-foreground">
+          {text.length.toLocaleString()} characters
         </span>
       </div>
 
-      {/* Body — slightly larger type than the surrounding chrome so the
-          prompt reads as the focal point without being shouty. */}
-      <pre
-        className="m-0 overflow-auto border-0 bg-transparent p-4 font-mono text-[13px] leading-[1.75] whitespace-pre-wrap text-foreground md:p-5 md:text-[14px]"
-        style={{ maxHeight }}
-      >
-        {text}
-      </pre>
+      <FillablePrompt maxHeight={maxHeight} />
     </div>
   );
 }
@@ -551,7 +529,7 @@ function SampleOutputCard({
   modelName: string;
 }) {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-border/50 bg-card/40">
+    <div className="relative overflow-hidden rounded-[18px] border border-border bg-card">
       <div className="relative flex flex-col p-4 md:p-5">
         <p className="eyebrow mb-2.5">Sample output</p>
         <Markdown

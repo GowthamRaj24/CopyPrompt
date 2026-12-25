@@ -89,15 +89,6 @@ export function AuthLayout({
           aria-hidden="true"
           className="relative hidden overflow-hidden border-l border-border bg-card/40 lg:block"
         >
-          {/* Atmosphere */}
-          <div
-            aria-hidden
-            className="bg-hero pointer-events-none absolute inset-0"
-          />
-          <div
-            aria-hidden
-            className="bg-grid pointer-events-none absolute inset-0 opacity-[0.4]"
-          />
 
           <div className="relative flex h-full flex-col justify-center p-12 xl:p-16">
             <div className="max-w-md">
