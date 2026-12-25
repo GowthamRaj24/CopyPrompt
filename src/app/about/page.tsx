@@ -97,7 +97,14 @@ export default function AboutPage() {
                 how to adapt it.
               </li>
               <li>
-                <strong>Sample output</strong> (on most prompts): an{" "}
+                <strong>Test result</strong>: what a named AI model returned when the
+                prompt was run, unedited, with notes on what held up and what
+                didn&apos;t. The person and details in each test are made up. So far
+                the tests have been run and checked by AI models, not by a person, and
+                each page says so.
+              </li>
+              <li>
+                <strong>Sample output</strong> (on prompts without a test result): an{" "}
                 <em>illustrative example</em> of the kind of answer to expect. Your result
                 will differ, and these samples are not a guarantee of what any model
                 returns.

@@ -19,7 +19,7 @@ You copy a prompt, replace the {placeholders}, and paste it into your own AI too
 - The prompt text, with {placeholders}
 - The model it was written for
 - On most pages, a note on why it works or how to adapt it
-- On most pages, an illustrative sample output. Samples are examples of the format, not recordings of a model's answer.
+- On most pages, a test result: what a named model returned on the date shown, unedited, with notes on what held up and what didn't. The tests so far were run and checked by AI models, using made-up details. Pages without a test show an illustrative sample output instead.
 
 ## Facts
 
