@@ -7,8 +7,8 @@ import { recordCopyForUser } from "@/server/services/recent-copies.service";
  *
  * Fire-and-forget telemetry — the client doesn't wait for this response.
  *
- *   1. Push the increment onto the in-memory batcher (debounced 5s flush)
- *      so 100 concurrent copies on a hot prompt become 1 UPDATE.
+ *   1. Push the increment onto the counter batcher, which writes to the DB
+ *      right after the response is sent.
  *   2. For logged-in users, also persist a row in `prompt_copies`
  *      (per-user timeline). Failures are logged but never thrown.
  */
