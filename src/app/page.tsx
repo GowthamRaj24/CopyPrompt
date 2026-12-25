@@ -157,7 +157,7 @@ const TRY_SUGGESTIONS = [
   "resignation",
   "validate startup idea",
   "code review",
-  "monthly budget",
+  "sql query",
   "interview stories",
 ];
 

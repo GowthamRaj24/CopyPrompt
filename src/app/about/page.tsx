@@ -36,7 +36,7 @@ export default function AboutPage() {
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground md:text-[16px]">
             {SITE_BRAND.displayName} is a free library of copy-paste prompts for
             ChatGPT, Claude, Gemini and other AI tools. Each one is written for a
-            specific task, like a cold email, a code review or a budget, rather
+            specific task, like a cold email, a code review or a weekly review, rather
             than a general topic.
           </p>
         </header>
