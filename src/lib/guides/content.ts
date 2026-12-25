@@ -511,6 +511,11 @@ Tell us through the [contact page](/contact) with the address of the page. Corre
   },
 ];
 
+/** Guides whose text links to this prompt. */
+export function getGuidesForPrompt(slug: string): GuideArticle[] {
+  return GUIDE_ARTICLES.filter((g) => g.body.includes(`(/prompt/${slug})`));
+}
+
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
   return GUIDE_ARTICLES.find((g) => g.slug === slug);
 }

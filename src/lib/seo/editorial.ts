@@ -42,12 +42,14 @@ const CATEGORY_EDITORIAL: Record<string, string[]> = {
     "Use these when pitching investors, prioritizing roadmap bets, or running premortems. Most prompts include a test result showing what a model really returned. Swap in your product context and iterate.",
   ],
   "coding-development": [
-    "Coding prompts cover code review, debugging, refactoring, architecture decisions, and documentation. The strongest templates specify language, constraints (no new dependencies), and output format (diff vs full file) so the model stays actionable.",
-    "Copy a prompt before opening a PR or when stuck on a bug, and paste the relevant code or error below it. Read the code it writes before you run it, and test it the way you would a colleague's.",
+    "Prompts for the parts of technical work where a vague question gets a vague answer: reviewing code, finding a bug, refactoring safely, writing SQL, reading a regex, untangling a spreadsheet, and practising a system design interview.",
+    "Each page shows an answer from a real run and what we found when we checked it. The code review prompt was given a short route with four planted bugs. The SQL query was run on PostgreSQL, and the refactoring tests were run against both versions of the function. Some answers had mistakes, and the page says where.",
+    "Paste your own code or error where the blanks are, and leave out passwords, keys and customer data. Run what comes back before you rely on it.",
   ],
   "writing-content": [
-    "Writing prompts help you draft blogs, newsletters, social threads, and long-form content with consistent voice. Good templates define audience, tone, structure (hook → body → CTA), and banned phrases so output needs less editing.",
-    "Replace the {placeholders} with your topic, brand voice, and length target before sending.",
+    "Prompts for messages that are hard to start: a reply to a rude email, an apology to a customer, a follow-up when nobody has answered, an introduction between two people, and a conversation you've been putting off.",
+    "Each one sets a length limit and asks for the details that make a message sound like you. The test on each page shows what was filled in, the full message that came back, and what to check. The most common problem was a small promise that nobody had agreed to, such as a deadline.",
+    "Change the opening line into your own words before you send it. That's the part people notice.",
   ],
   "marketing-sales": [
     "Marketing prompts generate ad copy, landing page sections, cold emails, and pitch narratives grounded in benefits and objections. They work best when you feed real customer quotes or metrics into the placeholders.",
@@ -66,10 +68,34 @@ const CATEGORY_EDITORIAL: Record<string, string[]> = {
     "Teachers, students, and self-learners use this category to turn textbooks or lectures into active study material. Start with a popular template and tune difficulty in the placeholders.",
   ],
   "personal-career": [
-    "Career prompts cover resumes, cover letters, interview prep, networking messages, and negotiation scripts. Strong templates ask for your achievements in STAR format so the model quantifies impact.",
-    "Use before applying or interviewing — the test results show what a model really returned, and what to fix in it. Avoid submitting PII in public submissions; run these privately in your chat tool.",
+    "Prompts for getting a job, doing well in it and leaving it: your resume and LinkedIn profile, interview stories, a gap in your work history, the first 90 days, a promotion, a request to work from home, and telling your manager you're going.",
+    "They all ask for facts first, because the usual failure is an answer that sounds good and isn't true. When the resume prompt was tested, it listed the skills it couldn't find in the person's bullets instead of adding them. Other tests did slip in a claim nobody had made, and those pages point it out.",
+    "Before you send anything, read it for promises you wouldn't keep and achievements you couldn't explain in an interview.",
   ],
 };
+
+/** Search titles and descriptions for the category pages that are indexed. */
+const CATEGORY_META: Record<string, { title: string; description: string }> = {
+  "coding-development": {
+    title: "Coding Prompts for ChatGPT and Claude",
+    description:
+      "Prompts for code review, debugging, refactoring, SQL, regex and spreadsheets, each with a full example answer and what we found when we checked it.",
+  },
+  "personal-career": {
+    title: "Resume, LinkedIn and Career Prompts",
+    description:
+      "Prompts for resumes, LinkedIn, interviews, promotions and resigning, for ChatGPT and Claude. Each shows a full example answer and what to fix in it.",
+  },
+  "writing-content": {
+    title: "Work Email Prompts for ChatGPT and Claude",
+    description:
+      "Prompts for difficult work emails and conversations: rude replies, apologies, follow-ups and introductions, each with a full example to compare.",
+  },
+};
+
+export function getCategoryMeta(slug: string) {
+  return Object.hasOwn(CATEGORY_META, slug) ? CATEGORY_META[slug] : undefined;
+}
 
 const MODEL_EDITORIAL: Record<string, string[]> = {
   midjourney: [
@@ -93,16 +119,16 @@ const MODEL_EDITORIAL: Record<string, string[]> = {
     "Use this category when you need iterative edits without re-rolling entire scenes from scratch.",
   ],
   chatgpt: [
-    "ChatGPT prompts here assume GPT-4o-class models: role-first instructions, explicit output schemas, and guardrails against hallucination. Copy into a new chat, fill placeholders, and pin the prompt as a custom instruction if you reuse it weekly.",
-    "Most text prompts include a test result, so you can see a real answer before running your own. For coding or analysis tasks, paste supporting context below the prompt block.",
+    "These prompts were written for ChatGPT, but they are plain text and work in other chat tools too. Fill in the blanks, paste the prompt into a new chat, and add any code, table or document it asks for in the same message.",
+    "The example answers on these pages came from Claude Sonnet 5.6, not ChatGPT, so expect different wording. The notes on what to check still apply.",
   ],
   "chatgpt-5": [
     "ChatGPT 5 prompts push longer reasoning chains and multi-step deliverables. Templates specify when to show work, when to ask clarifying questions, and how to format final answers for stakeholders.",
     "Use these for research synthesis, complex planning, and agent-style tasks where earlier GPT versions might truncate detail.",
   ],
   "claude-sonnet": [
-    "Claude Sonnet prompts lean on clear system-style prefaces and document-grounded tasks. They often request XML or markdown sections Claude formats reliably.",
-    "Copy a Sonnet template when you need fast, nuanced writing or code explanation.",
+    "These prompts were written for Claude Sonnet, and the example answer on each page is a first attempt from Claude Sonnet 5.6, not edited. They are plain text, so you can use them in ChatGPT or Gemini as well.",
+    "Most of them are for messages and career documents. Give real details in the blanks: where the tests were weakest, the input was usually too thin.",
   ],
   "claude-opus": [
     "Claude Opus prompts target maximum reasoning depth: multi-phase workflows, adversarial review passes, and structured debate between options.",

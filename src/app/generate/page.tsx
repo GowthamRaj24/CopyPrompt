@@ -16,9 +16,9 @@ import { getCurrentUser } from "@/server/lib/auth";
 import { getRemainingQuotaToday } from "@/server/services/prompt-generator.service";
 
 export const metadata: Metadata = {
-  title: "AI Prompt Generator — write prompts with Gemini for ChatGPT, Claude and more",
+  title: "Free AI Prompt Generator for ChatGPT and Claude",
   description:
-    "Describe what you want help with and our AI prompt generator (powered by Google Gemini 2.5 Flash) writes a production-ready prompt — role + rules + placeholders + sample format — ready to copy into ChatGPT, Claude, Gemini or another chat tool. Free with an account.",
+    "Describe a task and get a full prompt back, with a role, rules, blanks to fill in and an output format. Written by Google Gemini. Free with an account.",
   keywords: [
     "AI prompt generator",
     "free prompt generator",
