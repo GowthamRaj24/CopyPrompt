@@ -6,11 +6,12 @@
  * ClipboardItem exists the fetch is handed to the clipboard as a
  * promise; elsewhere we fetch first and then write. Throws when the
  * full text can't be fetched, so callers never claim a partial copy.
+ * Returns the full text, for callers that also open it in an AI tool.
  */
 export async function copyFullPrompt(
   promptId: string,
   fallbackText: string,
-): Promise<void> {
+): Promise<string> {
   // A preview shorter than the 280-char cap is already the whole prompt.
   const fetchText = async () => {
     if (fallbackText.length < 280) return fallbackText;
@@ -20,11 +21,12 @@ export async function copyFullPrompt(
   };
 
   if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
-    const blob = fetchText().then(
-      (t) => new Blob([t], { type: "text/plain" }),
-    );
+    const text = fetchText();
+    const blob = text.then((t) => new Blob([t], { type: "text/plain" }));
     await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
-    return;
+    return text;
   }
-  await navigator.clipboard.writeText(await fetchText());
+  const text = await fetchText();
+  await navigator.clipboard.writeText(text);
+  return text;
 }

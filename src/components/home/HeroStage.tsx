@@ -18,7 +18,7 @@ import { splitPlaceholders } from "@/lib/placeholders";
 /**
  * Hero product film — MOTION.md §7 "Done right", played live in the DOM.
  *
- *   0.0–1.6s  "code review" types into the search bar
+ *   0.0–1.6s  a search for the first prompt types into the search bar
  *   1.8–2.4s  three real result cards stagger in, 80ms apart
  *   2.9–3.7s  the first card lifts and grows into the prompt view
  *   4.1–4.6s  the cursor clicks Copy → "✓ Copied" in indigo
@@ -38,7 +38,28 @@ interface StagePrompt {
 }
 
 const LOOP = 11.5;
-const QUERY = "code review";
+
+/** Small words a search phrase shouldn't end on. */
+const TRAILING = /\s(a|an|and|by|for|i|in|of|on|that|the|to|with|your)$/;
+
+/** What someone would type to find this prompt: "code review". */
+function searchPhrase(title: string): string {
+  const words = title
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s'-]/gu, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  let phrase = words.slice(0, 3).join(" ");
+  while (TRAILING.test(phrase)) phrase = phrase.replace(TRAILING, "");
+  return phrase;
+}
+
+/** Prompt text here is a 280-character preview: drop a cut-off last line. */
+function wholeLines(text: string): string[] {
+  const all = text.split("\n");
+  if (text.length >= 280 && all.length > 1) all.pop();
+  return all.slice(0, 9);
+}
 
 /* cubic-bezier(0.22, 1, 0.36, 1) — the one ease from MOTION.md */
 function bezier(x1: number, y1: number, x2: number, y2: number) {
@@ -67,6 +88,7 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
   const [t, setT] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const main = prompts[0];
+  const query = searchPhrase(main.title);
 
   useEffect(() => {
     const el = ref.current;
@@ -110,13 +132,13 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
   }, []);
 
   const lines = useMemo(
-    () => main.promptText.split("\n").slice(0, 9).map((l) => splitPlaceholders(l)),
+    () => wholeLines(main.promptText).map((l) => splitPlaceholders(l)),
     [main.promptText],
   );
   const phTotal = lines.reduce((n, l) => n + l.filter((s) => s.ph).length, 0);
 
   // ── timeline ───────────────────────────────────────────────
-  const typed = QUERY.slice(0, Math.floor(Math.min(1, Math.max(0, (t - 0.3) / 1.3)) * QUERY.length));
+  const typed = query.slice(0, Math.floor(Math.min(1, Math.max(0, (t - 0.3) / 1.3)) * query.length));
   const caretOn = t < 1.8 && Math.floor(t * 2.2) % 2 === 0;
   const results = [0, 1, 2].map((i) => p(t, 1.8 + i * 0.08, 2.5 + i * 0.08));
   const grow = p(t, 2.9, 3.7); // first card → prompt view
@@ -133,7 +155,7 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
   return (
     <div
       ref={ref}
-      aria-label={`Animated example: searching "${QUERY}", opening "${main.title}", copying it and pasting it into an AI chat`}
+      aria-label={`Animated example: searching "${query}", opening "${main.title}", copying it and pasting it into an AI chat`}
       role="img"
       className="relative mx-auto aspect-[5/4] w-full max-w-[560px] select-none"
     >
@@ -185,7 +207,7 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
               <span
                 key={c}
                 className="rounded-full border border-white/[0.08] px-2.5 py-1 text-[11px] text-white/55"
-                style={{ borderColor: c === QUERY && t > 0.2 && t < 1.8 ? "rgb(98 131 255 / 0.5)" : undefined, color: c === QUERY && t > 0.2 && t < 1.8 ? "#C9D3FF" : undefined }}
+                style={{ borderColor: c === query && t > 0.2 && t < 1.8 ? "rgb(98 131 255 / 0.5)" : undefined, color: c === query && t > 0.2 && t < 1.8 ? "#C9D3FF" : undefined }}
               >
                 {c}
               </span>
@@ -271,7 +293,7 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
                       className="px-3.5 font-mono text-[11px] leading-[1.7] whitespace-pre-wrap text-white/60"
                       style={{ opacity: p(t, 3.3, 3.9) }}
                     >
-                      {main.promptText.split("\n").slice(0, 9).join("\n")}
+                      {wholeLines(main.promptText).join("\n")}
                     </pre>
                   )}
                 </div>

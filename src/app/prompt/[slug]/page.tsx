@@ -8,7 +8,6 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
-import { splitPlaceholders } from "@/lib/placeholders";
 import { StickyCopyBar } from "./components/StickyCopyBar";
 import { notFound } from "next/navigation";
 import { Markdown } from "@/components/markdown/Markdown";
@@ -30,6 +29,7 @@ import { ActionsBar } from "./components/ActionsBar";
 import { CopyButton } from "./components/CopyButton";
 import { ImageStack } from "./components/ImageStack";
 import { ParametersList } from "./components/ParametersList";
+import { FillablePrompt, PromptFillProvider } from "./components/PromptFill";
 import { ViewBeacon } from "./components/ViewBeacon";
 
 /**
@@ -212,7 +212,9 @@ export default async function PromptDetailPage({ params }: PageProps) {
         </Link>
       </nav>
 
-      {/* TWO-COLUMN — visual (5/12) + info (7/12) */}
+      {/* TWO-COLUMN — visual (5/12) + info (7/12). The provider links the
+          blanks filled in the prompt panel to the copy button. */}
+      <PromptFillProvider text={prompt.promptText}>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
         {/* LEFT — Visual evidence */}
         <div className="reveal delay-1 lg:col-span-5">
@@ -424,6 +426,7 @@ export default async function PromptDetailPage({ params }: PageProps) {
           </div>
         </div>
       </div>
+      </PromptFillProvider>
 
       {/* SIMILAR — full-text-search matched on the prompt title.
           Falls back to same-category when FTS finds fewer than 6
@@ -484,7 +487,7 @@ function PromptShowcase({ prompt }: { prompt: PromptDetail }) {
 
 /**
  * The prompt itself — the page's focal content. Plain card, mono text,
- * {blanks} tinted. Shared by image and text prompt layouts.
+ * {blanks} tinted and fillable. Shared by image and text prompt layouts.
  */
 function PromptCodeBlock({
   text,
@@ -504,21 +507,7 @@ function PromptCodeBlock({
         </span>
       </div>
 
-      {/* {blanks} are tinted so it is obvious what to fill in. */}
-      <pre
-        className="m-0 overflow-auto border-0 bg-transparent p-4 font-mono text-[13px] leading-[1.75] whitespace-pre-wrap text-foreground/90 md:p-5 md:text-[14px]"
-        style={{ maxHeight }}
-      >
-        {splitPlaceholders(text).map((seg, i) =>
-          seg.ph ? (
-            <span key={i} className="ph">
-              {seg.text}
-            </span>
-          ) : (
-            seg.text
-          ),
-        )}
-      </pre>
+      <FillablePrompt maxHeight={maxHeight} />
     </div>
   );
 }

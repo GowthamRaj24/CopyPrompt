@@ -3,7 +3,7 @@
  * can tint the blanks a reader has to fill in.
  *
  * A placeholder is `{...}` on one line, with no nested braces, at most
- * 80 characters inside. Anything else (JSON, code blocks, `{{ }}`
+ * 160 characters inside. Anything else (JSON, code blocks, `{{ }}`
  * templates) stays plain text.
  */
 export interface PromptSegment {
@@ -11,7 +11,7 @@ export interface PromptSegment {
   ph: boolean;
 }
 
-const PLACEHOLDER = /\{[^{}\n]{1,80}\}/g;
+const PLACEHOLDER = /\{[^{}\n]{1,160}\}/g;
 
 export function splitPlaceholders(text: string): PromptSegment[] {
   const out: PromptSegment[] = [];

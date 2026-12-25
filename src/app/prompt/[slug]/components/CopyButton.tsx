@@ -13,6 +13,7 @@ import { toast } from "sonner";
 import { notifyGuestCopy } from "@/lib/guest-funnel";
 import { getModelLauncher } from "@/lib/model-launchers";
 import { createClient } from "@/lib/supabase-client";
+import { useFilledPromptText } from "./PromptFill";
 
 interface CopyButtonProps {
   promptId: string;
@@ -39,12 +40,14 @@ type FeedbackState =
 
 export function CopyButton({
   promptId,
-  promptText,
+  promptText: originalText,
   withParams,
   modelSlug,
   modelName,
 }: CopyButtonProps) {
   const router = useRouter();
+  // On the prompt page, copy what the reader filled in; elsewhere, as is.
+  const promptText = useFilledPromptText() ?? originalText;
   const [copied, setCopied] = useState(false);
   const [feedback, setFeedback] = useState<FeedbackState>({ kind: "hidden" });
   const [pendingFeedback, setPendingFeedback] = useState(false);
