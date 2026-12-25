@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { getCurrentUser } from "@/server/lib/auth";
 import { queueCopyIncrement } from "@/server/lib/counter-batcher";
 import { recordCopyForUser } from "@/server/services/recent-copies.service";
@@ -24,8 +25,9 @@ export async function incrementCopyController(
 
   queueCopyIncrement(promptId);
 
-  // Per-user copy history — best effort. Don't block the response.
-  void (async () => {
+  // Per-user copy history — best effort. `after()` keeps the instance
+  // alive until the insert finishes, without blocking the response.
+  after(async () => {
     try {
       const user = await getCurrentUser();
       if (user) {
@@ -34,7 +36,7 @@ export async function incrementCopyController(
     } catch (err) {
       console.error("[copy-controller] history insert failed:", err);
     }
-  })();
+  });
 
   return new Response(null, { status: 204 });
 }
