@@ -950,10 +950,10 @@ export async function getSimilarPrompts(
  * Atomically increment a prompt's copy_count.
  *
  * @deprecated Prefer `queueCopyIncrement()` from `@/server/lib/counter-batcher`
- * for user-facing copy/view events — it coalesces concurrent bumps into a
- * single UPDATE every few seconds, eliminating row-level write contention
- * on hot prompts. Use this direct-write helper only when you need
- * immediate consistency (e.g. one-shot admin scripts or tests).
+ * for user-facing copy/view events — it writes after the response is sent
+ * and coalesces concurrent bumps on the same instance. Use this
+ * direct-write helper only when you need immediate consistency (e.g.
+ * one-shot admin scripts or tests).
  */
 export async function incrementCopyCount(promptId: string): Promise<void> {
   await db

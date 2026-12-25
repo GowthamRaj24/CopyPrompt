@@ -1,40 +1,27 @@
 import { sql } from "drizzle-orm";
+import { after } from "next/server";
 import { db } from "@/server/lib/db";
 import { prompts } from "@/server/models/prompt.model";
 
 /**
- * In-memory counter batcher
- * ─────────────────────────
- * Instead of firing one `UPDATE prompts SET copy_count = copy_count + 1`
- * per copy / view event — which serializes write contention on hot rows
- * and burns a connection per request — we accumulate deltas in memory
- * and flush them in periodic batches.
+ * Counter batcher
+ * ───────────────
+ * Copy / view events add to an in-memory delta, and `after()` flushes it
+ * as soon as the response is sent. Events that land on the same instance
+ * before the flush starts share one UPDATE.
  *
- * 100 viewers on a trending prompt in 5 seconds → 1 UPDATE (`+= 100`)
- * instead of 100 UPDATEs.
+ * Do not move the flush back onto a timer. Vercel suspends an idle
+ * instance once its responses and `after()` work are done, so a pending
+ * timer may never fire and its counts are lost. `after()` keeps the
+ * instance alive until the write finishes.
  *
- * Trade-off: counts can be up to `FLUSH_INTERVAL_MS` stale on the page.
- * For copy/view stats that's perfectly acceptable.
- *
- * Caveats
- * ───────
- *   - State lives in the Node.js process memory. On Vercel/Lambda each
- *     cold start gets its own batcher; warm instances batch efficiently.
- *     For maximum win in serverless, run on a stateful host (Fly, Render,
- *     long-running Node) or front this with Redis (TODO if needed).
- *   - On process shutdown we attempt a best-effort flush; any in-flight
- *     deltas lost during an ungraceful crash are bounded by FLUSH_INTERVAL.
- *   - Cached on globalThis so HMR / repeated module evals in dev share
- *     the same accumulator (otherwise we'd lose deltas on every edit).
+ * State is cached on globalThis so HMR / repeated module evals in dev
+ * share the same accumulator.
  */
-
-const FLUSH_INTERVAL_MS = 5000;
 
 interface BatcherState {
   copyDeltas: Map<string, number>;
   viewDeltas: Map<string, number>;
-  flushTimer: NodeJS.Timeout | null;
-  shutdownRegistered: boolean;
 }
 
 const globalForBatcher = globalThis as unknown as {
@@ -46,61 +33,39 @@ function getState(): BatcherState {
     globalForBatcher.__counterBatcher = {
       copyDeltas: new Map(),
       viewDeltas: new Map(),
-      flushTimer: null,
-      shutdownRegistered: false,
     };
   }
   return globalForBatcher.__counterBatcher;
 }
 
-function scheduleFlush(state: BatcherState) {
-  if (state.flushTimer) return;
-  state.flushTimer = setTimeout(() => {
-    state.flushTimer = null;
-    void flush();
-  }, FLUSH_INTERVAL_MS);
-
-  // Best-effort flush on shutdown — only registered once per process.
-  if (!state.shutdownRegistered) {
-    state.shutdownRegistered = true;
-    const onExit = () => {
-      void flush();
-    };
-    // Node fires these on SIGTERM/SIGINT; harmless on serverless.
-    process.once("SIGTERM", onExit);
-    process.once("SIGINT", onExit);
-    process.once("beforeExit", onExit);
-  }
-}
-
 /**
  * Increment the in-memory copy-count delta for a prompt.
- * Returns immediately. The DB UPDATE is flushed within
- * FLUSH_INTERVAL_MS, coalescing concurrent events.
+ * Returns immediately; the DB UPDATE runs after the response is sent.
+ * Must be called while handling a request, because it uses `after()`.
  */
 export function queueCopyIncrement(promptId: string, by = 1): void {
   const state = getState();
   state.copyDeltas.set(promptId, (state.copyDeltas.get(promptId) ?? 0) + by);
-  scheduleFlush(state);
+  after(flush);
 }
 
 /**
  * Increment the in-memory view-count delta for a prompt.
+ * Same rules as `queueCopyIncrement`.
  */
 export function queueViewIncrement(promptId: string, by = 1): void {
   const state = getState();
   state.viewDeltas.set(promptId, (state.viewDeltas.get(promptId) ?? 0) + by);
-  scheduleFlush(state);
+  after(flush);
 }
 
 /**
  * Flush all pending deltas to Postgres.
  *
- * Exported for tests / forced flush from request handlers if needed.
  * Errors are logged; deltas are dropped on failure to avoid unbounded
  * memory growth on persistent DB outages.
  */
-export async function flush(): Promise<void> {
+async function flush(): Promise<void> {
   const state = getState();
   if (state.copyDeltas.size === 0 && state.viewDeltas.size === 0) return;
 
