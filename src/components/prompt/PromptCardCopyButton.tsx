@@ -3,6 +3,7 @@
 import { CheckIcon, CopyIcon } from "lucide-react";
 import { type MouseEvent, useState } from "react";
 import { toast } from "sonner";
+import { copyFullPrompt } from "@/lib/copy-prompt";
 import { notifyGuestCopy } from "@/lib/guest-funnel";
 import { getModelLauncher } from "@/lib/model-launchers";
 
@@ -41,7 +42,7 @@ export function PromptCardCopyButton({
     e.stopPropagation();
 
     try {
-      await navigator.clipboard.writeText(promptText);
+      await copyFullPrompt(promptId, promptText);
       setCopied(true);
       setAnimating(true);
       toast.success("Prompt copied", {
@@ -51,7 +52,8 @@ export function PromptCardCopyButton({
               label: launcher.label,
               onClick: () => {
                 window.open(
-                  launcher.build(promptText),
+                  // Never prefill a cut-off preview; the clipboard has it all.
+                  launcher.build(promptText.length < 280 ? promptText : ""),
                   "_blank",
                   "noopener",
                 );

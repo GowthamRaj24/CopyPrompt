@@ -36,7 +36,7 @@ export interface ModelLauncher {
 }
 
 function withQuery(base: string, key: string, value: string): string {
-  if (value.length > URL_PREFILL_LIMIT) return base;
+  if (!value || value.length > URL_PREFILL_LIMIT) return base;
   const sep = base.includes("?") ? "&" : "?";
   return `${base}${sep}${key}=${encodeURIComponent(value)}`;
 }
