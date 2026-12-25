@@ -156,6 +156,9 @@ const getCuratedCollectionsCached = unstable_cache(
   { revalidate: 1800, tags: ["home:collections", "home"] },
 );
 
+/** A rail with fewer unseen prompts than this is left out. */
+const MIN_RAIL_PROMPTS = 4;
+
 const TRY_SUGGESTIONS = [
   "resignation",
   "validate startup idea",
@@ -263,7 +266,21 @@ export default async function HomePage() {
     ),
   ]);
 
-  const { trending, recent, mostViewed, topRated } = rails;
+  const { trending } = rails;
+  // Each prompt appears in one rail only, and a rail left with too few new
+  // prompts is dropped. Otherwise a small library shows the same cards again
+  // and again.
+  const shown = new Set(trending.map((p) => p.id));
+  const [recent, mostViewed, topRated] = [
+    rails.recent,
+    rails.mostViewed,
+    rails.topRated,
+  ].map((rail) => {
+    const fresh = rail.filter((p) => !shown.has(p.id));
+    if (fresh.length < MIN_RAIL_PROMPTS) return [];
+    for (const p of fresh) shown.add(p.id);
+    return fresh;
+  });
 
   const promptCount = Number(publishedCountRows[0]?.c ?? 0);
 

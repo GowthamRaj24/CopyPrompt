@@ -157,13 +157,11 @@ export function softwareApplicationJsonLd() {
       "Full-text search across the prompt library",
       "Semantic search via vector embeddings",
       "Browse by AI model and category",
-      "Trending, just-added, most-viewed, and top-rated rails on the homepage",
-      "Programmatic per-model, per-category, and per-tag indexable pages",
+      "Popular and newest prompts on the homepage",
       // Per-prompt
       "One-click copy with built-in 'open in ChatGPT / Claude / Gemini / Mistral / Pi / Perplexity' deep links",
       "Illustrative sample output on most prompts",
       "Curator notes and usage tips on each prompt",
-      "Aggregate copy count, view count, and thumbs-up/down rating per prompt",
       "Similar-prompt recommendations via semantic search",
       // Accounts
       "Free account with email + Google sign-in",
@@ -173,7 +171,6 @@ export function softwareApplicationJsonLd() {
       "Personal copy history (last 30 days)",
       "Saved searches with daily email digests of new matching prompts",
       // Creator economy
-      "Public contributor leaderboard ranked by total copies received",
       "Prompt remix — fork any prompt with permanent attribution chain back to the original author",
       "Submit prompts publicly (reviewed before publication) or privately (instant unlisted share URL)",
       // Sharing
@@ -190,7 +187,6 @@ export function softwareApplicationJsonLd() {
       "free AI prompt generator",
       "ChatGPT prompt generator",
       "Claude prompt generator",
-      "Midjourney prompt generator",
       "Gemini prompt generator",
       "prompt writer",
       "prompt builder",
@@ -198,11 +194,7 @@ export function softwareApplicationJsonLd() {
       "AI prompts",
       "ChatGPT prompts",
       "Claude prompts",
-      "Midjourney prompts",
-      "Flux prompts",
       "Gemini prompts",
-      "DALL-E prompts",
-      "Stable Diffusion prompts",
       "free AI prompts",
       "prompt library",
       "prompt engineering",
