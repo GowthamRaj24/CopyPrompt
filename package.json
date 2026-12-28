@@ -24,7 +24,8 @@
     "db:setup-fts": "tsx scripts/setup-fts.ts",
     "db:setup-storage": "tsx scripts/setup-storage.ts",
     "db:reset-counters": "tsx scripts/reset-counters.ts",
-    "make-admin": "tsx scripts/make-admin.ts"
+    "make-admin": "tsx scripts/make-admin.ts",
+    "test:reviewed": "tsx scripts/mark-test-reviewed.ts"
   },
   "dependencies": {
     "@google/genai": "^2.7.0",
