@@ -99,9 +99,10 @@ export default function AboutPage() {
               <li>
                 <strong>Test result</strong>: what a named AI model returned when the
                 prompt was run, unedited, with notes on what held up and what
-                didn&apos;t. The person and details in each test are made up. So far
-                the tests have been run and checked by AI models, not by a person, and
-                each page says so.
+                didn&apos;t. The person and details in each test are made up. Each
+                test was run and first checked by AI models. When {OWNER_NAME} has
+                read a result and checked it personally, the page says so and gives the
+                date; until then, it says that only an AI has checked it.
               </li>
               <li>
                 <strong>Sample output</strong> (on prompts without a test result): an{" "}

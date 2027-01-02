@@ -18,9 +18,22 @@ export function TestResultCard({ test }: { test: PromptTest }) {
         <time dateTime={test.testedOn}>
           {DATE_FORMAT.format(new Date(test.testedOn))}
         </time>
-        , first attempt, not edited. The person and details are made up. The
-        answer was checked by another AI model, {test.checkedBy}, not by a
-        person.
+        , first attempt, not edited. The person and details are made up.{" "}
+        {test.review ? (
+          <>
+            First checked by another AI model, {test.checkedBy}, then reviewed
+            by {test.review.by} on{" "}
+            <time dateTime={test.review.on}>
+              {DATE_FORMAT.format(new Date(test.review.on))}
+            </time>
+            .
+          </>
+        ) : (
+          <>
+            The answer was checked by another AI model, {test.checkedBy}, not
+            by a person.
+          </>
+        )}
       </p>
 
       <h3 className="mt-4 mb-1.5 text-[13px] font-semibold">What went in</h3>
@@ -33,6 +46,15 @@ export function TestResultCard({ test }: { test: PromptTest }) {
         What the check found
       </h3>
       <Markdown content={test.verdict} />
+
+      {test.review?.note && (
+        <>
+          <h3 className="mt-4 mb-1.5 text-[13px] font-semibold">
+            Reviewer&apos;s note
+          </h3>
+          <Markdown content={test.review.note} />
+        </>
+      )}
     </section>
   );
 }

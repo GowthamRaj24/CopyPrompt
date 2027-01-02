@@ -8,9 +8,10 @@ import results from "./prompt-test-results.json";
  * with "[…]" if it's long, but don't reword it. A prompt without an entry
  * keeps showing its illustrative sample.
  *
- * All entries so far come from one batch that an AI ran and checked. A run by
- * a person needs its own `testedBy` and `checkedBy`, and the wording in
- * TestResultCard has to change with it.
+ * All entries so far come from one batch that an AI ran and checked. When the
+ * site owner has read a result and checked it against the prompt's rules,
+ * the entry gets a `review` (use `npm run test:reviewed -- <slug> "<note>"`).
+ * Only add a review for a check a person really did.
  */
 export interface PromptTest {
   /** Day of the run, YYYY-MM-DD. */
@@ -25,6 +26,18 @@ export interface PromptTest {
   output: string;
   /** What held up, what didn't, and what to change. Markdown. */
   verdict: string;
+  /** Set only once a person has read and checked this result. */
+  review?: PromptTestReview;
+}
+
+/** A person's own check of a test result. */
+export interface PromptTestReview {
+  /** Who checked it. */
+  by: string;
+  /** Day of the check, YYYY-MM-DD. */
+  on: string;
+  /** What they checked or found, in their own words. Markdown. Optional. */
+  note?: string;
 }
 
 const BATCH = {
@@ -35,7 +48,7 @@ const BATCH = {
 
 const RESULTS: Record<
   string,
-  Pick<PromptTest, "input" | "output" | "verdict">
+  Pick<PromptTest, "input" | "output" | "verdict" | "review">
 > = results;
 
 /** The later of the row's own date and its test: a new test changes the page too. */
