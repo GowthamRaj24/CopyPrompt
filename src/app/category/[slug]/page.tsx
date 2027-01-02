@@ -12,6 +12,7 @@ import { EditorialIntro } from "@/components/seo/EditorialIntro";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
   getCategoryEditorial,
+  getCategoryMeta,
   MIN_LISTING_PROMPTS_FOR_INDEX,
 } from "@/lib/seo/editorial";
 import {
@@ -53,13 +54,16 @@ export async function generateMetadata({
   const promptCount = await countPublishedPromptsForCategory(cat.id);
   const indexable = promptCount >= MIN_LISTING_PROMPTS_FOR_INDEX;
 
-  const title = `${cat.name} prompts — free for ChatGPT and Claude`;
+  const meta = getCategoryMeta(cat.slug);
+  const title =
+    meta?.title ?? `${cat.name} prompts — free for ChatGPT and Claude`;
   const description =
+    meta?.description ??
     cat.description ??
     `Curated, copy-paste-ready ${cat.name.toLowerCase()} prompts for ChatGPT, Claude and other chat models.`;
 
   return {
-    title: `${cat.name} prompts`,
+    title: meta?.title ?? `${cat.name} prompts`,
     description,
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     keywords: [

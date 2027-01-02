@@ -38,6 +38,14 @@ const RESULTS: Record<
   Pick<PromptTest, "input" | "output" | "verdict">
 > = results;
 
+/** The later of the row's own date and its test: a new test changes the page too. */
+export function promptLastModified(slug: string, rowDate: Date): Date {
+  const test = getPromptTest(slug);
+  if (!test) return rowDate;
+  const testedOn = new Date(test.testedOn);
+  return testedOn > rowDate ? testedOn : rowDate;
+}
+
 export function getPromptTest(slug: string): PromptTest | undefined {
   return Object.hasOwn(RESULTS, slug)
     ? { ...BATCH, ...RESULTS[slug] }

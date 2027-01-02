@@ -15,8 +15,10 @@ import { HeartButton } from "@/components/prompt/HeartButton";
 import { PromptCard } from "@/components/prompt/PromptCard";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { formatRelativeTime } from "@/lib/format";
-import { getPromptTest } from "@/lib/prompt-tests";
+import { getGuidesForPrompt } from "@/lib/guides/content";
+import { getPromptTest, promptLastModified } from "@/lib/prompt-tests";
 import { isPromptIndexable } from "@/lib/prompt-visibility";
+import { getPromptMeta } from "@/lib/seo/prompt-meta";
 import {
   breadcrumbListJsonLd,
   promptCreativeWorkJsonLd,
@@ -66,14 +68,18 @@ export async function generateMetadata({
   const prompt = await getPromptBySlug(slug);
   if (!prompt) return { title: "Prompt not found" };
 
-  // SEO description: prefer the curator's note if present, otherwise
+  // Prefer the hand-written title and description, then the curator's note,
+  // otherwise
   // derive from the prompt body. Engines and AI crawlers use this both
   // for SERP snippets AND as a quotable summary in AI Overviews.
-  const desc = prompt.tips
-    ? truncate(prompt.tips, 160)
-    : `${prompt.model.name} prompt: ${truncate(prompt.promptText, 140)}`;
+  const meta = getPromptMeta(prompt.slug);
+  const desc =
+    meta?.description ??
+    (prompt.tips
+      ? truncate(prompt.tips, 160)
+      : `${prompt.model.name} prompt: ${truncate(prompt.promptText, 140)}`);
 
-  const title = `${prompt.title} — ${prompt.model.name} prompt`;
+  const title = meta?.title ?? `${prompt.title} — ${prompt.model.name} prompt`;
 
   return {
     title,
@@ -132,6 +138,7 @@ export default async function PromptDetailPage({ params }: PageProps) {
   );
 
   const test = getPromptTest(prompt.slug);
+  const guides = getGuidesForPrompt(prompt.slug);
   const isImage = prompt.model.type === "image";
   // Placeholder stock photos are filtered out in the service layer, so
   // `images` only ever holds real, author-supplied sample outputs.
@@ -161,7 +168,10 @@ export default async function PromptDetailPage({ params }: PageProps) {
     promptCreativeWorkJsonLd({
       url: `/prompt/${prompt.slug}`,
       name: prompt.title,
-      description: prompt.tips ?? truncate(prompt.promptText, 200),
+      description:
+        getPromptMeta(prompt.slug)?.description ??
+        prompt.tips ??
+        truncate(prompt.promptText, 200),
       text: prompt.promptText,
       images: prompt.images.map((i) => i.cdnUrl),
       about: prompt.category.name,
@@ -172,6 +182,10 @@ export default async function PromptDetailPage({ params }: PageProps) {
         "AI prompt",
       ],
       datePublished: prompt.createdAt.toISOString(),
+      dateModified: promptLastModified(
+        prompt.slug,
+        prompt.createdAt,
+      ).toISOString(),
       targetModel: prompt.model.name,
       rating: {
         upvotes: prompt.upvotes,
@@ -396,6 +410,24 @@ export default async function PromptDetailPage({ params }: PageProps) {
                 modelName={prompt.model.name}
               />
             )
+          )}
+
+          {guides.length > 0 && (
+            <div className="mt-5 rounded-xl border border-border/50 bg-card/30 p-4">
+              <h2 className="eyebrow mb-2">Guides that use this prompt</h2>
+              <ul className="space-y-1.5 text-[13.5px]">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link
+                      href={`/guides/${g.slug}`}
+                      className="link-underline font-medium"
+                    >
+                      {g.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           )}
 
           {/* Negative prompt */}

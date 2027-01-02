@@ -54,6 +54,12 @@ const nextConfig: NextConfig = {
       { source: "/prompt/email-that-gets-replies", destination: "/prompt/cold-email-outbound-b2b", permanent: true },
       { source: "/prompt/startup-idea-validation-harsh", destination: "/prompt/validate-project-idea", permanent: true },
       { source: "/prompt/code-review-senior-engineer", destination: "/prompt/code-review-best-practices", permanent: true },
+      // Retired prompts whose job a published prompt still does (Dec 2026).
+      { source: "/prompt/resume-rewrite-stars", destination: "/prompt/cv-resume-ats-keyword-optimize", permanent: true },
+      { source: "/prompt/interview-answer-frame", destination: "/prompt/interview-storytelling-star-prep", permanent: true },
+      { source: "/prompt/promotion-case-writeup", destination: "/prompt/ask-for-promotion-with-data", permanent: true },
+      { source: "/prompt/weekly-review-prompt", destination: "/prompt/weekly-review-deep-template", permanent: true },
+      { source: "/prompt/side-hustle-validation", destination: "/prompt/validate-project-idea", permanent: true },
       // Image guides retired with the image prompts they described (Dec 2026).
       { source: "/guides/image-vs-text-prompts", destination: "/guides", permanent: true },
       { source: "/guides/midjourney-prompt-structure", destination: "/guides", permanent: true },

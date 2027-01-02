@@ -1,5 +1,6 @@
 import { GUIDE_ARTICLES } from "@/lib/guides/content";
 import { indexablePromptWhere } from "@/lib/prompt-visibility";
+import { promptLastModified } from "@/lib/prompt-tests";
 import type { MetadataRoute } from "next";
 import { db } from "@/server/lib/db";
 import { getIndexableCategorySlugs } from "@/server/services/category.service";
@@ -137,7 +138,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // ─── Prompts ───────────────────────────────────────────
   const promptRoutes: MetadataRoute.Sitemap = promptRows.map((p) => ({
     url: `${BASE_URL}/prompt/${p.slug}`,
-    lastModified: p.updatedAt,
+    lastModified: promptLastModified(p.slug, p.updatedAt),
     changeFrequency: "weekly",
     priority: 0.7,
   }));
