@@ -311,7 +311,6 @@ summary {
     transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.2s ease;
-  will-change: transform;
 }
 .lift:hover {
   transform: translateY(-2px);
@@ -1596,12 +1595,24 @@ section:not(:has([data-inview])) .hiw-to { opacity: 1; transform: none; filter: 
    Crisp line, no bloom (MOTION.md §6: no glow). Still under
    reduced motion: the ring stays, faintly, at a fixed angle.
    ═══════════════════════════════════════════════════════════════ */
-@property --beam-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
+/* The ring is a fixed conic gradient on a square that spins with
+   `transform`, clipped to the edge by the parent's mask. A transform
+   animation runs on the GPU compositor, so the beam costs no main-thread
+   paint per frame (animating a gradient angle via @property repainted the
+   ring 60 times a second and competed with scrolling). */
+@keyframes beam-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
 }
-@keyframes beam-turn { to { --beam-angle: 360deg; } }
+.beam-spin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+}
 
 /* hero film window: an indigo comet and a fainter white one opposite */
 .stage-beam {
@@ -1610,9 +1621,15 @@ section:not(:has([data-inview])) .hiw-to { opacity: 1; transform: none; filter: 
   z-index: 5;
   border-radius: 23px;
   padding: 1.5px;
+  overflow: hidden;
   pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+.stage-beam > .beam-spin {
   background: conic-gradient(
-    from var(--beam-angle),
+    from 0deg,
     transparent 0deg,
     transparent 210deg,
     color-mix(in oklab, #6283FF 25%, transparent) 260deg,
@@ -1622,40 +1639,42 @@ section:not(:has([data-inview])) .hiw-to { opacity: 1; transform: none; filter: 
     transparent 360deg
   ),
   conic-gradient(
-    from calc(var(--beam-angle) + 180deg),
+    from 180deg,
     transparent 0deg,
     transparent 290deg,
     rgb(255 255 255 / 0.35) 352deg,
     transparent 360deg
   );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-          mask-composite: exclude;
-  animation: beam-turn 6s linear infinite;
+  animation: beam-spin 6s linear infinite;
 }
 
 /* generate pill: a full spectrum ring that slowly turns, brighter on hover */
 .gen-cta { isolation: isolate; }
-.gen-cta::before {
-  content: "";
+.gen-cta-ring {
   position: absolute;
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from var(--beam-angle), #6283FF, #A78BFA, #F472B6, #FBBF24, #34D399, #6283FF);
+  overflow: hidden;
+  pointer-events: none;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
           mask-composite: exclude;
   opacity: 0.75;
-  animation: beam-turn 5s linear infinite;
   transition: opacity var(--dur-state) var(--ease-out);
   z-index: -1;
 }
-.gen-cta:hover::before { opacity: 1; animation-duration: 2.5s; }
+.gen-cta-ring > .beam-spin {
+  background: conic-gradient(from 0deg, #6283FF, #A78BFA, #F472B6, #FBBF24, #34D399, #6283FF);
+  animation: beam-spin 5s linear infinite;
+}
+.gen-cta:hover .gen-cta-ring { opacity: 1; }
+.gen-cta:hover .gen-cta-ring > .beam-spin { animation-duration: 2.5s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .stage-beam, .gen-cta::before { animation: none; }
-  .stage-beam { --beam-angle: 140deg; opacity: 0.6; }
+  .beam-spin { animation: none !important; }
+  .stage-beam { opacity: 0.6; }
+  .stage-beam > .beam-spin { transform: translate(-50%, -50%) rotate(140deg); }
 }
 
 /* Page width: cap content at 1280px so wide laptops (≥1536px) keep

@@ -12,6 +12,9 @@ export function HeroGenerateCta() {
       href="/generate"
       className="gen-cta group press relative inline-flex items-center gap-2 rounded-full bg-card py-1.5 pr-3.5 pl-1.5 text-[13px] font-medium text-foreground"
     >
+      <span aria-hidden className="gen-cta-ring">
+        <span className="beam-spin" />
+      </span>
       <span
         aria-hidden
         className="grid size-6 place-items-center rounded-full bg-[conic-gradient(from_200deg,#6283FF,#A78BFA,#F472B6,#FBBF24,#34D399,#6283FF)] text-white"
