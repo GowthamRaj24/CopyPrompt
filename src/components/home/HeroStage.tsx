@@ -84,11 +84,46 @@ const p = (t: number, a: number, b: number) =>
   ease(Math.min(1, Math.max(0, (t - a) / (b - a))));
 const mix = (a: number, b: number, k: number) => a + (b - a) * k;
 
+/**
+ * Everything the stage draws at time t, rounded, as one string. Two times
+ * with the same key draw the same frame, so the loop can skip the render.
+ * Keep in step with the timeline in HeroStage.
+ */
+function frameKey(t: number, queryLength: number, phTotal: number): string {
+  const r = (v: number) => Math.round(v * 1000);
+  return [
+    Math.floor(Math.min(1, Math.max(0, (t - 0.3) / 1.3)) * queryLength),
+    t < 1.8 && Math.floor(t * 2.2) % 2 === 0 ? 1 : 0,
+    t > 0.2 && t < 1.8 ? 1 : 0,
+    t > 0.3 && t < 1.9 ? 1 : 0,
+    r(p(t, 1.4, 1.8)),
+    r(p(t, 1.8, 2.5)),
+    r(p(t, 1.88, 2.58)),
+    r(p(t, 1.96, 2.66)),
+    r(p(t, 2.9, 3.7)),
+    r(p(t, 2.9, 3.3)),
+    r(p(t, 3.3, 3.9)),
+    r(p(t, 3.6, 4.1)),
+    t >= 4.25 ? 1 : 0,
+    t >= 4.2 && t < 4.35 ? 1 : 0,
+    r(p(t, 5.0, 5.8)),
+    t < 5.9 ? 0 : Math.min(phTotal, Math.floor((t - 5.9) / 0.08) + 1),
+    r(p(t, 10.9, 11.4)),
+  ].join(",");
+}
+
 export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
   const [t, setT] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
   const main = prompts[0];
   const query = searchPhrase(main.title);
+
+  const lines = useMemo(
+    () => wholeLines(main.promptText).map((l) => splitPlaceholders(l)),
+    [main.promptText],
+  );
+  const phTotal = lines.reduce((n, l) => n + l.filter((s) => s.ph).length, 0);
+  const queryLength = query.length;
 
   useEffect(() => {
     const el = ref.current;
@@ -101,15 +136,26 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
     let start = 0;
     let offset = 0;
     let running = false;
+    let lastKey = "";
     const tick = (now: number) => {
       if (!start) start = now;
-      setT(((now - start) / 1000 + offset) % LOOP);
+      const next = ((now - start) / 1000 + offset) % LOOP;
+      // Re-render only when something on screen would change. The film
+      // holds still for long stretches (about 5s of every 11.5s loop), and
+      // re-rendering the whole stage 60 times a second there kept the main
+      // thread busy and made page scrolling stutter.
+      const key = frameKey(next, queryLength, phTotal);
+      if (key !== lastKey) {
+        lastKey = key;
+        setT(next);
+      }
       raf = requestAnimationFrame(tick);
     };
     const play = () => {
       if (running) return;
       running = true;
       start = 0;
+      lastKey = "";
       raf = requestAnimationFrame(tick);
     };
     const pause = () => {
@@ -129,13 +175,7 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
       document.removeEventListener("visibilitychange", onVis);
       cancelAnimationFrame(raf);
     };
-  }, []);
-
-  const lines = useMemo(
-    () => wholeLines(main.promptText).map((l) => splitPlaceholders(l)),
-    [main.promptText],
-  );
-  const phTotal = lines.reduce((n, l) => n + l.filter((s) => s.ph).length, 0);
+  }, [queryLength, phTotal]);
 
   // ── timeline ───────────────────────────────────────────────
   const typed = query.slice(0, Math.floor(Math.min(1, Math.max(0, (t - 0.3) / 1.3)) * query.length));
@@ -166,10 +206,12 @@ export function HeroStage({ prompts }: { prompts: StagePrompt[] }) {
       />
 
       {/* travelling border light: two comets chasing round the frame */}
-      <div aria-hidden className="stage-beam" style={{ opacity: fade }} />
+      <div aria-hidden className="stage-beam" style={{ opacity: fade }}>
+        <span className="beam-spin" />
+      </div>
 
       <div
-        className="absolute inset-0 overflow-hidden rounded-[22px] border border-border bg-[#07080B] shadow-[0_30px_80px_rgb(0_0_0/0.5)] dark:bg-[#07080B]"
+        className="absolute inset-0 overflow-hidden rounded-[22px] border border-border bg-[#07080B] shadow-[0_30px_80px_rgb(0_0_0/0.5)] [contain:layout_paint] dark:bg-[#07080B]"
         style={{ opacity: fade }}
       >
         {/* window bar */}

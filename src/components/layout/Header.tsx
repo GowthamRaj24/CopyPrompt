@@ -21,7 +21,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50">
 
-      <div className="border-b border-border bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/70">
+      <div className="border-b border-border bg-background/95 md:bg-background/80 md:backdrop-blur-xl md:supports-[backdrop-filter]:bg-background/70">
         <div className="container relative mx-auto flex h-[60px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6 lg:gap-8">
           <LogoLink size="md" variant="header" className="shrink-0" />
 
